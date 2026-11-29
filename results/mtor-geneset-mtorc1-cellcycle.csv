@@ -1,0 +1,25 @@
+# Gene set: HALLMARK_MTORC1_SIGNALING
+# Source URL: https://www.gsea-msigdb.org/gsea/msigdb/human/download_geneset.jsp?geneSetName=HALLMARK_MTORC1_SIGNALING&fileType=gmt
+# Download date: 2026-11-29
+# Source: MSigDB Hallmark collection, human gene symbols (Liberzon et al. 2015, PMID 26771021)
+# Cell-cycle definition: overlap with the union of MSigDB Hallmark E2F targets and Hallmark G2M checkpoint (same release).
+# Genes in file: 18
+gene_symbol,cell_cycle_basis,in_yazar,in_gao
+AURKA,both_e2f_and_g2m,True,True
+BUB1,g2m_only,True,True
+CCNF,g2m_only,True,True
+CDC25A,both_e2f_and_g2m,True,True
+CDKN1A,e2f_only,True,True
+DDX39A,both_e2f_and_g2m,True,True
+MCM2,both_e2f_and_g2m,True,True
+MCM4,e2f_only,True,True
+MTHFD2,e2f_only,True,True
+NUP205,e2f_only,True,True
+PLK1,both_e2f_and_g2m,True,True
+RPA1,e2f_only,True,True
+RRM2,e2f_only,True,True
+SLC7A5,g2m_only,True,True
+SQLE,g2m_only,True,True
+TFRC,e2f_only,True,True
+TUBG1,e2f_only,True,True
+UNG,e2f_only,True,True
