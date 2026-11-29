@@ -277,7 +277,7 @@ how much single genes vary between cells after removing the average
 trend, in Yazar blood naive CD4 T cells, the one passing type. The
 primary slope is +0.00071 per decade; after removing finite-cell-count
 bias it is +0.00031 per decade (Bayesian interval, direction probability
-0.9997). About two-thirds of the raw signal is bias. Right: verdict
+0.9997). About 56 percent of the raw signal is bias. Right: verdict
 counts. Residual dispersion passes in 0 of 13 heart types and 1 of 16
 blood types; gene coordination proves in 0 of 13 heart types and 0 of
 28 blood types. No general rise in disorder or coordination loss is
