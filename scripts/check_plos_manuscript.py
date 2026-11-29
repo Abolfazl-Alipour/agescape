@@ -19,10 +19,12 @@ def main():
     # long the abstract gets"). The count is still printed, not enforced.
     # 2026-11-09: Reza ordered p-values and Bayesian results INTO the abstract; the no-statistics rule is retired.
     assert "—" not in text and "–" not in text
-    # Three main figures (transport Figure D1 is listed as a file in Appendix D, 2026-11-28). Supporting figures (S1 Fig, S2 Fig, ...) are
+    # Five main figures (transport Figure D1 is listed as a file in Appendix D, 2026-11-28). Supporting figures (S1 Fig, S2 Fig, ...) are
     # allowed only in the Supporting Information section, where they are
     # listed as files (figures-si/...) with captions, not as \includegraphics.
-    assert "Figure 5" not in text
+    # 2026-11-29: five main figures now, so Figure 6 is the first number
+    # that must not appear as a stale reference (was Figure 5 at three).
+    assert "Figure 6" not in text
     main_body, si_section = text.split(r"\section*{Supporting Information}", 1)
     si_section = si_section.split(r"\section*{References}", 1)[0]
     assert not re.search(r"\bS\d+ Fig\b", main_body), "SI reference outside SI section"
@@ -35,7 +37,7 @@ def main():
     assert cited == listed, f"Citation mismatch: uncited={listed-cited}, missing={cited-listed}"
 
     figures = re.findall(r"\\includegraphics\[[^]]*\]\{([^}]+)\}", main_body)
-    assert len(figures) == 3, f"Expected three main figures, found {len(figures)}"
+    assert len(figures) == 5, f"Expected five main figures, found {len(figures)}"
     for figure in figures:
         assert (SOURCE.parent / figure).is_file(), f"Missing figure {figure}"
     assert r"\includegraphics" not in si_section, "SI figures must be listed as files, not embedded"
@@ -74,7 +76,7 @@ def main():
         pages = len(PdfReader(str(PDF)).pages)
     except ImportError:
         pass
-    print(f"PASS: abstract {len(words)} words; three figures; {len(listed)} cited references")
+    print(f"PASS: abstract {len(words)} words; five figures; {len(listed)} cited references")
     print(f"PASS: {len(si_files)} SI figures listed and present; section order, no forbidden dashes, no listed process residue")
     print(f"PDF pages: {pages if pages is not None else 'pypdf unavailable'}")
 
