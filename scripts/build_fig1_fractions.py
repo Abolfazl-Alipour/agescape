@@ -233,7 +233,7 @@ def main():
     forest_group(axBb, body, "Fly body, 36 pools (9 rows)")
     axBw = fig.add_subplot(gsB[2, 0])
     forest_group(axBw, worm_rows,
-                 "Worm (whole animal), 9 pools (1 row) — note the wider scale",
+                 "Worm (whole animal), 9 pools (1 row), note the wider scale",
                  show_xlabel=True, xlim=(-0.05, 0.36),
                  xlabel="CLR slope per day (log share of cells in the tissue)")
 

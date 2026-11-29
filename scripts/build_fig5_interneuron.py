@@ -5,7 +5,7 @@ REBUILT (Nov 29, 2026) from the same source as figures-v2/fig4-interneuron.pdf
 axes, and annotations are unchanged; only the typography and spacing changed
 (STIX serif, larger type, more whitespace). It is no longer a byte copy.
 
-Source: results/followup-mature-interneuron-genes.csv — per-gene mature-to-old
+Source: results/followup-mature-interneuron-genes.csv: per-gene mature-to-old
 age slopes in Mount Sinai brain samples (MSSM) and Human Brain Collection
 Core (HBCC) for four interneuron types. Rings mark genes passing false
 discovery rate correction in both cohorts in the same direction. TRMT11 is
