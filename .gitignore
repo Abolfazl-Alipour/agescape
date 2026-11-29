@@ -29,3 +29,8 @@ results/h3-human-neuronal-gene-replication-all.csv
 # Controlled-access DUA data (Synapse DLPFC atlas) - never commit
 data/external/
 scratch/
+
+# mTOR trajectory test: donor-level PsychAD scores are controlled access
+# (AD Knowledge Portal data use agreement); only the aggregate table
+# results/mtor-scores-psychad-aggregate.csv is committed.
+results/mtor-scores-psychad.csv
