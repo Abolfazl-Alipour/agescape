@@ -50,11 +50,15 @@ SI figures are unchanged and are not counted as main figures.
   11.2 to 11.5 pt and every label clears. Row labels: panel A 10 pt,
   panel B 9 pt, panel C 9.5 pt; q labels 9, 8.5, 9 pt.)
 - Tex inclusion (Nov 29, 2026, serif swap): the tex caps Figure 1 at
-  height=0.95\textheight with keepaspectratio (width stays 0.92\textwidth).
-  At full text width the 13.0 in figure stands about 690 pt tall, over the
-  679 pt text height, and the first build warned "Float too large for page
-  by 75.21251 pt". With the cap the figure renders about 0.72\textwidth wide
-  and fits one page. Figures 2 to 5 fit at full width and are uncapped.
+  height=0.75\textheight with keepaspectratio (width stays 0.92\textwidth).
+  At full text width the 13.0 in figure stands about 690 pt tall, and its
+  caption runs about 154 pt, so the float is about 844 pt against a 679 pt
+  text height. A fresh build with a 0.95 cap still warned "Float too large
+  for page by 119.95818 pt". With the 0.75 cap the figure renders about
+  0.68\textwidth wide and fits one page with its caption. Figure 3 is
+  capped the same way (0.75\textheight): a fresh build warned it was
+  19.45682 pt too large (caption about 154 pt). Figures 2, 4, and 5 fit
+  at full width and are uncapped.
 - Plot script: `scripts/build_fig1_fractions.py` (style: `scripts/figstyle.py`)
 - Results subsection: "Cell-type fractions shift in specific cell types
   from maturity onward" (tex line 251).
