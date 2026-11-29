@@ -117,16 +117,15 @@ Slopes are in CLR units per the stated age unit. Numeric values below are read b
 | Fruit fly | head | AFCA | transmedullary neuron Tm29 | -0.0191562922341 | day | 0.000627751434312 | 0.00598210190344 | 0.0144885031039 |
 | C. elegans | Whole animal | Gao_GSE229022 | ARSC | 0.227491777223 | day | 0.00267268633359 | 0.0427629813374 | 0.0416794598508 |
 
-## Four prespecified headline rows
+## Three prespecified headline rows
 
-4 of 4 headline rows survive the pooled mature correction.
+3 of 3 headline rows survive the pooled mature correction.
 
 | Species | Cell type | Slope | p | Pooled mature q | Survives |
 | --- | --- | ---: | ---: | ---: | --- |
 | Human | L6b glutamatergic neuron of the primary motor cortex | 0.0197653218673 | 7.29752037635e-05 | 0.00421066925715 | True |
 | Human | oligodendrocyte | 0.0172691766153 | 0.000109298081912 | 0.00450464237594 | True |
 | Human | oligodendrocyte precursor cell | -0.0118955664369 | 9.54529273902e-05 | 0.00423664146955 | True |
-| Mouse | macrophage | -0.14294511547 | 0.000435561747219 | 0.0124298147488 | True |
 
 ## Comparison with the full-range 624-test family
 
@@ -252,4 +251,4 @@ Started `2026-11-25T01:54:30.289135+00:00`; ended `2026-11-25T01:54:36.912782+00
 
 ## Macrophage row removed (2026-11-29)
 
-The mouse limb muscle macrophage row was removed from the manuscript headline on 2026-11-29 at Reza's order. A subtissue analysis of the Tabula Muris Senis limb-muscle file (data/interim/m1-qc-cleaned-Limb_Muscle.h5ad) showed the decline is a processing-batch artifact, not an age effect. The subtissue field (values MUSCLE, Pre-Sort, missing) is a per-mouse processing label, not anatomy, and the fraction analysis never used it. Macrophage centered log ratio by age and subtissue (donor-level): 1 month MUSCLE minus 0.01 (2 mice); 3 months missing 0.38 (2); 18 months pre-sort 0.18 (2) versus missing 1.64 (2); 21 months missing 0.69 (2); 24 months missing 0.67 (4); 30 months MUSCLE minus 0.20 (2). The two 18-month missing-subtissue mice (centered log ratio 1.68, 1.59) are the highest macrophage values in the file. The muscle batch is low at all ages and the non-missing mice show no age trend. Replication of the paper's slope (age plus sex) gives minus 0.134 per month versus the paper's minus 0.143; without the 8 missing-subtissue mice the slope is minus 0.032 per month (t = minus 1.05, n = 4, not significant). The full-range test is null (q = 0.87). The row still passes the pooled 577-test correction and its data and CSV rows are kept as the audit trail; only the headline claim was removed. The pooled-family count of 39 passes is unchanged.
+The mouse limb muscle macrophage row was removed from the manuscript headline on 2026-11-29 at Reza's order. A subtissue analysis of the Tabula Muris Senis limb-muscle file (data/interim/m1-qc-cleaned-Limb_Muscle.h5ad) showed the decline is a processing-batch artifact, not an age effect. The subtissue field (values MUSCLE, Pre-Sort, missing) is a per-mouse processing label, not anatomy, and the fraction analysis never used it. Macrophage centered log ratio by age and subtissue (donor-level): 1 month MUSCLE minus 0.01 (2 mice); 3 months missing 0.38 (2); 18 months pre-sort 0.63 (2) versus missing 1.64 (2); 21 months missing 0.69 (2); 24 months missing 0.67 (4); 30 months MUSCLE minus 0.20 (2). The two 18-month missing-subtissue mice (centered log ratio 1.68, 1.59) are the highest macrophage values in the file. The muscle batch is low at all ages and the non-missing mice show no age trend. Replication of the paper's slope (age plus sex) gives minus 0.143 per month, matching the paper's minus 0.143; without the 8 missing-subtissue mice the slope is minus 0.070 per month (t = minus 2.32, p = 0.15, n = 4, age-only fit because sex is perfectly confounded with age in those four mice, not significant). The full-range test is null (q = 0.847, 605-test family). The row still passes the pooled 577-test correction and its data and CSV rows are kept as the audit trail; only the headline claim was removed. The pooled-family count of 39 passes is unchanged.
