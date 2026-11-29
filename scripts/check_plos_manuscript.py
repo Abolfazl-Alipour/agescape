@@ -19,6 +19,21 @@ def main():
     # long the abstract gets"). The count is still printed, not enforced.
     # 2026-11-09: Reza ordered p-values and Bayesian results INTO the abstract; the no-statistics rule is retired.
     assert "—" not in text and "–" not in text
+    # 2026-11-29: Reza's rule, no em dash (U+2014) or en dash (U+2013) in
+    # the plots or the entire text. The tex is checked above; the figure
+    # build scripts are checked here because their strings render into
+    # the figures. Other scripts may contain dashes in comments or
+    # strings that never render; only these eight are scanned.
+    figure_scripts = [
+        "build_fig1_fractions.py", "build_fig2_concentration.py",
+        "build_fig3_hierarchy.py", "build_fig4_drift.py",
+        "build_fig5_interneuron.py", "figstyle.py",
+        "build_si_figures.py", "build_all_figures.sh",
+    ]
+    for name in figure_scripts:
+        content = (REPO / "scripts" / name).read_text()
+        assert "—" not in content and "–" not in content, \
+            f"Forbidden dash in figure script {name}"
     # Five main figures (transport Figure D1 is listed as a file in Appendix D, 2026-11-28). Supporting figures (S1 Fig, S2 Fig, ...) are
     # allowed only in the Supporting Information section, where they are
     # listed as files (figures-si/...) with captions, not as \includegraphics.
