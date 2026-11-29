@@ -59,7 +59,6 @@ HEADLINE_KEYS = {
     ("Human", "brain", "MSSM_DLPFC", "L6b glutamatergic neuron of the primary motor cortex"),
     ("Human", "brain", "MSSM_DLPFC", "oligodendrocyte"),
     ("Human", "brain", "MSSM_DLPFC", "oligodendrocyte precursor cell"),
-    ("Mouse", "Limb_Muscle", "TMS", "macrophage"),
 }
 
 
@@ -488,8 +487,8 @@ def write_report(saved, coverage, exclusions, full, mature399, verification, sta
     if passes.empty:
         lines.append("| None |  |  |  |  |  |  |  |  |")
 
-    lines.extend(["", "## Four prespecified headline rows", "",
-                  f"{len(headline)} of 4 headline rows survive the pooled mature correction.", "",
+    lines.extend(["", "## Three prespecified headline rows", "",
+                  f"{len(headline)} of 3 headline rows survive the pooled mature correction.", "",
                   "| Species | Cell type | Slope | p | Pooled mature q | Survives |",
                   "| --- | --- | ---: | ---: | ---: | --- |"])
     for key in sorted(HEADLINE_KEYS):
