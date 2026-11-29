@@ -195,7 +195,7 @@ def main():
     gsB = GridSpecFromSubplotSpec(1, 2, subplot_spec=gs[1, 0],
                                   width_ratios=[5, 6], wspace=0.6)
     # B1: naive CD4 dispersion forest. The debiased row is a Bayesian
-    # interval (direction probability 0.9997); the "two-thirds is bias"
+    # interval (direction probability 0.9997); the "56 percent is bias"
     # note is in the caption.
     axB1 = fig.add_subplot(gsB[0, 0])
     b1 = [
