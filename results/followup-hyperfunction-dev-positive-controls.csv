@@ -1,0 +1,6 @@
+top_unit,gene,detected,log2FC,pvalue,FDR,FDR_uniform,direction
+Kidney::kidney proximal convoluted tubule epithelial cell,Cdkn2a,False,,,,,UNTESTABLE: gene absent after total-count filtering
+Kidney::kidney proximal convoluted tubule epithelial cell,Spp1,True,0.3040712285226462,0.012400115262583687,0.646515699034604,0.7499039957271819,UP with age
+Kidney::kidney proximal convoluted tubule epithelial cell,Apoe,True,0.10225489909133202,0.5289412675246569,0.9997733012572809,0.9997733012572809,UP with age
+Kidney::kidney proximal convoluted tubule epithelial cell,Igfbp3,True,-0.24935630775853007,0.6854690025160626,0.9997733012572809,0.9997733012572809,DOWN with age
+Kidney::kidney proximal convoluted tubule epithelial cell,Lgals3,True,0.9672182884263852,0.0564851574134934,0.9997733012572809,0.9997733012572809,UP with age

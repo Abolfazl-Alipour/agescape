@@ -580,7 +580,7 @@ def main():
     p0d = aggregate_genes(p0_entries, "FDR", ortholog_map, biotypes, chromosomes)
     p1d = aggregate_genes(p1_entries, "FDR_uniform", ortholog_map, biotypes, chromosomes)
     p0d.to_csv(RESULTS / "followup-hyperfunction-dev-p0d-genes.csv", index=False)
-    p1d.to_csv(RESULTS / "followup-hyperfunction-dev-genes.csv", index=False)
+    p1d.to_csv(RESULTS / "followup-hyperfunction-dev-p1d-genes.csv", index=False)
 
     top_unit = ranking.iloc[0]["unit"]
     top_result = de_results[top_unit]

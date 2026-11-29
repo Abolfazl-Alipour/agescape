@@ -7,10 +7,12 @@ young-to-old signature (P1), and test prespecified mTOR and growth programs.
 Multiple-testing families, stated before any result was computed:
 - Family A (derivation): per-unit differential expression, Benjamini-Hochberg
   within each unit, FDR below 0.05. Applied in the derivation script.
-- Family B (signature overlap and direction): 4 tests. P1d vs P1m overlap
+- Family B (signature overlap and direction): 6 tests. P1d vs P1m overlap
   (hypergeometric, one-sided enrichment); P1d vs P1m direction agreement
   (binomial, two-sided against 50 percent); P1d vs P1 overlap
-  (hypergeometric); P1d vs P1 direction agreement (binomial). BH across the 4.
+  (hypergeometric); P1d vs P1 direction agreement (binomial); plus the two
+  secondary raw-tier tests, P0d vs P0m overlap and direction agreement.
+  BH across the 6.
 - Family C (mTOR and growth programs): 6 tests. For each of the 2
   prespecified sets (KEGG mTOR signaling, GO cell growth): enrichment in P1d
   (hypergeometric), enrichment in P1m (hypergeometric), direction agreement

@@ -1,0 +1,7 @@
+gene_set,source,source_accession,signature,n_set_genes_total,n_set_genes_in_clean_universe,n_set_genes_in_signature,n_set_genes_up_in_signature,n_set_genes_down_in_signature,genes_in_signature,up_genes_in_signature,down_genes_in_signature
+GO_cell_growth,Gene Ontology,GO:0016049,P1d,135,99,0,0,0,,,
+GO_cell_growth,Gene Ontology,GO:0016049,P1m,135,99,13,7,6,Akap13;App;Aurka;Bin3;Bsg;Cd2ap;Cpne1;Cyfip2;Gsk3b;Gusb;Itga4;Spg21;Zeb2,Akap13;Aurka;Bsg;Cd2ap;Gsk3b;Itga4;Zeb2,App;Bin3;Cpne1;Cyfip2;Gusb;Spg21
+GO_cell_growth,Gene Ontology,GO:0016049,P1d_vs_P1m_shared,135,99,0,0,0,,,
+KEGG_mTOR_signaling,KEGG pathway,mmu04150,P1d,158,126,0,0,0,,,
+KEGG_mTOR_signaling,KEGG pathway,mmu04150,P1m,158,126,17,10,7,Atp6v1b2;Ddit4;Eif4ebp1;Gsk3b;Igf1r;Lpin2;Map2k1;Pdpk1;Pik3r1;Prkcb;Raf1;Rhoa;Rragd;Slc3a2;Slc7a5;Stradb;Tnfrsf1a,Gsk3b;Igf1r;Lpin2;Pdpk1;Pik3r1;Prkcb;Rragd;Slc3a2;Slc7a5;Stradb,Atp6v1b2;Ddit4;Eif4ebp1;Map2k1;Raf1;Rhoa;Tnfrsf1a
+KEGG_mTOR_signaling,KEGG pathway,mmu04150,P1d_vs_P1m_shared,158,126,0,0,0,,,

@@ -1,0 +1,182 @@
+mouse_gene_symbol,human_ortholog,direction,n_units_significant,n_units_up,n_units_down,mean_log2FC,min_FDR,max_abs_log2FC,units_list,biotype,chromosome
+1110001J03Rik,,DOWN,1,0,1,-0.669817203253031,0.025106996673153564,0.669817203253031,Kidney::kidney loop of Henle thick ascending limb epithelial cell,unknown,unknown
+2010106G01Rik,,UP,1,1,0,1.3386987088538573,0.021063622128651722,1.3386987088538573,Lung::non-classical monocyte,unknown,unknown
+2810417H13Rik,,UP,1,1,0,4.468774196157062,0.049807534340191424,4.468774196157062,Kidney::macrophage,unknown,unknown
+8430408G22Rik,,UP,1,1,0,1.9423336008391043,0.003204728189288735,1.9423336008391043,Kidney::kidney proximal convoluted tubule epithelial cell,unknown,unknown
+AI607873,,UP,1,1,0,3.6603792662578445,0.0026550254527055103,3.6603792662578445,Kidney::fenestrated cell,unknown,unknown
+AW112010,,DOWN,1,0,1,-0.5844645574413421,0.02227739828160658,0.5844645574413421,Lung::NK cell,lncRNA,19
+Acp5,ACP5,UP,1,1,0,2.059944540789338,0.004241730617245688,2.059944540789338,Kidney::macrophage,protein_coding,9
+Actb,ACTB,DOWN,1,0,1,-0.5598159960245921,0.04441923939368326,0.5598159960245921,Lung::NK cell,protein_coding,5
+Adamts1,ADAMTS1,UP,1,1,0,2.687207540588475,0.014076952119062526,2.687207540588475,Kidney::kidney collecting duct principal cell,protein_coding,16
+Akr1c21,,DOWN,1,0,1,-0.4081966778455174,0.0014361928879354665,0.4081966778455174,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,13
+Aldh1a1,,UP,1,1,0,1.893487540321978,7.097315766513437e-05,1.893487540321978,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,19
+Aldh1a7,,UP,1,1,0,1.9667765839485956,0.014365915713258853,1.9667765839485956,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,19
+Angptl4,ANGPTL4,UP,1,1,0,1.3556264336849655,0.00012899100597987392,1.3556264336849655,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,17
+Apoe,APOE,UP,1,1,0,0.9255251707169995,0.025106996673153564,0.9255251707169995,Kidney::kidney loop of Henle thick ascending limb epithelial cell,protein_coding,7
+Arl4d,ARL4D,DOWN,1,0,1,-1.6667833945858013,0.0070657712508249235,1.6667833945858013,Kidney::kidney collecting duct principal cell,protein_coding,11
+Atf3,ATF3,UP,1,1,0,1.2942212271365972,0.015117695102422338,1.2942212271365972,Kidney::kidney collecting duct principal cell,protein_coding,1
+Azgp1,AZGP1,UP,1,1,0,1.604324933467123,0.0015825621881317977,1.604324933467123,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,5
+Bcl2,BCL2,UP,1,1,0,0.9836036071636673,0.04441923939368326,0.9836036071636673,Lung::NK cell,protein_coding,1
+Bmpr2,BMPR2,UP,1,1,0,1.7011718533321127,0.03039002487718575,1.7011718533321127,Lung::bronchial smooth muscle cell,protein_coding,1
+C130026I21Rik,,UP,1,1,0,4.048197907203047,0.040693301033820406,4.048197907203047,Lung::alveolar macrophage,protein_coding,1
+Cav1,CAV1,DOWN,1,0,1,-1.3285270890736922,0.01701755600118421,1.3285270890736922,Kidney::kidney collecting duct principal cell,protein_coding,6
+Ccl2,CCL2,UP,1,1,0,1.2287238949503696,0.04828509617288744,1.2287238949503696,Kidney::macrophage,protein_coding,11
+Ccl3,,DOWN,1,0,1,-0.7781562430194503,0.028260004777660316,0.7781562430194503,Kidney::macrophage,protein_coding,11
+Ccnd1,CCND1,UP,1,1,0,0.8737985252984523,0.00011838885040068714,0.8737985252984523,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,7
+Cd24a,CD24,UP,1,1,0,0.9133365748162314,0.03665153241048731,0.9133365748162314,Lung::alveolar macrophage,protein_coding,10
+Cd63,CD63,UP,1,1,0,1.6421495168381022,1.0340966467741515e-08,1.6421495168381022,Lung::alveolar macrophage,protein_coding,10
+Cd74,CD74,UP,1,1,0,1.5440568371086714,0.00014331210174368372,1.5440568371086714,Lung::alveolar macrophage,protein_coding,18
+Cdkn3,CDKN3,UP,1,1,0,3.6607981444935724,0.025805435066331175,3.6607981444935724,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,14
+Cebpb,CEBPB,UP,3,3,0,1.4146827746093817,4.6393992039491364e-07,1.4500011116921085,Kidney::kidney loop of Henle thick ascending limb epithelial cell;Kidney::kidney proximal convoluted tubule epithelial cell;Kidney::macrophage,protein_coding,2
+Cebpd,CEBPD,UP,1,1,0,1.413915391809056,0.00359937106417012,1.413915391809056,Kidney::kidney loop of Henle thick ascending limb epithelial cell,protein_coding,16
+Ces1d,,DOWN,1,0,1,-0.8068285512366865,2.0000408931601078e-06,0.8068285512366865,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,8
+Ces1e,,DOWN,1,0,1,-0.6852426712582824,0.016931196160852004,0.6852426712582824,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,8
+Ch25h,CH25H,UP,1,1,0,1.5750826833243234,0.019865449659029723,1.5750826833243234,Lung::alveolar macrophage,protein_coding,19
+Chpt1,CHPT1,UP,1,1,0,1.4004814191757469,0.049104076682847456,1.4004814191757469,Lung::alveolar macrophage,protein_coding,10
+Ckb,CKB,UP,2,1,1,0.7796310799333639,0.032839348066174154,2.129219678639467,Kidney::kidney collecting duct principal cell;Kidney::kidney loop of Henle thick ascending limb epithelial cell,protein_coding,12
+Clec2h,,UP,1,1,0,0.5418606443894469,0.017482693039371448,0.5418606443894469,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,6
+Clec4e,CLEC4E,UP,1,1,0,2.0373483427790218,0.01371661764349449,2.0373483427790218,Lung::non-classical monocyte,protein_coding,6
+Clic5,CLIC5,UP,1,1,0,1.2043787017994934,0.045388143503104085,1.2043787017994934,Lung::bronchial smooth muscle cell,protein_coding,17
+Clu,CLU,UP,3,3,0,1.57262530249349,0.00016903739645147452,2.3915717703674875,Kidney::kidney collecting duct principal cell;Kidney::kidney distal convoluted tubule epithelial cell;Kidney::kidney loop of Henle thick ascending limb epithelial cell,protein_coding,14
+Cmbl,CMBL,UP,1,1,0,2.0062165766970854,0.04936973927125401,2.0062165766970854,Lung::alveolar macrophage,protein_coding,15
+Cml1,,DOWN,1,0,1,-0.661103897221387,1.1914484114881281e-09,0.661103897221387,Kidney::kidney proximal convoluted tubule epithelial cell,unknown,unknown
+Col3a1,COL3A1,DOWN,2,0,2,-4.277779626598492,0.012939408752624414,4.725054011636168,Lung::alveolar macrophage;Lung::classical monocyte,protein_coding,1
+Coro2b,CORO2B,UP,1,1,0,2.1124317580701724,0.030615441055716272,2.1124317580701724,Lung::alveolar macrophage,protein_coding,9
+Cstb,CSTB,UP,1,1,0,1.0074973150346644,0.02380140682600364,1.0074973150346644,Kidney::macrophage,protein_coding,10
+Cwh43,CWH43,UP,1,1,0,1.8565301133798988,0.04457178312651473,1.8565301133798988,Kidney::kidney collecting duct principal cell,protein_coding,5
+Cxcl10,CXCL10,DOWN,1,0,1,-2.570159082410997,5.019380976989655e-10,2.570159082410997,Lung::classical monocyte,protein_coding,5
+Cxcl2,,UP,1,1,0,4.248450134151579,0.0009789977697713778,4.248450134151579,Kidney::fenestrated cell,protein_coding,5
+Cybasc3,,DOWN,1,0,1,-0.778791541962607,0.01918647286680984,0.778791541962607,Lung::alveolar macrophage,unknown,unknown
+Cybb,CYBB,UP,1,1,0,0.6359799664541205,0.048464132644691876,0.6359799664541205,Lung::alveolar macrophage,protein_coding,X
+Cyp2a4,,UP,1,1,0,2.085658472270995,3.00082898819005e-05,2.085658472270995,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,7
+Cyp2d12,,UP,1,1,0,1.8466770792726364,1.1088770163467328e-37,1.8466770792726364,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,15
+Cyp2d26,,DOWN,1,0,1,-1.0415202855894627,0.012382058463677141,1.0415202855894627,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,15
+Cyp2d9,,UP,1,1,0,3.071191543809732,0.008797444172884857,3.071191543809732,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,15
+Dcxr,DCXR,DOWN,1,0,1,-0.377860388551043,0.013422319517156544,0.377860388551043,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,11
+Degs1,,DOWN,1,0,1,-0.8293144798135385,0.047808935092893155,0.8293144798135385,Lung::classical monocyte,protein_coding,1
+Dleu7,DLEU7,DOWN,1,0,1,-0.8089953139845931,0.029922600055881352,0.8089953139845931,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,14
+Dpep1,DPEP1,DOWN,1,0,1,-0.6902220683186121,0.0004780548222805691,0.6902220683186121,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,8
+Dst,DST,UP,1,1,0,1.5942334783290633,0.03039002487718575,1.5942334783290633,Lung::bronchial smooth muscle cell,protein_coding,1
+E030010A14Rik,,UP,1,1,0,1.6606984845652473,0.0018014768855379262,1.6606984845652473,Kidney::fenestrated cell,unknown,unknown
+Egf,EGF,DOWN,1,0,1,-1.0658134037763485,0.00027338944400433164,1.0658134037763485,Kidney::kidney distal convoluted tubule epithelial cell,protein_coding,3
+Fabp3,FABP3,UP,1,1,0,1.7278680605309227,0.011386684230719316,1.7278680605309227,Kidney::kidney collecting duct principal cell,protein_coding,4
+Fabp5,FABP5,UP,1,1,0,1.2379275652368427,0.021485816765605115,1.2379275652368427,Kidney::fenestrated cell,protein_coding,3
+Fam176b,,DOWN,1,0,1,-1.4814405380116054,0.03538905043177672,1.4814405380116054,Lung::alveolar macrophage,unknown,unknown
+Fam46a,,UP,1,1,0,0.7219956694357318,0.025647978411666304,0.7219956694357318,Lung::non-classical monocyte,unknown,unknown
+Fgg,FGG,UP,1,1,0,1.4240564505609394,0.012382058463677141,1.4240564505609394,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,3
+Fos,FOS,UP,1,1,0,1.0248107740491108,0.008739584460894055,1.0248107740491108,Kidney::kidney distal convoluted tubule epithelial cell,protein_coding,12
+Foxq1,FOXQ1,UP,1,1,0,1.6622336397063409,0.020490186266167967,1.6622336397063409,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,13
+Fxyd2,FXYD2,UP,1,1,0,1.2070572924405336,1.2719924568087948e-05,1.2070572924405336,Kidney::kidney collecting duct principal cell,protein_coding,9
+G0s2,G0S2,DOWN,1,0,1,-1.8810598754486487,0.020411521861921356,1.8810598754486487,Lung::alveolar macrophage,protein_coding,1
+Gadd45a,GADD45A,UP,1,1,0,1.535641829961374,0.010053458832312998,1.535641829961374,Kidney::kidney distal convoluted tubule epithelial cell,protein_coding,6
+Gadd45b,GADD45B,UP,1,1,0,1.630039030112045,0.013968466950305508,1.630039030112045,Kidney::kidney distal convoluted tubule epithelial cell,protein_coding,10
+Gal,GAL,DOWN,1,0,1,-1.4173240904072635,0.0014370960975666927,1.4173240904072635,Lung::alveolar macrophage,protein_coding,19
+Gas6,GAS6,UP,1,1,0,1.6478815721524636,0.0004789387203046178,1.6478815721524636,Kidney::kidney collecting duct principal cell,protein_coding,8
+Gda,GDA,UP,1,1,0,1.2252661304195036,0.01371661764349449,1.2252661304195036,Lung::non-classical monocyte,protein_coding,19
+Glul,GLUL,UP,1,1,0,1.6213330593818158,0.01440630726421975,1.6213330593818158,Kidney::kidney distal convoluted tubule epithelial cell,protein_coding,1
+Gm11428,,UP,2,2,0,1.3033614057813108,0.0008161770050386411,1.8681765360957268,Lung::alveolar macrophage;Lung::classical monocyte,unknown,unknown
+Gm12216,,UP,1,1,0,1.123376945726702,0.011091639770353712,1.123376945726702,Kidney::fenestrated cell,protein_coding,11
+Gmfg,GMFG,DOWN,1,0,1,-0.9682063159027535,0.04570750078727224,0.9682063159027535,Lung::alveolar macrophage,protein_coding,7
+Gpc3,GPC3,UP,1,1,0,1.496337230411115,0.03637456656028662,1.496337230411115,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,X
+Gpr116,,UP,1,1,0,1.9632879742985496,0.04457178312651473,1.9632879742985496,Kidney::kidney collecting duct principal cell,unknown,unknown
+Gpx3,GPX3,DOWN,1,0,1,-1.4641912739534082,0.030615441055716272,1.4641912739534082,Lung::alveolar macrophage,protein_coding,11
+Gsn,GSN,DOWN,3,0,3,-1.571117068890648,0.007849282012537219,1.8834399883002635,Lung::NK cell;Lung::alveolar macrophage;Lung::non-classical monocyte,protein_coding,2
+Gsr,GSR,UP,1,1,0,1.825928859718736,0.0007590348124655107,1.825928859718736,Kidney::macrophage,protein_coding,8
+H2-Aa,,UP,1,1,0,1.7973836119604827,3.1796630380367535e-09,1.7973836119604827,Lung::alveolar macrophage,protein_coding,17
+H2-Ab1,,UP,1,1,0,1.5958937229886385,0.00023295878091599578,1.5958937229886385,Lung::alveolar macrophage,protein_coding,17
+H2-Eb1,,UP,1,1,0,1.9967876983575554,0.04570750078727224,1.9967876983575554,Lung::alveolar macrophage,protein_coding,17
+H2-Q4,,UP,1,1,0,0.922195045003274,0.02227739828160658,0.922195045003274,Lung::NK cell,protein_coding,17
+H2afz,,DOWN,1,0,1,-0.5875603102948235,0.040693301033820406,0.5875603102948235,Lung::alveolar macrophage,unknown,unknown
+Heatr1,HEATR1,UP,1,1,0,3.7127299903901436,0.01655197606024486,3.7127299903901436,Kidney::kidney collecting duct principal cell,protein_coding,13
+Hist1h1c,,UP,1,1,0,0.7752303754406804,0.0014361928879354665,0.7752303754406804,Kidney::kidney proximal convoluted tubule epithelial cell,unknown,unknown
+Hist1h1e,,UP,2,2,0,1.9819079690669033,0.0016926268181216288,2.404728078015497,Lung::B cell;Lung::NK cell,unknown,unknown
+Hist1h4h,,DOWN,1,0,1,-1.428213787813565,0.03714189422570307,1.428213787813565,Kidney::kidney proximal convoluted tubule epithelial cell,unknown,unknown
+Hp,,UP,1,1,0,1.6560967248330443,0.04576694799442603,1.6560967248330443,Lung::non-classical monocyte,protein_coding,8
+Hpgd,HPGD,DOWN,1,0,1,-1.0028546220465306,0.01843976355507107,1.0028546220465306,Kidney::macrophage,protein_coding,8
+Hsd11b2,HSD11B2,DOWN,1,0,1,-1.2268238575350594,2.6558598435130252e-05,1.2268238575350594,Kidney::kidney collecting duct principal cell,protein_coding,8
+Id2,ID2,UP,1,1,0,1.4371559937082412,0.0014854402831182142,1.4371559937082412,Kidney::kidney distal convoluted tubule epithelial cell,protein_coding,12
+Id3,ID3,DOWN,1,0,1,-2.140830252922601,0.01918647286680984,2.140830252922601,Lung::alveolar macrophage,protein_coding,4
+Ier3,IER3,UP,1,1,0,1.6888137761808224,0.01719388900448389,1.6888137761808224,Lung::alveolar macrophage,protein_coding,17
+Igfbp1,IGFBP1,UP,1,1,0,1.0104596370920205,0.04644554107946788,1.0104596370920205,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,11
+Igfbp7,IGFBP7,DOWN,1,0,1,-2.1466390988056205,0.0005198026966753899,2.1466390988056205,Lung::alveolar macrophage,protein_coding,5
+Inmt,INMT,DOWN,4,0,4,-1.7614854764704586,6.1025550271554966e-15,2.013507195379239,Kidney::kidney proximal convoluted tubule epithelial cell;Lung::alveolar macrophage;Lung::bronchial smooth muscle cell;Lung::classical monocyte,protein_coding,6
+Ins1,,UP,1,1,0,6.623240341787845,0.029922600055881352,6.623240341787845,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,19
+Ins2,,UP,1,1,0,6.9698433169425975,0.0004780548222805691,6.9698433169425975,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,7
+Ipmk,IPMK,UP,1,1,0,0.9160789819571985,1.300341796229379e-05,0.9160789819571985,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,10
+Isg15,ISG15,UP,1,1,0,2.8366932464464005,0.011232840707021982,2.8366932464464005,Kidney::kidney loop of Henle thick ascending limb epithelial cell,protein_coding,4
+Itga1,ITGA1,UP,1,1,0,1.1476434172875951,0.03039002487718575,1.1476434172875951,Lung::bronchial smooth muscle cell,protein_coding,13
+Itgam,ITGAM,UP,1,1,0,1.8842779212620746,0.007840959297485848,1.8842779212620746,Kidney::macrophage,protein_coding,7
+Jun,JUN,UP,1,1,0,1.2225265849848377,0.001086553804690215,1.2225265849848377,Kidney::kidney distal convoluted tubule epithelial cell,protein_coding,4
+Junb,JUNB,UP,1,1,0,1.1795106118718477,0.010302683180071688,1.1795106118718477,Kidney::kidney distal convoluted tubule epithelial cell,protein_coding,8
+Jund,JUND,UP,1,1,0,1.1327715176973483,0.008739584460894055,1.1327715176973483,Kidney::kidney distal convoluted tubule epithelial cell,protein_coding,8
+Klf2,KLF2,DOWN,1,0,1,-0.6656784135340361,0.028632345827645057,0.6656784135340361,Kidney::fenestrated cell,protein_coding,8
+Klf6,KLF6,UP,1,1,0,1.0699508180256811,0.013847013954518166,1.0699508180256811,Kidney::kidney distal convoluted tubule epithelial cell,protein_coding,13
+Klrd1,KLRD1,DOWN,1,0,1,-0.5756923897783376,0.02227739828160658,0.5756923897783376,Lung::NK cell,protein_coding,6
+Lgals3,LGALS3,UP,2,2,0,1.2256095845271742,0.011232840707021982,1.3964612674852417,Kidney::kidney distal convoluted tubule epithelial cell;Kidney::kidney loop of Henle thick ascending limb epithelial cell,protein_coding,14
+Lpl,LPL,UP,1,1,0,0.5845978788480047,0.03637456656028662,0.5845978788480047,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,8
+Mafb,MAFB,UP,1,1,0,1.3723250453383937,0.02583503509124845,1.3723250453383937,Lung::classical monocyte,protein_coding,2
+Mdk,MDK,UP,1,1,0,0.5759236340273217,0.03035912347646958,0.5759236340273217,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,2
+Mgl2,,DOWN,1,0,1,-1.1240618352682412,0.001783493339601351,1.1240618352682412,Kidney::macrophage,protein_coding,11
+Mgp,MGP,DOWN,5,0,5,-2.1632518414455335,5.1132005060645087e-08,2.683945041900058,Lung::B cell;Lung::NK cell;Lung::alveolar macrophage;Lung::classical monocyte;Lung::non-classical monocyte,protein_coding,6
+Mgst3,MGST3,DOWN,1,0,1,-0.4628753974414009,0.012382058463677141,0.4628753974414009,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,1
+Mmp13,MMP13,DOWN,1,0,1,-1.9794998271110753,1.1811163279381398e-08,1.9794998271110753,Kidney::macrophage,protein_coding,9
+Mt1,MT1B,UP,1,1,0,2.2669524710479076,4.6587720350867664e-07,2.2669524710479076,Kidney::fenestrated cell,protein_coding,8
+Mt2,,UP,4,4,0,1.1602830141866343,0.0004789387203046178,1.4290398936286253,Kidney::kidney collecting duct principal cell;Kidney::kidney distal convoluted tubule epithelial cell;Kidney::kidney loop of Henle thick ascending limb epithelial cell;Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,8
+Ndrg1,NDRG1,UP,1,1,0,1.0661035691524305,0.008739584460894055,1.0661035691524305,Kidney::kidney distal convoluted tubule epithelial cell,protein_coding,15
+Ndrg2,NDRG2,UP,1,1,0,1.2409701800183044,0.005599318262446694,1.2409701800183044,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,14
+Ndufs5,NDUFS5,UP,2,2,0,1.6983899833827645,0.012652422945291883,2.1428358957400615,Kidney::kidney collecting duct principal cell;Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,4
+Neat1,,UP,1,1,0,1.0463491263705984,0.007593946400624523,1.0463491263705984,Kidney::kidney proximal convoluted tubule epithelial cell,lncRNA,19
+Nfkbia,NFKBIA,UP,1,1,0,1.3508230378971646,0.022570390280729605,1.3508230378971646,Kidney::kidney distal convoluted tubule epithelial cell,protein_coding,12
+Pah,PAH,DOWN,1,0,1,-0.3639199956395938,0.005599318262446694,0.3639199956395938,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,10
+Pigr,PIGR,UP,2,2,0,1.7073410985410407,0.0001634023904995401,1.9911531488137642,Kidney::kidney distal convoluted tubule epithelial cell;Kidney::kidney loop of Henle thick ascending limb epithelial cell,protein_coding,1
+Pla2g2d,PLA2G2D,UP,1,1,0,5.105157225170059,0.030615441055716272,5.105157225170059,Lung::alveolar macrophage,protein_coding,4
+Plac9,PLAC9,DOWN,1,0,1,-3.215355068742714,0.0036204556940850944,3.215355068742714,Lung::alveolar macrophage,protein_coding,14
+Plk2,PLK2,UP,1,1,0,1.5053349223273895,0.013157450652847947,1.5053349223273895,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,13
+Plxdc2,PLXDC2,DOWN,1,0,1,-1.9071491708428294,0.01843976355507107,1.9071491708428294,Kidney::macrophage,protein_coding,2
+Pmp22,PMP22,DOWN,1,0,1,-4.100689429035535,0.032839348066174154,4.100689429035535,Kidney::kidney collecting duct principal cell,protein_coding,11
+Ppp1r1a,PPP1R1A,UP,1,1,0,1.2945335516919496,0.023791348693158933,1.2945335516919496,Kidney::kidney collecting duct principal cell,protein_coding,15
+Prtn3,PRTN3,UP,1,1,0,2.08975042815169,0.02583503509124845,2.08975042815169,Lung::classical monocyte,protein_coding,10
+Psap,PSAP,UP,1,1,0,0.5386760951900477,0.000350672681738326,0.5386760951900477,Lung::alveolar macrophage,protein_coding,10
+Pth1r,PTH1R,UP,1,1,0,1.275806658055585,0.04966465956565692,1.275806658055585,Kidney::kidney collecting duct principal cell,protein_coding,9
+Pvalb,PVALB,DOWN,1,0,1,-0.9978660310494326,0.017531566103000586,0.9978660310494326,Kidney::kidney distal convoluted tubule epithelial cell,protein_coding,15
+Rcan1,RCAN1,UP,1,1,0,0.6915329169369485,0.007593946400624523,0.6915329169369485,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,16
+Rhob,RHOB,UP,2,2,0,1.1447646768209077,8.278983073263478e-05,1.192177388959988,Kidney::kidney loop of Henle thick ascending limb epithelial cell;Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,12
+Rn45s,,UP,7,5,2,1.3253638017665685,8.40649954320364e-20,2.783050290040593,Kidney::fenestrated cell;Kidney::kidney loop of Henle thick ascending limb epithelial cell;Lung::B cell;Lung::NK cell;Lung::alveolar macrophage;Lung::bronchial smooth muscle cell;Lung::non-classical monocyte,unknown,unknown
+Rpl26,,UP,1,1,0,2.434832303318783,0.016396338702425208,2.434832303318783,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,11
+Rpl30,RPL30,UP,1,1,0,2.13496170405109,0.016396338702425208,2.13496170405109,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,15
+Rps15a-ps4,,UP,6,6,0,1.4705017206027415,1.4789337897510358e-15,1.6547285528612898,Kidney::fenestrated cell;Kidney::kidney collecting duct principal cell;Kidney::kidney distal convoluted tubule epithelial cell;Kidney::kidney loop of Henle thick ascending limb epithelial cell;Kidney::kidney proximal convoluted tubule epithelial cell;Kidney::macrophage,transcribed_processed_pseudogene,4
+Rps27,,UP,1,1,0,0.6350162159410475,2.0000408931601078e-06,0.6350162159410475,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,3
+S100a1,S100A1,UP,1,1,0,0.5767908841389436,0.040693301033820406,0.5767908841389436,Lung::alveolar macrophage,protein_coding,3
+S100a10,S100A10,UP,1,1,0,1.2732730168112343,0.047934186836280826,1.2732730168112343,Kidney::kidney distal convoluted tubule epithelial cell,protein_coding,3
+S100g,S100G,DOWN,1,0,1,-1.0694280438204302,0.04876478701404971,1.0694280438204302,Kidney::kidney loop of Henle thick ascending limb epithelial cell,protein_coding,X
+Selenbp1,,DOWN,1,0,1,-0.43550274746037476,0.03637456656028662,0.43550274746037476,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,3
+Serpine2,SERPINE2,UP,1,1,0,2.113520345089478,3.259454967976144e-07,2.113520345089478,Kidney::fenestrated cell,protein_coding,1
+Sfrp1,SFRP1,UP,1,1,0,1.1953712432865573,0.007470459050430205,1.1953712432865573,Kidney::kidney collecting duct principal cell,protein_coding,8
+Slc12a3,SLC12A3,UP,1,1,0,1.3601312604070575,0.0004789387203046178,1.3601312604070575,Kidney::kidney collecting duct principal cell,protein_coding,8
+Slc16a9,SLC16A9,DOWN,1,0,1,-0.891682638977845,0.005599318262446694,0.891682638977845,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,10
+Slc38a4,SLC38A4,UP,1,1,0,2.2969811110878298,0.042309293373154255,2.2969811110878298,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,15
+Slc7a13,SLC7A13,UP,1,1,0,1.999020064846936,0.04895381327088525,1.999020064846936,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,4
+Slpi,SLPI,UP,1,1,0,4.203063440042026,0.034750646636844816,4.203063440042026,Kidney::macrophage,protein_coding,2
+Socs2,SOCS2,UP,2,2,0,2.3326087169781955,0.0023036401118038995,2.818697243782405,Kidney::kidney proximal convoluted tubule epithelial cell;Lung::NK cell,protein_coding,10
+Socs3,SOCS3,UP,2,2,0,1.7242705741427802,0.0006825328152045271,2.0092254429612932,Kidney::kidney collecting duct principal cell;Kidney::kidney distal convoluted tubule epithelial cell,protein_coding,11
+Sparc,SPARC,DOWN,1,0,1,-2.759385164234043,0.001589661240992714,2.759385164234043,Lung::classical monocyte,protein_coding,11
+Spnb2,,UP,1,1,0,0.8802480006990769,0.011299817995499232,0.8802480006990769,Lung::bronchial smooth muscle cell,unknown,unknown
+Spp1,SPP1,UP,2,2,0,0.8524930958641963,0.011040797115492237,0.9269937564188169,Kidney::kidney collecting duct principal cell;Kidney::kidney distal convoluted tubule epithelial cell,protein_coding,5
+Srgn,SRGN,UP,1,1,0,0.9773860181052695,0.01918647286680984,0.9773860181052695,Lung::alveolar macrophage,protein_coding,10
+Stat3,STAT3,UP,2,2,0,1.128947841680394,0.014908245650064132,1.295445342057932,Kidney::kidney distal convoluted tubule epithelial cell;Kidney::kidney loop of Henle thick ascending limb epithelial cell,protein_coding,11
+Stmn1,STMN1,UP,2,1,1,0.5981669163025775,0.00016181587617579497,2.26641566733815,Kidney::macrophage;Lung::alveolar macrophage,protein_coding,4
+Sult2a3,,UP,1,1,0,7.796939021894929,0.032839348066174154,7.796939021894929,Kidney::kidney collecting duct principal cell,protein_coding,7
+Tagln2,TAGLN2,UP,1,1,0,2.2211159047681894,0.013252338963089808,2.2211159047681894,Kidney::kidney distal convoluted tubule epithelial cell,protein_coding,1
+Tmem86a,TMEM86A,DOWN,1,0,1,-1.1737877199449425,0.025106996673153564,1.1737877199449425,Kidney::kidney loop of Henle thick ascending limb epithelial cell,protein_coding,7
+Tmsb10,,UP,1,1,0,1.187308400632478,0.003911961765049456,1.187308400632478,Kidney::kidney loop of Henle thick ascending limb epithelial cell,protein_coding,6
+Tnfrsf12a,TNFRSF12A,UP,1,1,0,1.2624357403350672,0.02162060555656627,1.2624357403350672,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,17
+Tpd52l1,TPD52L1,DOWN,1,0,1,-1.334773109783371,0.032839348066174154,1.334773109783371,Kidney::kidney collecting duct principal cell,protein_coding,10
+Trib1,TRIB1,UP,1,1,0,1.6222899214294062,0.0070657712508249235,1.6222899214294062,Kidney::kidney collecting duct principal cell,protein_coding,15
+Tsc22d1,TSC22D1,UP,1,1,0,0.7981081099865285,0.005244921050764558,0.7981081099865285,Kidney::kidney loop of Henle thick ascending limb epithelial cell,protein_coding,14
+Tspan1,TSPAN1,UP,1,1,0,0.9884083631956598,0.01925555729044811,0.9884083631956598,Kidney::kidney collecting duct principal cell,protein_coding,4
+Ttr,TTR,DOWN,1,0,1,-1.3708017289889745,7.406747776126666e-05,1.3708017289889745,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,18
+Ubb,UBB,DOWN,1,0,1,-0.6676576186120092,0.01371661764349449,0.6676576186120092,Lung::non-classical monocyte,protein_coding,11
+Ugt2b38,,DOWN,1,0,1,-0.5379764187955608,5.607521877959037e-05,0.5379764187955608,Kidney::kidney proximal convoluted tubule epithelial cell,protein_coding,5
+Vim,VIM,UP,1,1,0,1.7092310367459678,0.0002834611019796656,1.7092310367459678,Kidney::macrophage,protein_coding,2
+Wapal,,UP,1,1,0,1.627725865334203,0.012632959350277397,1.627725865334203,Lung::alveolar macrophage,unknown,unknown
+Wnk1,WNK1,UP,1,1,0,1.0364368667128405,0.032839348066174154,1.0364368667128405,Kidney::kidney collecting duct principal cell,protein_coding,6

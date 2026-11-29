@@ -1,0 +1,7 @@
+family,test,gene_set,source,source_accession,universe_n,n_set_in_universe,n_signature_in_universe,observed_overlap,expected_overlap,fold_enrichment,p_value,q_value_bh
+C,GO_cell_growth enrichment in P1d,GO_cell_growth,Gene Ontology,GO:0016049,11858,99,119,0,0.9935064935064936,0.0,1.0,1.0
+C,GO_cell_growth enrichment in P1m,GO_cell_growth,Gene Ontology,GO:0016049,11858,99,1872,13,15.628942486085343,0.8317901234567902,0.8047303368875949,1.0
+C,GO_cell_growth direction agreement P1d vs P1m,GO_cell_growth,Gene Ontology,GO:0016049,0,0,0,0,,,,
+C,KEGG_mTOR_signaling enrichment in P1d,KEGG_mTOR_signaling,KEGG pathway,mmu04150,11858,126,119,0,1.2644628099173554,0.0,1.0,1.0
+C,KEGG_mTOR_signaling enrichment in P1m,KEGG_mTOR_signaling,KEGG pathway,mmu04150,11858,126,1872,17,19.8913813459268,0.8546415004748339,0.7952507469780925,1.0
+C,KEGG_mTOR_signaling direction agreement P1d vs P1m,KEGG_mTOR_signaling,KEGG pathway,mmu04150,0,0,0,0,,,,
