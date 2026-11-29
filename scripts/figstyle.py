@@ -1,4 +1,12 @@
-"""Shared visual style for Agescape main figures 1-4.
+"""Shared visual style for Agescape main figures 1-5.
+
+Journal look (serif, Nov 29, 2026): STIXGeneral, the serif designed for
+scientific publishing (bundled with matplotlib; no STIX or Times system
+font is installed on Beast, and no LaTeX is available for usetex, so the
+matplotlib-bundled STIX is the scientific serif here). The paper body
+itself is LaTeX default Computer Modern; STIX is the matching journal
+serif for the figures. Fallbacks are Liberation Serif (Times metric) and
+DejaVu Serif.
 
 One consistent visual system (Okabe-Ito colorblind-safe palette):
   BLUE      #0072B2  falls / negative direction
@@ -9,8 +17,11 @@ One consistent visual system (Okabe-Ito colorblind-safe palette):
   INK       #333333  text and axes
   GRID      #E5E5E5  light gridlines
 
-Rules: same fonts everywhere, despined axes, zero line in dark grey,
-95 percent intervals on every slope, units on every axis, no clutter.
+Rules: same serif everywhere, despined axes, generous whitespace between
+panels and between text and plot elements, panel labels large and clearly
+separated, 95 percent intervals on every slope, units on every axis,
+no clutter, no decoration. Text is sized for legibility at the final
+print width (7.2 in; Figure 5 is 9.0 in).
 """
 import matplotlib
 matplotlib.use("Agg")
@@ -28,14 +39,17 @@ GRID = "#E5E5E5"
 LIGHT_BLUE = "#56B4E9"
 
 plt.rcParams.update({
-    "font.family": "DejaVu Sans",
-    "font.size": 10,
-    "axes.titlesize": 11,
+    "font.family": "serif",
+    "font.serif": ["STIXGeneral", "Liberation Serif", "DejaVu Serif"],
+    "mathtext.fontset": "stix",
+    "font.size": 11,
+    "axes.titlesize": 12.5,
     "axes.titleweight": "bold",
-    "axes.labelsize": 10,
-    "xtick.labelsize": 9,
-    "ytick.labelsize": 9,
-    "legend.fontsize": 9,
+    "axes.labelsize": 11,
+    "xtick.labelsize": 10,
+    "ytick.labelsize": 10,
+    "legend.fontsize": 10,
+    "axes.linewidth": 1.0,
     "axes.edgecolor": INK,
     "axes.labelcolor": INK,
     "text.color": INK,
@@ -53,12 +67,12 @@ def style_ax(ax, xgrid=True):
     ax.spines["left"].set_color(INK)
     ax.spines["bottom"].set_color(INK)
     if xgrid:
-        ax.xaxis.grid(True, color=GRID, linewidth=0.7, linestyle="-")
+        ax.xaxis.grid(True, color=GRID, linewidth=0.8, linestyle="-")
         ax.set_axisbelow(True)
-    ax.tick_params(length=3, color=INK)
+    ax.tick_params(length=4, color=INK)
 
 
-def zero_line(ax, color=INK, lw=0.9):
+def zero_line(ax, color=INK, lw=1.1):
     ax.axvline(0, color=color, linewidth=lw, linestyle="-", zorder=1)
 
 
@@ -70,8 +84,8 @@ def dir_color(effect, significant=True):
 
 
 def forest(ax, labels, effects, los, his, colors, qlabels=None,
-           xlim=None, xlabel="", marker="o", ms=6, elinewidth=1.4,
-           labelsize=9, qsize=8, opens=None, qlabel_x=None):
+           xlim=None, xlabel="", marker="o", ms=7, elinewidth=1.8,
+           labelsize=10.5, qsize=9.5, opens=None, qlabel_x=None):
     """Horizontal forest plot. Rows listed top to bottom as given.
     `opens`: optional list of bool; an open (unfilled) marker marks a
     non-significant row. `qlabel_x`: x (data coords) for the q/p labels;
@@ -86,7 +100,7 @@ def forest(ax, labels, effects, los, his, colors, qlabels=None,
                 solid_capstyle="round", zorder=2)
         ax.plot([eff], [yi], marker=marker, markersize=ms, color=c,
                 markerfacecolor="white" if op else c,
-                markeredgecolor=c, markeredgewidth=0.9 if op else 0.7,
+                markeredgecolor=c, markeredgewidth=1.0 if op else 0.8,
                 zorder=3)
     ax.set_yticks(y)
     ax.set_yticklabels(labels, fontsize=labelsize)
@@ -103,21 +117,24 @@ def forest(ax, labels, effects, los, his, colors, qlabels=None,
 
 
 def save_fig(fig, outdir, stem):
-    """Save PDF (vector, for the tex) and PNG at 200 dpi (for the Doc)."""
+    """Save PDF (vector, for the tex) and PNG at 200 dpi (for the Doc).
+    pad_inches gives the right-edge q/p labels breathing room instead of
+    sitting flush on the figure edge."""
     pdf = outdir / (stem + ".pdf")
     png = outdir / (stem + ".png")
-    fig.savefig(pdf, format="pdf", bbox_inches="tight")
-    fig.savefig(png, format="png", dpi=200, bbox_inches="tight")
+    fig.savefig(pdf, format="pdf", bbox_inches="tight", pad_inches=0.15)
+    fig.savefig(png, format="png", dpi=200, bbox_inches="tight",
+                pad_inches=0.15)
     return pdf, png
 
 
 def legend_handles():
     return [
         Line2D([0], [0], marker="o", color="w", markerfacecolor=VERMILION,
-               markersize=7, label="Rises with age"),
+               markersize=8, label="Rises with age"),
         Line2D([0], [0], marker="o", color="w", markerfacecolor=BLUE,
-               markersize=7, label="Falls with age"),
+               markersize=8, label="Falls with age"),
         Line2D([0], [0], marker="o", color="w", markerfacecolor="white",
-               markeredgecolor=GREY, markersize=7,
+               markeredgecolor=GREY, markersize=8,
                label="Not significant"),
     ]

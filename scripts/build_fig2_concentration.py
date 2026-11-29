@@ -148,9 +148,9 @@ def main():
     b = load_panel_b()
 
     fig = plt.figure(figsize=(7.2, 10.0))
-    gs = GridSpec(2, 1, height_ratios=[6, 8], hspace=0.65, figure=fig)
+    gs = GridSpec(2, 1, height_ratios=[6, 8], hspace=0.8, figure=fig)
     fig.suptitle("Per-cell expression concentrates on fewer genes with age",
-                 fontsize=12, fontweight="bold", y=0.995)
+                 fontsize=14, fontweight="bold", y=0.995)
 
     # --- Panel A: heart + blood forest, SD per decade ------------------
     axA = fig.add_subplot(gs[0, 0])
@@ -180,7 +180,7 @@ def main():
            xlabel="Change, standard deviations per decade "
                   "(negative = concentrating on fewer genes)",
            opens=opens)
-    axA.set_title("A  Heart and blood: concentration falls", loc="left")
+    axA.set_title("A  Heart and blood: concentration falls", loc="left", fontsize=13)
     style_ax(axA)
     axA.axhline(2.5, color=INK, linewidth=0.8)
     # Horizontal legend below the x label (the panel is too crowded for
@@ -195,7 +195,7 @@ def main():
     # depth bands by molecules per cell (caption spells them out).
     from matplotlib.gridspec import GridSpecFromSubplotSpec
     gsB = GridSpecFromSubplotSpec(3, 1, subplot_spec=gs[1, 0],
-                                  height_ratios=[2, 2, 4], hspace=0.7)
+                                  height_ratios=[2, 2, 4], hspace=0.9)
     # B1: scatter (Hellinger distance per decade).
     ax1 = fig.add_subplot(gsB[0, 0])
     forest(ax1,
@@ -208,7 +208,7 @@ def main():
            xlim=(-0.0012, 0.0032),
            xlabel="Scatter (Hellinger distance per decade)",
            opens=[True, False])
-    ax1.set_title("B1  Within-cell scatter", loc="left", fontsize=10)
+    ax1.set_title("B1  Within-cell scatter", loc="left", fontsize=12)
     style_ax(ax1)
     # B2: Shannon entropy (raw units per decade).
     ax2 = fig.add_subplot(gsB[1, 0])
@@ -222,7 +222,7 @@ def main():
            xlim=(-0.012, 0.020),
            xlabel="Shannon entropy (units per decade)",
            opens=[True, True])
-    ax2.set_title("B2  Shannon entropy", loc="left", fontsize=10)
+    ax2.set_title("B2  Shannon entropy", loc="left", fontsize=12)
     style_ax(ax2)
     # B3: off-program E2 (genes per cell per decade).
     ax3 = fig.add_subplot(gsB[2, 0])
@@ -241,13 +241,13 @@ def main():
            xlim=(-1.1, 2.6),
            xlabel="Off-program count (E2, genes per cell per decade)",
            opens=[True, False, False, True])
-    ax3.set_title("B3  Off-program count", loc="left", fontsize=10)
+    ax3.set_title("B3  Off-program count", loc="left", fontsize=12)
     style_ax(ax3)
-    fig.text(0.5, 0.475,
-             "B  Brain (Mount Sinai brain samples, 209 donors, 21 cell "
-             "types): no overall change; microglia go the other way. "
-             "Slopes are raw units per decade, not SD units.",
-             ha="center", fontsize=9.5, fontweight="bold", color=INK)
+    fig.text(0.5, 0.48,
+             "B  Brain (Mount Sinai brain samples, 209 donors, 21 cell types):\n"
+             "no overall change; microglia go the other way. Slopes are raw "
+             "units per decade, not SD units.",
+             ha="center", fontsize=10.5, fontweight="bold", color=INK)
 
     OUT.mkdir(parents=True, exist_ok=True)
     pdf, png = save_fig(fig, OUT, "fig2_concentration")

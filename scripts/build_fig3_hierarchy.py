@@ -136,7 +136,8 @@ def load_levels12():
     return l1, lvl2
 
 
-def obs_null_panel(ax, data, order, title, xmax, qlabel_x=None):
+def obs_null_panel(ax, data, order, title, xmax, qlabel_x=None,
+                   title_size=13):
     """Observed (filled, species colour) vs null mean (open grey circle).
     No per-panel legend: one figure-level legend sits at the bottom.
     `qlabel_x` places the p/verdict labels just right of the longest
@@ -155,12 +156,12 @@ def obs_null_panel(ax, data, order, title, xmax, qlabel_x=None):
         vc = GREEN if p < 0.05 else GREY
         xq = qlabel_x if qlabel_x is not None else xmax
         ax.text(xq, yi, f"p {p:.3g} ({verdict})", va="center", ha="left",
-                fontsize=8.5, color=vc, fontweight="bold")
+                fontsize=9.5, color=vc, fontweight="bold")
     ax.set_yticks(y)
-    ax.set_yticklabels(order, fontsize=9.5)
+    ax.set_yticklabels(order, fontsize=10.5)
     ax.set_xlim(0, xmax)
     ax.set_xlabel("Mean correlation of per-gene age slopes")
-    ax.set_title(title, loc="left")
+    ax.set_title(title, loc="left", fontsize=title_size)
     style_ax(ax)
 
 
@@ -169,9 +170,10 @@ def main():
     l1, l2 = load_levels12()
 
     fig = plt.figure(figsize=(7.2, 8.5))
-    gs = GridSpec(2, 2, hspace=0.7, wspace=0.35, figure=fig)
+    gs = GridSpec(2, 2, hspace=0.85, wspace=0.55, figure=fig)
+    fig.subplots_adjust(bottom=0.16)
     fig.suptitle("Agreement breaks as the comparison widens",
-                 fontsize=12, fontweight="bold", y=0.995)
+                 fontsize=14, fontweight="bold", y=0.995)
 
     # --- A: Level 0, share of units with at least one significant gene --
     # The count text goes inside wide bars (white) and outside narrow
@@ -190,21 +192,22 @@ def main():
         txt = f"{d['n_sig']} of {d['n_units']} units, {d['total']:,} genes"
         if s >= 70:
             axA.text(s / 2, yi, txt, va="center", ha="center",
-                     fontsize=8.5, color="white", fontweight="bold")
+                     fontsize=9.5, color="white", fontweight="bold")
         else:
-            axA.text(s + 1.5, yi, txt, va="center", fontsize=8.5)
+            axA.text(s + 1.5, yi, txt, va="center", fontsize=9.5)
     axA.set_yticks(y)
-    axA.set_yticklabels(order0, fontsize=9.5)
+    axA.set_yticklabels(order0, fontsize=10.5)
     axA.set_xlim(0, 100)
     axA.set_xlabel("Units with at least one significant gene (%)")
-    axA.set_title("A  Level 0: signal in single cell types", loc="left")
+    axA.set_title("A  Level 0: signal in single types", loc="left", fontsize=13)
     style_ax(axA, xgrid=False)
     axA.xaxis.grid(True, color="#E5E5E5", linewidth=0.7)
 
     # --- B: Level 1, within one tissue/cohort ----------------------------
     axB = fig.add_subplot(gs[0, 1])
     obs_null_panel(axB, l1, ["Mouse", "Human", "Fly", "Worm"],
-                   "B  Level 1: agreement within one tissue", xmax=0.62)
+                   "B  Level 1: within-tissue agreement", xmax=0.62,
+                   qlabel_x=0.40)
 
     # --- C: Level 2, across tissues/cohorts of one species ---------------
     # The worm single-stratum note is in the caption, not in the figure.
@@ -212,41 +215,41 @@ def main():
     # at the panel edge, so they do not spill into panel D.
     axC = fig.add_subplot(gs[1, 0])
     obs_null_panel(axC, l2, ["Mouse", "Human", "Fly"],
-                   "C  Level 2: agreement across tissues", xmax=0.22,
+                   "C  Level 2: across tissues", xmax=0.22,
                    qlabel_x=0.10)
 
     # --- D: Level 3, across species: below chance ------------------------
     # The gold dashed line is the chance level; it is named in the panel
     # title, not with a floating text that collides with the title.
-    gsD = GridSpecFromSubplotSpec(1, 2, subplot_spec=gs[1, 1], wspace=0.65)
+    gsD = GridSpecFromSubplotSpec(1, 2, subplot_spec=gs[1, 1], wspace=0.8)
     axD1 = fig.add_subplot(gsD[0, 0])
     axD1.barh(0, L3["gene_agree"], height=0.5, color=VERMILION, zorder=2)
     axD1.axvline(L3["gene_chance"], color=GOLD, linewidth=1.4,
                  linestyle="--", zorder=3)
-    axD1.text(L3["gene_agree"] / 2, 0, "0.391", fontsize=9, ha="center",
+    axD1.text(L3["gene_agree"] / 2, 0, "0.391", fontsize=10, ha="center",
               va="center", color="white", fontweight="bold")
     axD1.set_yticks([])
     axD1.set_xlim(0, 0.62)
     axD1.set_xlabel("Sign agreement\n(28 matched pairs)")
-    axD1.set_title("Genes", loc="left", fontsize=10)
+    axD1.set_title("Genes", loc="left", fontsize=11.5)
     style_ax(axD1, xgrid=False)
     axD2 = fig.add_subplot(gsD[0, 1])
     axD2.barh(0, 100 * L3["func_agree"], height=0.5, color=VERMILION, zorder=2)
     axD2.axvline(100 * L3["func_expected"], color=GOLD, linewidth=1.4,
                  linestyle="--", zorder=3)
-    axD2.text(100 * L3["func_agree"] / 2, 0, "19.7%", fontsize=9,
+    axD2.text(100 * L3["func_agree"] / 2, 0, "19.7%", fontsize=10,
               ha="center", va="center", color="white", fontweight="bold")
     axD2.set_yticks([])
     axD2.set_xlim(0, 50)
     axD2.set_xlabel("Functions agreeing (%)\n(1,423 rows)")
-    axD2.set_title("Functions", loc="left", fontsize=10)
+    axD2.set_title("Functions", loc="left", fontsize=11.5)
     style_ax(axD2, xgrid=False)
     fig.text(0.75, 0.46,
              "D  Level 3: across species, below chance\n"
              "(gold line = chance 0.5 for genes, expected 38.6% for "
              "functions)\n"
              "Formal verdicts: 0 agree, 1 disagree, 1,422 unclear.",
-             ha="center", fontsize=9.5, fontweight="bold", color=INK)
+             ha="center", fontsize=10.5, fontweight="bold", color=INK)
     # One figure-level legend for panels B and C.
     fig.legend(handles=[
         Line2D([0], [0], marker="o", color="w", markerfacecolor="white",
@@ -255,7 +258,7 @@ def main():
         Line2D([0], [0], marker="o", color="w", markerfacecolor=INK,
                markersize=7, label="Observed"),
     ], loc="lower center", bbox_to_anchor=(0.5, 0.005), ncol=2,
-        frameon=False, fontsize=9)
+        frameon=False, fontsize=10)
 
     OUT.mkdir(parents=True, exist_ok=True)
     pdf, png = save_fig(fig, OUT, "fig3_hierarchy")

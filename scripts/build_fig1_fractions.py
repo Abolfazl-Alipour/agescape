@@ -131,7 +131,7 @@ def row_data(r, prop_info):
     }
 
 
-def forest_group(ax, rows, title, show_xlabel=False, title_pad=2,
+def forest_group(ax, rows, title, show_xlabel=False, title_pad=6,
                  xlim=None, xlabel=None):
     """One forest group (head, body, or worm) with its own group title.
     The worm ARSC slope (0.2275/day) is far larger than any fly slope,
@@ -142,10 +142,11 @@ def forest_group(ax, rows, title, show_xlabel=False, title_pad=2,
            [d["slope"] for d in rows],
            [d["lo"] for d in rows], [d["hi"] for d in rows],
            colors, qlabels=[f"q {d['q']:.2g}" for d in rows],
+           labelsize=9.0, qsize=8.5,
            xlim=xlim if xlim is not None else B_XLIM,
            xlabel=xlabel if xlabel is not None else
            (B_XLABEL if show_xlabel else ""))
-    ax.set_title(title, loc="left", fontsize=10, pad=title_pad)
+    ax.set_title(title, loc="left", fontsize=12, pad=title_pad)
     style_ax(ax)
     if not show_xlabel:
         ax.tick_params(labelbottom=False)
@@ -202,10 +203,10 @@ def main():
     assert len(all_rows) == 24, f"expected 24 headline rows, got {len(all_rows)}"
 
     # --- Build the figure ----------------------------------------------
-    fig = plt.figure(figsize=(7.2, 10.5))
-    gs = GridSpec(3, 1, height_ratios=[3, 21, 24], hspace=0.55, figure=fig)
+    fig = plt.figure(figsize=(7.2, 13.0))
+    gs = GridSpec(3, 1, height_ratios=[3, 22, 23], hspace=0.3, figure=fig)
     fig.suptitle("Cell-type fractions shift in a few specific types",
-                 fontsize=12, fontweight="bold", y=0.995)
+                 fontsize=14, fontweight="bold", y=0.995)
 
     # Panel A: mammalian forest (per year).
     axA = fig.add_subplot(gs[0, 0])
@@ -215,15 +216,16 @@ def main():
            [d["lo"] for d in mam_rows], [d["hi"] for d in mam_rows],
            [dir_c(d) for d in mam_rows],
            qlabels=[f"q {d['q']:.2g}" for d in mam_rows],
+           labelsize=10.0, qsize=9.0,
            xlim=(-0.022, 0.038),
            xlabel="CLR slope per year (log share of cells in the organ)")
     axA.set_title("A  Human brain, Mount Sinai brain samples, 209 donors",
-                  loc="left")
+                  loc="left", fontsize=13)
     style_ax(axA)
 
     # Panel B: fly + worm, three grouped sub-axes sharing the x scale.
     gsB = GridSpecFromSubplotSpec(3, 1, subplot_spec=gs[1, 0],
-                                  height_ratios=[11, 9, 1], hspace=0.45)
+                                  height_ratios=[11, 9, 1], hspace=0.25)
     axBh = fig.add_subplot(gsB[0, 0])
     forest_group(axBh, head, "B  Fruit fly head, Aging Fly Cell Atlas, "
                  "36 pools (11 rows)")
@@ -241,27 +243,27 @@ def main():
     labels = ([MAMMALIAN_SHORT[d["cell_type"]] for d in mam_rows] +
               [FLY_SHORT[d["cell_type"]] for d in head + body + worm_rows])
     y = np.arange(len(labels) - 1, -1, -1, dtype=float)
-    axC.plot(vals, y, "o", color=GREEN, markersize=5,
+    axC.plot(vals, y, "o", color=GREEN, markersize=6,
              markeredgecolor="white", markeredgewidth=0.7, zorder=3)
     axC.axvline(-np.log10(0.05), color=GOLD, linewidth=1.2,
                 linestyle="--", zorder=1)
     axC.text(-np.log10(0.05), len(labels) - 0.2, "q = 0.05",
-             fontsize=8.5, color=GOLD, ha="left", va="bottom")
+             fontsize=9.5, color=GOLD, ha="left", va="bottom")
     axC.set_yticks(y)
-    axC.set_yticklabels(labels, fontsize=9)
+    axC.set_yticklabels(labels, fontsize=10)
     axC.set_xlabel("Propeller confirmation: -log10(propeller q), "
                    "577-test correction (right of the line = passes)")
     axC.set_xlim(0, 7.5)
     axC.set_title("C  Propeller, a second method, confirms all 24 rows",
-                  loc="left")
+                  loc="left", fontsize=13)
     style_ax(axC)
     for yi, d in zip(y, all_rows):
         axC.text(7.5, yi, f"q {d['prop_q']:.2g}", va="center", ha="left",
-                 fontsize=8, color=INK)
+                 fontsize=9, color=INK)
     fig.text(0.5, 0.01,
              "577 fractions tested (114 mouse, 285 human, 162 fly, 16 worm); "
              "39 pass correction. All 24 headline rows pass propeller too.",
-             ha="center", fontsize=8.5, color=GREY)
+             ha="center", fontsize=9.5, color=GREY)
 
     OUT.mkdir(parents=True, exist_ok=True)
     pdf, png = save_fig(fig, OUT, "fig1_fractions")
