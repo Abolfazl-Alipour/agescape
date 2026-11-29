@@ -107,7 +107,7 @@ def is_clean_gene(gene, biotypes):
     return True
 
 
-def tested_genes(pattern):
+def load_tested_genes(pattern):
     """Union of genes with a non-missing raw p-value across DE files
     matching the glob pattern. Returns a set of mouse gene symbols."""
     tested = set()
@@ -157,8 +157,8 @@ def main():
     p1_dir = dict(zip(p1["mouse_gene_symbol"].astype(str), p1["direction"]))
 
     # --- Tested-gene universes ---
-    dev_tested = tested_genes("followup-hyperfunction-dev-de_*.csv")
-    p1m_tested = tested_genes("followup-mature-p1m-de_*.csv")
+    dev_tested = load_tested_genes("followup-hyperfunction-dev-de_*.csv")
+    p1m_tested = load_tested_genes("followup-mature-p1m-de_*.csv")
     universe_p1m = dev_tested & p1m_tested
     universe_p1 = set(dev_tested)
     chrom_df = pd.read_csv(REF_DIR / "mouse-gene-chromosomes.csv").set_index(
