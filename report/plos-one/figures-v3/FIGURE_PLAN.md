@@ -1,6 +1,7 @@
 # Agescape main figures, plan (figures-v3)
 
-Branch: `figures-main-five` (from tex head d1d28f4, Nov 29, 2026).
+Branch: `figures-serif-v2` (from master f5c05b6, Nov 29, 2026; serif restyle
+of the five figures built on `figures-main-five`).
 Every headline in the abstract now has a figure that shows and explains it.
 The insertion into the tex, Google Doc, and deck happens in a follow-up step
 after the macrophage-removal job lands; this job builds the figures only.
@@ -10,7 +11,20 @@ after the macrophage-removal job lands; this job builds the figures only.
 Okabe-Ito colorblind-safe palette. Blue #0072B2 = falls with age.
 Vermilion #D55E00 = rises with age. Green #009E73 = passes or confirms.
 Grey #7F7F7F = null or not significant (open marker). Gold #E69F00 =
-reference and chance lines only. DejaVu Sans throughout. Despine axes.
+reference and chance lines only. STIXGeneral throughout (Nov 29, 2026
+serif restyle): STIX is the serif designed for scientific publishing,
+bundled with matplotlib; no STIX or Times system font is installed on
+Beast and no LaTeX is available for usetex, so the matplotlib-bundled
+STIX is the scientific serif here (fallbacks: Liberation Serif, DejaVu
+Serif). The paper body is LaTeX default Computer Modern; STIX is the
+matching journal serif for the figures. Base size 11 pt, panel titles
+13 pt bold, figure titles 14 pt bold, tick labels 10 pt, q/p labels
+9.5 pt. Generous whitespace between panels and between text and plot
+elements; panel labels large and clearly separated; right-edge q/p
+labels get 0.15 in of padding instead of sitting flush on the figure
+edge. Despine axes. Row pitch is measured, not guessed: Figure 1 at
+13.0 in gives 11.2 to 11.5 pt between rows, which clears the 9 to 9.5 pt
+row labels; at 10.5 in the pitch was 6.3 to 7.5 pt and the labels overlapped.
 95 percent intervals on every slope. Units on every axis. Direct labels,
 no clutter. Every figure and caption stands alone: each term is spelled
 out at first use in that figure and caption, and only established field
@@ -29,7 +43,12 @@ SI figures are unchanged and are not counted as main figures.
 ## Figure 1. Cell-type fractions shift in a few specific types
 
 - File: `report/plos-one/figures-v3/fig1_fractions.pdf` (and .png, 200 dpi)
-- Size: 7.2 x 10.5 in.
+- Size: 7.2 x 13.0 in. (was 10.5 in; raised Nov 29, 2026, serif restyle:
+  measured row pitch 6.3 pt in the fly head group and 7.5 pt in the propeller
+  panel at 10.5 in, while a 9.5 pt serif label needs about 11.4 pt of line
+  height, so the row labels overlapped. At 13.0 in the measured pitch is
+  11.2 to 11.5 pt and every label clears. Row labels: panel A 10 pt,
+  panel B 9 pt, panel C 9.5 pt; q labels 9, 8.5, 9 pt.)
 - Plot script: `scripts/build_fig1_fractions.py` (style: `scripts/figstyle.py`)
 - Results subsection: "Cell-type fractions shift in specific cell types
   from maturity onward" (tex line 251).
@@ -259,10 +278,14 @@ supported.
 ## Figure 5. Interneuron correlations replicate across two cohorts
 
 - File: `report/plos-one/figures-v3/fig5-interneuron.pdf` (and .png)
-- Plot script: `scripts/build_fig5_interneuron.py` (copy only; the
-  figure is NOT rebuilt). Source: `report/plos-one/figures-v2/
-  fig4-interneuron.pdf`, copied byte-identical (md5 verified by the
-  script). The PNG is rendered at 200 dpi with pdftoppm.
+- Plot script: `scripts/build_fig5_interneuron.py` (REBUILT Nov 29,
+  2026 in the serif journal style; no longer a byte copy). Source design:
+  `scripts/build_optimization_figures.py::fig4_interneuron`, same data
+  file `results/followup-mature-interneuron-genes.csv`, same four panels,
+  same common axis scale (0.012), same TRMT11 annotations, same ring
+  counts (VIP 4, PVALB 8, SST 41, GABA 0, asserted by the script). Only
+  the typography and spacing changed (STIX serif, larger type, more
+  whitespace). Size 9.0 x 7.6 in, as before.
 - Results subsection: "Interneuron correlations replicate across two
   cohorts" (tex line 368). The tex caption already exists (tex line
   374) and is used verbatim below. Renumbering happens at insertion,

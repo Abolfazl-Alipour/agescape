@@ -129,15 +129,15 @@ def main():
     cd4, disp = load_dispersion()
 
     fig = plt.figure(figsize=(7.2, 9.0))
-    gs = GridSpec(2, 1, height_ratios=[11, 5], hspace=0.6, figure=fig)
+    gs = GridSpec(2, 1, height_ratios=[11, 5], hspace=0.75, figure=fig)
     fig.suptitle("Whole-profile drift and disorder do not rise in general",
-                 fontsize=12, fontweight="bold", y=0.995)
+                 fontsize=14, fontweight="bold", y=0.995)
 
     # --- Panel A: drift forest, three grouped sub-axes ------------------
     # Group 1: overall (mouse + human). Group 2: mouse organs.
     # Group 3: human, by depth model.
     gsA = GridSpecFromSubplotSpec(3, 1, subplot_spec=gs[0, 0],
-                                  height_ratios=[2, 4, 5], hspace=0.5)
+                                  height_ratios=[2, 4, 5], hspace=0.6)
     axA1 = fig.add_subplot(gsA[0, 0])
     forest(axA1,
            ["Mouse, all tissues (depth-adjusted)",
@@ -151,7 +151,7 @@ def main():
            xlim=(-0.55, 1.05), xlabel="",
            opens=[True, True])
     axA1.set_title("A  Whole-profile drift: both null, for different reasons",
-                   loc="left")
+                   loc="left", fontsize=13)
     style_ax(axA1)
     axA1.tick_params(labelbottom=False)
     axA2 = fig.add_subplot(gsA[1, 0])
@@ -165,7 +165,7 @@ def main():
            qlabels=[f"p {o[1]['p']:.2g}  (n = {o[1]['n']})" for o in organs],
            xlim=(-0.55, 1.05), xlabel="",
            opens=[o[1]["p"] >= 0.05 for o in organs])
-    axA2.set_title("Mouse organs (disagree in sign)", loc="left", fontsize=10)
+    axA2.set_title("Mouse organs (disagree in sign)", loc="left", fontsize=12)
     style_ax(axA2)
     axA2.tick_params(labelbottom=False)
     axA3 = fig.add_subplot(gsA[2, 0])
@@ -185,7 +185,7 @@ def main():
            xlabel="Whole-profile drift, SD change per tenth of lifespan "
                   "(Hellinger distance from a mature reference)",
            opens=[m[1]["p"] >= 0.05 for m in models])
-    axA3.set_title("Human, by depth model", loc="left", fontsize=10)
+    axA3.set_title("Human, by depth model", loc="left", fontsize=12)
     style_ax(axA3)
 
     # --- Panel B: disorder ----------------------------------------------
@@ -193,7 +193,7 @@ def main():
     # the longest error bar (qlabel_x) and the B2 row labels are short;
     # otherwise the labels spill into the neighbouring panel.
     gsB = GridSpecFromSubplotSpec(1, 2, subplot_spec=gs[1, 0],
-                                  width_ratios=[5, 6], wspace=0.5)
+                                  width_ratios=[5, 6], wspace=0.6)
     # B1: naive CD4 dispersion forest. The debiased row is a Bayesian
     # interval (direction probability 0.9997); the "two-thirds is bias"
     # note is in the caption.
@@ -215,7 +215,7 @@ def main():
            xlabel="Residual dispersion slope\nper decade (raw units)",
            opens=[False, False, False, True, True], qlabel_x=0.00115)
     axB1.set_title("B1  Naive CD4 T cells, Yazar blood", loc="left",
-                   fontsize=10)
+                   fontsize=12)
     style_ax(axB1)
 
     # B2: verdict-count stacked bars.
@@ -243,18 +243,18 @@ def main():
                           zorder=2)
                 if w >= 2:
                     axB2.text(left + w / 2, yi, str(w), ha="center",
-                              va="center", fontsize=9, fontweight="bold",
+                              va="center", fontsize=10, fontweight="bold",
                               color="white" if key in ("prove", "not_prove")
                               else INK)
                 left += w
         axB2.text(v["n"] + 0.6, yi, f"{v['prove']} of {v['n']}",
-                  va="center", fontsize=9, fontweight="bold", color=INK)
+                  va="center", fontsize=10, fontweight="bold", color=INK)
     axB2.set_yticks(y)
-    axB2.set_yticklabels([b[0] for b in bars], fontsize=9)
+    axB2.set_yticklabels([b[0] for b in bars], fontsize=10)
     axB2.set_xlim(0, 30)
     axB2.set_xlabel("Cell types")
     axB2.set_title("B2  Verdict counts: almost nothing proves", loc="left",
-                   fontsize=10)
+                   fontsize=12)
     style_ax(axB2, xgrid=False)
     axB2.xaxis.grid(True, color="#E5E5E5", linewidth=0.7)
     # Legend below the x label: the panel is too narrow for an in-axes
@@ -262,11 +262,11 @@ def main():
     axB2.legend(handles=[Patch(facecolor=c, edgecolor="white", label=l)
                          for _, l, c in segs],
                 loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=2,
-                frameon=False, fontsize=8.5)
+                frameon=False, fontsize=9.5)
     fig.text(0.5, 0.35,
-             "B  Disorder: one passing type (naive CD4 T cells), and no "
-             "general rise in disorder or coordination loss.",
-             ha="center", fontsize=9.5, fontweight="bold", color=INK)
+             "B  Disorder: one passing type (naive CD4 T cells),\n"
+             "and no general rise in disorder or coordination loss.",
+             ha="center", fontsize=10.5, fontweight="bold", color=INK)
 
     OUT.mkdir(parents=True, exist_ok=True)
     pdf, png = save_fig(fig, OUT, "fig4_drift")
