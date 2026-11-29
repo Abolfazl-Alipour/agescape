@@ -1,0 +1,7 @@
+family,test,gene_set,source,source_accession,universe_n,n_set_in_universe,n_signature_in_universe,observed_overlap,expected_overlap,fold_enrichment,p_value,q_value_bh
+C,GO_cell_growth enrichment in dev_pooled,GO_cell_growth,Gene Ontology,GO:0016049,15476,85,1848,10,10.149909537348153,0.9852304558186911,0.5701486532166424,0.6841783838599709
+C,GO_cell_growth enrichment in age_pooled,GO_cell_growth,Gene Ontology,GO:0016049,15476,85,4431,46,24.33671491341432,1.8901482868028727,6.924635634060933e-07,4.15478138043656e-06
+C,GO_cell_growth direction agreement dev vs age pooled,GO_cell_growth,Gene Ontology,GO:0016049,5,4,1,4,2.5,,0.37499999999999994,0.6841783838599709
+C,KEGG_mTOR_signaling enrichment in dev_pooled,KEGG_mTOR_signaling,KEGG pathway,cel04150,15476,77,1848,8,9.194623933833032,0.8700736492944284,0.7147068794883553,0.7147068794883553
+C,KEGG_mTOR_signaling enrichment in age_pooled,KEGG_mTOR_signaling,KEGG pathway,cel04150,15476,77,4431,39,22.046200568622382,1.7690123011720846,3.675988317663913e-05,0.0001102796495299174
+C,KEGG_mTOR_signaling direction agreement dev vs age pooled,KEGG_mTOR_signaling,KEGG pathway,cel04150,2,0,2,0,1.0,,0.5,0.6841783838599709

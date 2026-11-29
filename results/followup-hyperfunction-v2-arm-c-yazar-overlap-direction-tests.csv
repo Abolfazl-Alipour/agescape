@@ -1,0 +1,29 @@
+family,test,universe_n,n_signature_a,n_signature_b,observed_overlap,expected_overlap,fold_enrichment,p_value,q_value_bh,n_same_direction,n_reverse_direction
+B1,"CD14-low, CD16-positive monocyte overlap",11023,0.0,0.0,0,0.0,,,,,
+B1,CD14-positive monocyte overlap,12039,0.0,14.0,0,0.0,,,,,
+B1,"CD16-negative, CD56-bright natural killer cell, human overlap",10113,0.0,0.0,0,0.0,,,,,
+B1,"CD4-positive, alpha-beta cytotoxic T cell overlap",10609,0.0,0.0,0,0.0,,,,,
+B1,"central memory CD4-positive, alpha-beta T cell overlap",13868,20.0,122.0,3,0.17594462070954717,17.050819672131148,0.0006788125306030588,0.0013576250612061175,,
+B1,"central memory CD8-positive, alpha-beta T cell overlap",11134,14.0,15.0,0,0.01886114603915933,0.0,1.0,1.0,,
+B1,conventional dendritic cell overlap,10806,0.0,0.0,0,0.0,,,,,
+B1,"effector memory CD4-positive, alpha-beta T cell overlap",11631,6.0,17.0,2,0.008769667268506576,228.0588235294118,3.0058618339325237e-05,8.015631557153396e-05,,
+B1,"effector memory CD8-positive, alpha-beta T cell overlap",13025,5.0,84.0,1,0.032245681381957776,31.01190476190476,0.03183726739809553,0.05093962783695285,,
+B1,gamma-delta T cell overlap,11079,0.0,73.0,0,0.0,,,,,
+B1,memory B cell overlap,11834,0.0,7.0,0,0.0,,,,,
+B1,mucosal-associated invariant T cell overlap,10461,0.0,1.0,0,0.0,,,,,
+B1,naive B cell overlap,12086,0.0,51.0,0,0.0,,,,,
+B1,"naive thymus-derived CD4-positive, alpha-beta T cell overlap",13599,83.0,217.0,19,1.324435620266196,14.345733163067015,3.378030860897161e-17,2.702424688717729e-16,,
+B1,"naive thymus-derived CD8-positive, alpha-beta T cell overlap",12595,16.0,2237.0,4,2.841762604208019,1.4075771122038445,0.3129327023015066,0.4172436030686755,,
+B1,natural killer cell overlap,13069,0.0,64.0,0,0.0,,,,,
+B1,plasmablast overlap,10969,0.0,0.0,0,0.0,,,,,
+B1,regulatory T cell overlap,11064,1.0,5.0,0,0.0004519161243673174,0.0,1.0,1.0,,
+B1,transitional stage B cell overlap,11557,0.0,46.0,0,0.0,,,,,
+B1,pooled-union overlap,14686,120.0,2648.0,60,21.636933133596624,2.773036253776435,1.3272836498148383e-15,5.309134599259353e-15,,
+B2,"central memory CD4-positive, alpha-beta T cell direction agreement",3,,,3,1.5,,0.25,0.3333333333333333,3.0,0.0
+B2,"effector memory CD4-positive, alpha-beta T cell direction agreement",2,,,2,1.0,,0.5,0.5714285714285714,2.0,0.0
+B2,"effector memory CD8-positive, alpha-beta T cell direction agreement",1,,,1,0.5,,1.0,1.0,1.0,0.0
+B2,"naive thymus-derived CD4-positive, alpha-beta T cell direction agreement",19,,,19,9.5,,3.814697265624999e-06,7.629394531249998e-06,19.0,0.0
+B2,"naive thymus-derived CD8-positive, alpha-beta T cell direction agreement",4,,,4,2.0,,0.125,0.2,4.0,0.0
+B2,pooled unique-gene mean-log2FC direction (PRIMARY),60,,,48,30.0,,3.183628737933608e-06,7.629394531249998e-06,48.0,12.0
+B2,pooled unit-gene-pair direction,29,,,29,14.5,,3.725290298461919e-09,2.980232238769535e-08,29.0,0.0
+B2,pooled unique-gene majority-vote direction,27,,,27,13.5,,1.4901161193847673e-08,5.960464477539069e-08,27.0,0.0

@@ -1,0 +1,6 @@
+tissue,n_donors_total,n_de_p0_dev,n_de_uniform_before_clean,design_actual,sex_term_status,sex_term_reason,n_tested_genes,n_bh_pvalues,bh_max_abs_discrepancy,bh_pass,runtime_s
+Whole Blood,415,7939,7149,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",42987,42986,2.220446049250313e-16,True,119.58134627342224
+Muscle - Skeletal,446,4314,3739,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",44630,44630,2.220446049250313e-16,True,119.49633812904358
+Lung,326,3658,2784,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",46231,46231,2.220446049250313e-16,True,103.31368279457092
+Ovary,120,1387,1227,~ age_group,dropped,sex has no variation,41764,41764,2.220446049250313e-16,True,77.80405354499817
+Testis,205,541,438,~ age_group,dropped,sex has no variation,50057,50057,2.220446049250313e-16,True,95.83400559425354

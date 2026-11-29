@@ -1,0 +1,2 @@
+model,fetch_start_utc,fetch_end_utc,retrieved_date,n_gene_set_rows,gencode_v26_download_ok,worm_ensembl_wbcel235_download_ok,n_GO_cell_growth_fly,n_GO_cell_growth_human,n_GO_cell_growth_mouse,n_GO_cell_growth_worm,n_KEGG_mTOR_signaling_fly,n_KEGG_mTOR_signaling_human,n_KEGG_mTOR_signaling_mouse,n_KEGG_mTOR_signaling_worm
+Muse Spark,2026-11-29T09:26:21.236467+00:00,2026-11-29T09:26:46.115679+00:00,2026-11-29,1679,True,True,150,400,545,88,100,158,158,80

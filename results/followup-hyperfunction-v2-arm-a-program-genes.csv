@@ -1,0 +1,7 @@
+gene_set,source,source_accession,signature,n_set_genes_total,n_set_genes_in_clean_universe,n_set_genes_in_signature,n_set_genes_up_in_signature,n_set_genes_down_in_signature,genes_in_signature
+GO_cell_growth,Gene Ontology,GO:0016049,dev_pooled,135,96,0,0,0,
+GO_cell_growth,Gene Ontology,GO:0016049,age_pooled,135,96,0,0,0,
+GO_cell_growth,Gene Ontology,GO:0016049,dev_vs_age_pooled_shared,135,96,0,0,0,
+KEGG_mTOR_signaling,KEGG pathway,mmu04150,dev_pooled,158,125,0,0,0,
+KEGG_mTOR_signaling,KEGG pathway,mmu04150,age_pooled,158,125,1,0,1,Ddit4
+KEGG_mTOR_signaling,KEGG pathway,mmu04150,dev_vs_age_pooled_shared,158,125,0,0,0,

@@ -1,0 +1,21 @@
+family,test,universe_n,n_signature_a,n_signature_b,observed_overlap,expected_overlap,fold_enrichment,p_value,q_value_bh,n_same_direction,n_reverse_direction
+B1,Kidney::fenestrated cell overlap,8032,5.0,2.0,1,0.001245019920318725,803.2,0.0012447098667960456,0.0018670648001940684,,
+B1,Kidney::kidney collecting duct principal cell overlap,8348,18.0,22.0,3,0.047436511739338764,63.24242424242424,1.2636847796184065e-05,2.8432907541414145e-05,,
+B1,Kidney::kidney cortex artery cell overlap,6871,0.0,0.0,0,0.0,,,,,
+B1,Kidney::kidney distal convoluted tubule epithelial cell overlap,7823,18.0,9.0,2,0.020708168221909753,96.58024691358024,0.00017831369688749268,0.0003209646543974868,,
+B1,Kidney::kidney loop of Henle thick ascending limb epithelial cell overlap,8697,12.0,15.0,3,0.020696791997240428,144.95,9.048530459258883e-07,2.714559137777665e-06,,
+B1,Kidney::kidney proximal convoluted tubule epithelial cell overlap,9729,39.0,28.0,5,0.11224175146469319,44.5467032967033,7.291929213268265e-08,3.2813681459707195e-07,,
+B1,Kidney::macrophage overlap,8223,11.0,9.0,0,0.012039401678219628,0.0,1.0,1.0,,
+B1,Lung::NK cell overlap,6371,6.0,2.0,0,0.0018835347669125726,0.0,1.0,1.0,,
+B1,Lung::alveolar macrophage overlap,7681,20.0,0.0,0,0.0,,,,,
+B1,Lung::classical monocyte overlap,8905,6.0,7.0,0,0.004716451431779899,0.0,1.0,1.0,,
+B1,Lung::non-classical monocyte overlap,6639,0.0,7.0,0,0.0,,,,,
+B1,pooled-union overlap (11 primary units),11568,119.0,80.0,17,0.8229598893499308,20.65714285714286,2.950474884392471e-18,2.655427395953224e-17,,
+B2,Kidney::fenestrated cell direction agreement,1,,,0,0.5,,1.0,1.0,0.0,1.0
+B2,Kidney::kidney collecting duct principal cell direction agreement,3,,,0,1.5,,0.25,0.3333333333333333,0.0,3.0
+B2,Kidney::kidney distal convoluted tubule epithelial cell direction agreement,2,,,0,1.0,,0.5,0.5714285714285714,0.0,2.0
+B2,Kidney::kidney loop of Henle thick ascending limb epithelial cell direction agreement,3,,,0,1.5,,0.25,0.3333333333333333,0.0,3.0
+B2,Kidney::kidney proximal convoluted tubule epithelial cell direction agreement,5,,,0,2.5,,0.06249999999999997,0.12499999999999994,0.0,5.0
+B2,pooled unique-gene mean-log2FC direction (PRIMARY),17,,,3,8.5,,0.012725830078125016,0.03393554687500004,3.0,14.0
+B2,pooled unit-gene-pair direction,14,,,0,7.0,,0.00012207031250000003,0.0009765625000000002,0.0,14.0
+B2,pooled unique-gene majority-vote direction,11,,,0,5.5,,0.0009765625,0.00390625,0.0,11.0

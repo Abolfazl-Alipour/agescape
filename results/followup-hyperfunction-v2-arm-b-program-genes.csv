@@ -1,0 +1,7 @@
+gene_set,source,source_accession,signature,n_set_genes_total,n_set_genes_in_clean_universe,n_set_genes_in_signature,n_set_genes_up_in_signature,n_set_genes_down_in_signature,genes_in_signature
+GO_cell_growth,Gene Ontology,GO:0016049,dev_pooled,135,111,12,8,4,Agt;Akap13;Bsg;Cd2ap;Iqgap1;Itga4;Ndn;Nin;Sema7a;Sirt6;Tiam1;Tspan7
+GO_cell_growth,Gene Ontology,GO:0016049,age_pooled,135,111,4,3,1,Cd2ap;Flrt1;Itga4;Nrp1
+GO_cell_growth,Gene Ontology,GO:0016049,dev_vs_age_pooled_shared,135,111,2,2,0,Cd2ap;Itga4
+KEGG_mTOR_signaling,KEGG pathway,mmu04150,dev_pooled,158,132,6,4,2,Grb2;Igf1;Pik3cb;Prkcb;Telo2;Tnf
+KEGG_mTOR_signaling,KEGG pathway,mmu04150,age_pooled,158,132,3,1,2,Atp6v1g3;Ddit4;Tnfrsf1a
+KEGG_mTOR_signaling,KEGG pathway,mmu04150,dev_vs_age_pooled_shared,158,132,0,0,0,

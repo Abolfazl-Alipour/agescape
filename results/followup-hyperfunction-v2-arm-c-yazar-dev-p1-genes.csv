@@ -1,0 +1,121 @@
+gene_symbol,ensembl_ids,direction,n_cell_types_significant,n_cell_types_up,n_cell_types_down,mean_log2FC,min_FDR,max_abs_log2FC,cell_types_list,biotype
+ABCB1,ENSG00000085563,DOWN,1,0,1,-0.48483987881025303,0.039904050798645785,0.48483987881025303,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+ACVR1C,ENSG00000123612,UP,1,1,0,0.39894364604972304,0.004623393488908485,0.39894364604972304,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+ADAM23,ENSG00000114948,UP,1,1,0,0.6555644770026382,0.03336827701314924,0.6555644770026382,"central memory CD4-positive, alpha-beta T cell",protein_coding
+AFF3,ENSG00000144218,DOWN,2,0,2,-0.4638015091494113,2.406227205166901e-06,0.49587235334619567,"central memory CD4-positive, alpha-beta T cell;naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+AHNAK,ENSG00000124942,UP,1,1,0,0.35516457014986474,3.252905169922762e-07,0.35516457014986474,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+ALOX5AP,ENSG00000132965,UP,1,1,0,0.3095407764171997,0.010406137488899691,0.3095407764171997,"effector memory CD8-positive, alpha-beta T cell",protein_coding
+ANXA1,ENSG00000135046,UP,3,3,0,0.395554835738175,1.970204917385452e-11,0.6267219630247571,"central memory CD8-positive, alpha-beta T cell;naive thymus-derived CD4-positive, alpha-beta T cell;naive thymus-derived CD8-positive, alpha-beta T cell",protein_coding
+ANXA5,ENSG00000164111,UP,2,2,0,0.4986321114045218,0.0009240019486039326,0.5166545385322082,"central memory CD8-positive, alpha-beta T cell;naive thymus-derived CD8-positive, alpha-beta T cell",protein_coding
+AOAH,ENSG00000136250,DOWN,1,0,1,-0.5797119368627698,0.0004335383138937604,0.5797119368627698,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+ARAP2,ENSG00000047365,DOWN,1,0,1,-0.6178986908997174,0.03921171459521446,0.6178986908997174,"central memory CD8-positive, alpha-beta T cell",protein_coding
+ARHGAP32,ENSG00000134909,DOWN,1,0,1,-0.8431063898742859,0.0003406030915574439,0.8431063898742859,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+ARID5B,ENSG00000150347,UP,1,1,0,0.2753423387015038,8.630628861410672e-05,0.2753423387015038,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+ATM,ENSG00000149311,DOWN,1,0,1,-0.30111360651954516,0.003620904544389876,0.30111360651954516,"central memory CD8-positive, alpha-beta T cell",protein_coding
+AUTS2,ENSG00000158321,DOWN,2,0,2,-0.661713746147667,0.0006647500690882858,0.8049462128389856,"central memory CD4-positive, alpha-beta T cell;effector memory CD4-positive, alpha-beta T cell",protein_coding
+BCL7A,ENSG00000110987,DOWN,1,0,1,-0.458623734611037,0.0007136507524469364,0.458623734611037,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+BIRC3,ENSG00000023445,UP,1,1,0,0.4010028101773487,5.969729143919878e-05,0.4010028101773487,"effector memory CD4-positive, alpha-beta T cell",protein_coding
+CACHD1,ENSG00000158966,DOWN,1,0,1,-0.945661136213954,0.007426617584929829,0.945661136213954,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+CACNA1I,ENSG00000100346,UP,1,1,0,0.545568233939543,0.01081208271992714,0.545568233939543,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+CCL5,ENSG00000271503,DOWN,1,0,1,-0.3179797363993607,0.04253629050944191,0.3179797363993607,"central memory CD8-positive, alpha-beta T cell",protein_coding
+CD38,ENSG00000004468,DOWN,1,0,1,-0.5786273702105759,0.03223769872655929,0.5786273702105759,"central memory CD4-positive, alpha-beta T cell",protein_coding
+CD8A,ENSG00000153563,DOWN,1,0,1,-0.4028902068342745,0.001619755497771239,0.4028902068342745,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+CD8B,ENSG00000172116,DOWN,1,0,1,-0.4513906490864275,7.639063711298183e-05,0.4513906490864275,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+CDCA7L,ENSG00000164649,DOWN,1,0,1,-0.26515979742094503,0.0018619427189126205,0.26515979742094503,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+CDKN2C,ENSG00000123080,DOWN,1,0,1,-0.4729325074486445,0.04947626389282625,0.4729325074486445,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+CEP41,ENSG00000106477,DOWN,1,0,1,-0.2935279742703194,0.037064607444089556,0.2935279742703194,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+CHI3L2,ENSG00000064886,DOWN,1,0,1,-0.45897254121065506,0.007763977792298431,0.45897254121065506,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+CHST2,ENSG00000175040,DOWN,1,0,1,-0.6893060089512726,0.01181871055101218,0.6893060089512726,"effector memory CD8-positive, alpha-beta T cell",protein_coding
+CLEC11A,ENSG00000105472,DOWN,1,0,1,-0.4774483771665742,5.1862056684860194e-05,0.4774483771665742,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+COL9A2,ENSG00000049089,UP,1,1,0,0.8511780967963608,0.03223769872655929,0.8511780967963608,"central memory CD4-positive, alpha-beta T cell",protein_coding
+CR1,ENSG00000203710,DOWN,2,0,2,-0.8181386293641023,0.0002894230879364065,0.9590924116335604,"central memory CD4-positive, alpha-beta T cell;naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+CR2,ENSG00000117322,DOWN,1,0,1,-0.8869346028182897,0.041669853134450395,0.8869346028182897,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+CRIP1,ENSG00000213145,UP,2,2,0,0.2768835610921522,0.0006523950331056692,0.29057934715995776,"central memory CD8-positive, alpha-beta T cell;naive thymus-derived CD8-positive, alpha-beta T cell",protein_coding
+CRTAM,ENSG00000109943,DOWN,1,0,1,-0.6158592187071417,0.0034658062546336146,0.6158592187071417,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+CTLA4,ENSG00000163599,UP,1,1,0,0.7548521218213149,0.0006631760638327505,0.7548521218213149,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+CYP51A1,ENSG00000001630,UP,1,1,0,0.4059730730499247,0.03843299466332585,0.4059730730499247,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+CYSLTR1,ENSG00000173198,UP,2,2,0,0.27734495688852834,0.0014506572694425904,0.2875016671320064,"central memory CD4-positive, alpha-beta T cell;naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+DPP4,ENSG00000197635,UP,1,1,0,0.2885494870696182,0.0002894230879364065,0.2885494870696182,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+DPYSL2,ENSG00000092964,DOWN,1,0,1,-0.4698520496296387,0.005353257384964379,0.4698520496296387,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+EDA,ENSG00000158813,UP,3,3,0,0.776490766989423,3.745587488936332e-12,0.9654746135970345,"central memory CD4-positive, alpha-beta T cell;naive thymus-derived CD4-positive, alpha-beta T cell;naive thymus-derived CD8-positive, alpha-beta T cell",protein_coding
+EPS8L2,ENSG00000177106,UP,1,1,0,0.2597016134321885,0.025442803192195794,0.2597016134321885,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+FAM13A,ENSG00000138640,UP,2,2,0,0.67306236392549,5.461446419757414e-09,0.8635147654686194,"central memory CD4-positive, alpha-beta T cell;naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+FXYD2,ENSG00000137731,UP,1,1,0,0.45725648405832975,0.039838530008156306,0.45725648405832975,"naive thymus-derived CD8-positive, alpha-beta T cell",protein_coding
+FXYD7,ENSG00000221946,UP,1,1,0,0.2575541780128973,0.00941297433456689,0.2575541780128973,"central memory CD4-positive, alpha-beta T cell",protein_coding
+GATA3,ENSG00000107485,UP,1,1,0,0.49290828996947716,0.01777512006610362,0.49290828996947716,"central memory CD8-positive, alpha-beta T cell",protein_coding
+GBP5,ENSG00000154451,UP,1,1,0,0.7229592582072638,0.04114084520044089,0.7229592582072638,regulatory T cell,protein_coding
+GPR183,ENSG00000169508,UP,1,1,0,0.3163447915545085,0.007104585646916997,0.3163447915545085,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+GREM2,ENSG00000180875,UP,2,2,0,1.0525006648529949,0.0007136507524469364,1.3236741587700551,"central memory CD4-positive, alpha-beta T cell;naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+HBB,ENSG00000244734,DOWN,1,0,1,-1.8824665464508497,0.0002043730128130389,1.8824665464508497,"effector memory CD8-positive, alpha-beta T cell",protein_coding
+HERC1,ENSG00000103657,DOWN,1,0,1,-0.2750935116077086,0.04339496099949924,0.2750935116077086,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+HLA-DPB1,ENSG00000223865,UP,1,1,0,0.27925440646866495,0.039838530008156306,0.27925440646866495,"naive thymus-derived CD8-positive, alpha-beta T cell",protein_coding
+HPGD,ENSG00000164120,DOWN,1,0,1,-0.9427190334771023,1.4941626476224992e-05,0.9427190334771023,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+IGFBP3,ENSG00000146674,UP,3,3,0,0.827473765937032,7.28987802360196e-05,1.1054337320088,"central memory CD4-positive, alpha-beta T cell;effector memory CD8-positive, alpha-beta T cell;naive thymus-derived CD8-positive, alpha-beta T cell",protein_coding
+IL2RA,ENSG00000134460,UP,1,1,0,0.641900479325571,0.0008560718468936399,0.641900479325571,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+ITM2A,ENSG00000078596,DOWN,1,0,1,-0.28781846388926197,0.002488500612538464,0.28781846388926197,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+KALRN,ENSG00000160145,UP,1,1,0,0.9102780670535915,0.049204129473901986,0.9102780670535915,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+KISS1R,ENSG00000116014,UP,1,1,0,0.518904700982085,0.049204129473901986,0.518904700982085,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+KLF6,ENSG00000067082,UP,2,2,0,0.42495110827666915,0.00019711443648977745,0.4975475190526768,"naive thymus-derived CD4-positive, alpha-beta T cell;naive thymus-derived CD8-positive, alpha-beta T cell",protein_coding
+KLRB1,ENSG00000111796,DOWN,2,0,2,-0.42755002759369215,2.0996382842305007e-06,0.4927701559342337,"central memory CD4-positive, alpha-beta T cell;effector memory CD4-positive, alpha-beta T cell",protein_coding
+KLRK1,ENSG00000213809,DOWN,1,0,1,-0.3715336023271403,0.017752087778531486,0.3715336023271403,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+LGALS1,ENSG00000100097,UP,2,2,0,0.4668004973834445,0.0014647001492331757,0.5282475789494335,"central memory CD8-positive, alpha-beta T cell;effector memory CD4-positive, alpha-beta T cell",protein_coding
+LMNA,ENSG00000160789,UP,1,1,0,0.9980273107543507,0.011481560962680736,0.9980273107543507,"central memory CD8-positive, alpha-beta T cell",protein_coding
+LMO4,ENSG00000143013,DOWN,1,0,1,-0.3320580540096048,0.016350994595884107,0.3320580540096048,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+LPGAT1,ENSG00000123684,UP,1,1,0,0.3334628226160428,0.03329249609570103,0.3334628226160428,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+LSR,ENSG00000105699,UP,1,1,0,0.3155726071303159,0.0006824218788194274,0.3155726071303159,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+LTA,ENSG00000226979,UP,1,1,0,0.2947289113355293,0.0020224634940898645,0.2947289113355293,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+MCOLN3,ENSG00000055732,UP,1,1,0,0.8438678050193911,0.019804374332646583,0.8438678050193911,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+MED16,ENSG00000175221,UP,1,1,0,0.25225490532717093,0.024512121558921608,0.25225490532717093,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+MED7,ENSG00000155868,UP,1,1,0,0.2856609000957066,0.02385457752525161,0.2856609000957066,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+MEOX1,ENSG00000005102,UP,1,1,0,0.8988034027434326,0.002442096725462097,0.8988034027434326,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+MLH1,ENSG00000076242,UP,1,1,0,0.3796425227876844,0.033730912215720193,0.3796425227876844,"naive thymus-derived CD8-positive, alpha-beta T cell",protein_coding
+MPRIP,ENSG00000133030,UP,1,1,0,0.28872297351946197,2.481400888584623e-05,0.28872297351946197,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+MTA3,ENSG00000057935,DOWN,1,0,1,-0.3017330325253281,0.010028501352210877,0.3017330325253281,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+NEFL,ENSG00000277586,UP,1,1,0,0.47177833751460024,0.004556969268752548,0.47177833751460024,"central memory CD4-positive, alpha-beta T cell",protein_coding
+NEFM,ENSG00000104722,UP,1,1,0,1.006654766178905,0.032134508643158255,1.006654766178905,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+NELL2,ENSG00000184613,UP,1,1,0,0.4982600803738251,0.04627531526744371,0.4982600803738251,"effector memory CD4-positive, alpha-beta T cell",protein_coding
+NREP,ENSG00000134986,DOWN,1,0,1,-0.9911602092390244,0.0028805039459038548,0.9911602092390244,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+NUCB2,ENSG00000070081,DOWN,1,0,1,-0.4214851851357392,0.012005884558048316,0.4214851851357392,"central memory CD8-positive, alpha-beta T cell",protein_coding
+PDE9A,ENSG00000160191,DOWN,1,0,1,-0.35175565581580875,0.005353257384964379,0.35175565581580875,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+PECAM1,ENSG00000261371,DOWN,1,0,1,-0.3718011386271877,0.0001769689426414047,0.3718011386271877,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+PI16,ENSG00000164530,UP,1,1,0,0.7231585028040705,0.0013444949279320239,0.7231585028040705,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+PITPNC1,ENSG00000154217,DOWN,1,0,1,-0.44352082827989137,0.02445112527936947,0.44352082827989137,"central memory CD8-positive, alpha-beta T cell",protein_coding
+PLCB1,ENSG00000182621,DOWN,1,0,1,-0.880603455396919,0.00601240585972325,0.880603455396919,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+PLXDC1,ENSG00000161381,DOWN,1,0,1,-0.2996068663165439,0.0034658062546336146,0.2996068663165439,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+PODXL2,ENSG00000114631,DOWN,1,0,1,-0.4329137664144884,0.039609748831426816,0.4329137664144884,"central memory CD4-positive, alpha-beta T cell",protein_coding
+PRDM1,ENSG00000057657,UP,1,1,0,0.43666440781861937,0.01081208271992714,0.43666440781861937,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+PRR5,ENSG00000186654,DOWN,1,0,1,-0.5590763612951423,0.013422929821959171,0.5590763612951423,"effector memory CD4-positive, alpha-beta T cell",protein_coding
+PTGER2,ENSG00000125384,UP,3,3,0,0.45907744208878487,2.406227205166901e-06,0.5875635643457224,"central memory CD4-positive, alpha-beta T cell;naive thymus-derived CD4-positive, alpha-beta T cell;naive thymus-derived CD8-positive, alpha-beta T cell",protein_coding
+PYHIN1,ENSG00000163564,UP,1,1,0,0.3056467380610913,0.002488500612538464,0.3056467380610913,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+RCBTB2,ENSG00000136161,UP,1,1,0,0.7569417674975294,0.04253629050944191,0.7569417674975294,"central memory CD8-positive, alpha-beta T cell",protein_coding
+RGMB,ENSG00000174136,UP,1,1,0,0.52986874624295,0.00034377231793747767,0.52986874624295,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+RHBDL1,ENSG00000103269,UP,1,1,0,0.7132502066745371,0.01842958699203996,0.7132502066745371,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+RHOBTB3,ENSG00000164292,DOWN,1,0,1,-0.6907397541233178,0.001627691100122331,0.6907397541233178,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+S100A11,ENSG00000163191,UP,3,3,0,0.37434180586153554,0.0014647001492331757,0.48238711203917295,"central memory CD8-positive, alpha-beta T cell;naive thymus-derived CD4-positive, alpha-beta T cell;naive thymus-derived CD8-positive, alpha-beta T cell",protein_coding
+S100A4,ENSG00000196154,UP,1,1,0,0.25315013522384167,2.144994360498133e-05,0.25315013522384167,"naive thymus-derived CD8-positive, alpha-beta T cell",protein_coding
+SAMD1,ENSG00000141858,DOWN,1,0,1,-0.31681028963931324,0.037625091269386804,0.31681028963931324,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+SELL,ENSG00000188404,DOWN,1,0,1,-0.3355012980373275,0.024531157432670665,0.3355012980373275,"effector memory CD8-positive, alpha-beta T cell",protein_coding
+SEPTIN11,ENSG00000138758,DOWN,1,0,1,-0.31638320099133954,0.03843299466332585,0.31638320099133954,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+SERPINE2,ENSG00000135919,DOWN,1,0,1,-0.6864567667937135,3.928977957744658e-06,0.6864567667937135,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+SESN3,ENSG00000149212,UP,1,1,0,0.27418464238803436,0.0014044131261466118,0.27418464238803436,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+SFMBT1,ENSG00000163935,UP,1,1,0,0.26451130751948776,0.004747571336324777,0.26451130751948776,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+SLC11A1,ENSG00000018280,DOWN,1,0,1,-0.48646791787198007,0.0288662593760768,0.48646791787198007,"central memory CD4-positive, alpha-beta T cell",protein_coding
+SLC40A1,ENSG00000138449,UP,2,2,0,0.2799640475745454,0.004301144114425128,0.2808494078990181,"central memory CD4-positive, alpha-beta T cell;naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+SOCS2,ENSG00000120833,UP,1,1,0,0.428145095416815,0.005353257384964379,0.428145095416815,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+SORCS3,ENSG00000156395,UP,1,1,0,0.8683299316025035,0.0013239889299441537,0.8683299316025035,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+SOX4,ENSG00000124766,DOWN,1,0,1,-1.1138678309610257,9.444235956972574e-08,1.1138678309610257,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+SPART,ENSG00000133104,UP,1,1,0,0.25233422962450053,0.03223769872655929,0.25233422962450053,"central memory CD4-positive, alpha-beta T cell",protein_coding
+SYNE2,ENSG00000054654,UP,2,2,0,0.3779319536085998,3.252905169922762e-07,0.41339066232492766,"naive thymus-derived CD4-positive, alpha-beta T cell;naive thymus-derived CD8-positive, alpha-beta T cell",protein_coding
+TCEAL2,ENSG00000184905,UP,2,2,0,0.8161511700102548,0.015807256091115395,0.8907379218958407,"naive thymus-derived CD4-positive, alpha-beta T cell;naive thymus-derived CD8-positive, alpha-beta T cell",protein_coding
+TCTN1,ENSG00000204852,DOWN,1,0,1,-0.30333391361567097,0.004623393488908485,0.30333391361567097,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+TIMP1,ENSG00000102265,UP,1,1,0,0.301908281062193,0.013347915987489434,0.301908281062193,"naive thymus-derived CD8-positive, alpha-beta T cell",protein_coding
+TIPARP,ENSG00000163659,UP,1,1,0,0.680299275707072,0.003997331547918287,0.680299275707072,"naive thymus-derived CD8-positive, alpha-beta T cell",protein_coding
+TNIP3,ENSG00000050730,UP,1,1,0,0.8654171681660286,0.01496845939357553,0.8654171681660286,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+TOX,ENSG00000198846,DOWN,1,0,1,-0.7746432247381626,0.002488500612538464,0.7746432247381626,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+TSHZ2,ENSG00000182463,UP,1,1,0,0.3687634019616203,1.4306238735872435e-09,0.3687634019616203,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+TTC24,ENSG00000187862,DOWN,1,0,1,-0.6544640518970377,0.049204129473901986,0.6544640518970377,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+TXN,ENSG00000136810,UP,1,1,0,0.4050531996714053,0.002178382216190764,0.4050531996714053,"central memory CD8-positive, alpha-beta T cell",protein_coding
+USP10,ENSG00000103194,UP,1,1,0,0.49945748957835023,3.995723866796016e-09,0.49945748957835023,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+ZC3H12D,ENSG00000178199,UP,1,1,0,0.3872536949261252,0.00028402469730776396,0.3872536949261252,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+ZNF208,ENSG00000160321,UP,1,1,0,0.9271829607413228,0.0002745601479531091,0.9271829607413228,"naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding
+ZNF827,ENSG00000151612,DOWN,2,0,2,-0.33543411958508207,0.005463477175058525,0.3525506096048987,"central memory CD4-positive, alpha-beta T cell;naive thymus-derived CD4-positive, alpha-beta T cell",protein_coding

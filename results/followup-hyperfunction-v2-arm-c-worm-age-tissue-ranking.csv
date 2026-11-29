@@ -1,0 +1,10 @@
+tissue,n_samples_total,n_cells_total,n_de_p0_age,n_de_uniform_before_clean,floor10_eligible_age,design_actual,platform_term_status,platform_term_reason,n_tested_genes,n_bh_pvalues,bh_max_abs_discrepancy,bh_pass,runtime_s
+Embroynic_cells,6,3229,3023,2765,True,~ platform_nextseq + age_group,kept,platform varies and the design columns are full rank,13781,13781,2.220446049250313e-16,True,7.732650279998779
+Germline,6,23803,2940,2610,True,~ platform_nextseq + age_group,kept,platform varies and the design columns are full rank,16167,16167,2.220446049250313e-16,True,11.640799522399902
+ARSC,6,976,1538,1367,True,~ platform_nextseq + age_group,kept,platform varies and the design columns are full rank,12128,12128,2.220446049250313e-16,True,7.20301628112793
+Hypodermis,6,2109,454,366,True,~ platform_nextseq + age_group,kept,platform varies and the design columns are full rank,12089,12089,2.220446049250313e-16,True,6.88971471786499
+Intestine,6,791,390,303,True,~ platform_nextseq + age_group,kept,platform varies and the design columns are full rank,9948,9948,2.220446049250313e-16,True,5.66210412979126
+Neuron,6,1361,336,183,True,~ platform_nextseq + age_group,kept,platform varies and the design columns are full rank,11637,11637,2.220446049250313e-16,True,6.820613145828247
+Muscle,6,1267,178,129,True,~ platform_nextseq + age_group,kept,platform varies and the design columns are full rank,9613,9613,2.220446049250313e-16,True,5.465386152267456
+Vulva_uterus,6,469,57,21,True,~ platform_nextseq + age_group,kept,platform varies and the design columns are full rank,7854,7854,1.1102230246251565e-16,True,4.863918781280518
+Pharynx,6,417,9,0,True,~ platform_nextseq + age_group,kept,platform varies and the design columns are full rank,7718,7718,1.1102230246251565e-16,True,4.777425050735474

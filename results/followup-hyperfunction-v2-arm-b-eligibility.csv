@@ -1,0 +1,17 @@
+tissue,source_file,n_cells_3m,n_mice_3m,n_3m_female_mice,n_3m_male_mice,mice_ge10_3m,n_cells_18m,n_mice_18m,n_18m_female_mice,n_18m_male_mice,mice_ge10_18m,n_cells_30m,n_mice_30m,n_30m_female_mice,n_30m_male_mice,mice_ge10_30m,eligible_dev,ineligibility_reason_dev,floor10_eligible_dev,eligible_age,ineligibility_reason_age,floor10_eligible_age,eligible_both,floor10_both
+Lung,m1-qc-cleaned-Lung.h5ad,3587,4,2,2,4,4356,4,2,2,4,11081,4,0,4,4,yes,eligible,True,yes,eligible,True,True,True
+Kidney,m1-qc-cleaned-Kidney.h5ad,2285,3,1,2,3,3064,3,2,1,3,5504,4,0,4,4,yes,eligible,True,yes,eligible,True,True,True
+Marrow,m1-qc-cleaned-Marrow.h5ad,3360,2,2,0,2,6610,4,2,2,4,13448,3,0,3,3,no,"3m has 2 mice, requires at least 3",False,yes,eligible,True,False,False
+Spleen,m1-qc-cleaned-Spleen.h5ad,7027,2,1,1,2,6084,2,2,0,2,8646,4,0,4,4,no,"3m has 2 mice, requires at least 3; 18m has 2 mice, requires at least 3",False,no,"18m has 2 mice, requires at least 3",False,False,False
+Limb_Muscle,m1-qc-cleaned-Limb_Muscle.h5ad,3537,2,2,0,2,5549,4,2,2,4,3272,2,0,2,2,no,"3m has 2 mice, requires at least 3",False,no,"30m has 2 mice, requires at least 3",False,False,False
+Tongue,m1-qc-cleaned-Tongue.h5ad,7366,3,1,2,3,3663,1,0,1,1,0,0,0,0,0,no,"18m has 1 mice, requires at least 3",False,no,"18m has 1 mice, requires at least 3; no 30m mice or cells",False,False,False
+Fat,m1-qc-cleaned-Fat.h5ad,0,0,0,0,0,3628,3,1,2,3,1981,1,0,1,1,no,no 3m mice or cells,False,no,"30m has 1 mice, requires at least 3",False,False,False
+Mammary_Gland,m1-qc-cleaned-Mammary_Gland.h5ad,4408,2,2,0,2,2959,2,2,0,2,0,0,0,0,0,no,"3m has 2 mice, requires at least 3; 18m has 2 mice, requires at least 3",False,no,"18m has 2 mice, requires at least 3; no 30m mice or cells",False,False,False
+Bladder,m1-qc-cleaned-Bladder.h5ad,2370,3,1,2,3,2040,1,0,1,1,0,0,0,0,0,no,"18m has 1 mice, requires at least 3",False,no,"18m has 1 mice, requires at least 3; no 30m mice or cells",False,False,False
+Pancreas,m1-qc-cleaned-Pancreas.h5ad,0,0,0,0,0,2021,2,1,1,2,854,3,0,3,3,no,"no 3m mice or cells; 18m has 2 mice, requires at least 3",False,no,"18m has 2 mice, requires at least 3",False,False,False
+Thymus,m1-qc-cleaned-Thymus.h5ad,1414,1,1,0,1,2021,2,1,1,2,0,0,0,0,0,no,"3m has 1 mice, requires at least 3; 18m has 2 mice, requires at least 3",False,no,"18m has 2 mice, requires at least 3; no 30m mice or cells",False,False,False
+Heart_and_Aorta,m1-qc-cleaned-Heart_and_Aorta.h5ad,517,1,1,0,1,1115,3,1,2,3,4117,2,0,2,2,no,"3m has 1 mice, requires at least 3",False,no,"30m has 2 mice, requires at least 3",False,False,False
+Liver,m1-qc-cleaned-Liver.h5ad,1022,3,2,1,3,696,1,1,0,1,2116,3,0,3,3,no,"18m has 1 mice, requires at least 3",False,no,"18m has 1 mice, requires at least 3",False,False,False
+Skin,m1-qc-cleaned-Skin.h5ad,0,0,0,0,0,91,1,0,1,1,0,0,0,0,0,no,"no 3m mice or cells; 18m has 1 mice, requires at least 3",False,no,"18m has 1 mice, requires at least 3; no 30m mice or cells",False,False,False
+Large_Intestine,m1-qc-cleaned-Large_Intestine.h5ad,0,0,0,0,0,0,0,0,0,0,1775,3,0,3,3,no,no 3m mice or cells; no 18m mice or cells,False,no,no 18m mice or cells,False,False,False
+Trachea,m1-qc-cleaned-Trachea.h5ad,7898,2,0,2,2,0,0,0,0,0,0,0,0,0,0,no,"3m has 2 mice, requires at least 3; no 18m mice or cells",False,no,no 18m mice or cells; no 30m mice or cells,False,False,False

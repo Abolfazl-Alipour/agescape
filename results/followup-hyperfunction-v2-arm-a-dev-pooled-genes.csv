@@ -1,0 +1,120 @@
+gene,direction,mean_log2FC,n_units,units_list
+Acp5,UP,2.059944540789338,1,Kidney::macrophage
+Actb,DOWN,-0.5598159960245921,1,Lung::NK cell
+Adamts1,UP,2.687207540588475,1,Kidney::kidney collecting duct principal cell
+Akr1c21,DOWN,-0.4081966778455174,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Aldh1a1,UP,1.893487540321978,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Aldh1a7,UP,1.966776583948596,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Angptl4,UP,1.3556264336849655,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Apoe,UP,0.9255251707169996,1,Kidney::kidney loop of Henle thick ascending limb epithelial cell
+Arl4d,DOWN,-1.6667833945858013,1,Kidney::kidney collecting duct principal cell
+Atf3,UP,1.2942212271365972,1,Kidney::kidney collecting duct principal cell
+Azgp1,UP,1.604324933467123,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Bcl2,UP,0.9836036071636672,1,Lung::NK cell
+Cav1,DOWN,-1.3285270890736922,1,Kidney::kidney collecting duct principal cell
+Ccnd1,UP,0.8737985252984523,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Cd24a,UP,0.9133365748162314,1,Lung::alveolar macrophage
+Cd63,UP,1.6421495168381022,1,Lung::alveolar macrophage
+Cd74,UP,1.5440568371086714,1,Lung::alveolar macrophage
+Cdkn3,UP,3.660798144493573,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Cebpb,UP,1.4146827746093817,3,Kidney::kidney loop of Henle thick ascending limb epithelial cell;Kidney::kidney proximal convoluted tubule epithelial cell;Kidney::macrophage
+Cebpd,UP,1.413915391809056,1,Kidney::kidney loop of Henle thick ascending limb epithelial cell
+Ces1d,DOWN,-0.8068285512366865,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Ces1e,DOWN,-0.6852426712582824,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Ch25h,UP,1.5750826833243234,1,Lung::alveolar macrophage
+Clec2h,UP,0.5418606443894469,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Clu,UP,1.5726253024934902,3,Kidney::kidney collecting duct principal cell;Kidney::kidney distal convoluted tubule epithelial cell;Kidney::kidney loop of Henle thick ascending limb epithelial cell
+Coro2b,UP,2.1124317580701724,1,Lung::alveolar macrophage
+Cstb,UP,1.0074973150346644,1,Kidney::macrophage
+Cxcl10,DOWN,-2.570159082410997,1,Lung::classical monocyte
+Cxcl2,UP,4.248450134151579,1,Kidney::fenestrated cell
+Cyp2a4,UP,2.085658472270995,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Cyp2d12,UP,1.8466770792726364,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Cyp2d26,DOWN,-1.0415202855894627,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Cyp2d9,UP,3.071191543809732,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Dcxr,DOWN,-0.377860388551043,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Degs1,DOWN,-0.8293144798135385,1,Lung::classical monocyte
+Dleu7,DOWN,-0.8089953139845931,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Dpep1,DOWN,-0.6902220683186121,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Egf,DOWN,-1.0658134037763485,1,Kidney::kidney distal convoluted tubule epithelial cell
+Fabp3,UP,1.727868060530923,1,Kidney::kidney collecting duct principal cell
+Fabp5,UP,1.2379275652368429,1,Kidney::fenestrated cell
+Fgg,UP,1.4240564505609394,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Fos,UP,1.0248107740491108,1,Kidney::kidney distal convoluted tubule epithelial cell
+Foxq1,UP,1.6622336397063409,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Fxyd2,UP,1.2070572924405336,1,Kidney::kidney collecting duct principal cell
+G0s2,DOWN,-1.8810598754486487,1,Lung::alveolar macrophage
+Gadd45a,UP,1.535641829961374,1,Kidney::kidney distal convoluted tubule epithelial cell
+Gadd45b,UP,1.630039030112045,1,Kidney::kidney distal convoluted tubule epithelial cell
+Gal,DOWN,-1.4173240904072637,1,Lung::alveolar macrophage
+Gas6,UP,1.6478815721524636,1,Kidney::kidney collecting duct principal cell
+Glul,UP,1.6213330593818158,1,Kidney::kidney distal convoluted tubule epithelial cell
+Gpc3,UP,1.496337230411115,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Gpx3,DOWN,-1.4641912739534082,1,Lung::alveolar macrophage
+Gsn,DOWN,-1.5968548282400836,2,Lung::NK cell;Lung::alveolar macrophage
+Gsr,UP,1.825928859718736,1,Kidney::macrophage
+H2-Aa,UP,1.797383611960483,1,Lung::alveolar macrophage
+H2-Ab1,UP,1.5958937229886383,1,Lung::alveolar macrophage
+H2-Q4,UP,0.922195045003274,1,Lung::NK cell
+Heatr1,UP,3.712729990390144,1,Kidney::kidney collecting duct principal cell
+Hpgd,DOWN,-1.0028546220465306,1,Kidney::macrophage
+Hsd11b2,DOWN,-1.2268238575350594,1,Kidney::kidney collecting duct principal cell
+Id2,UP,1.4371559937082412,1,Kidney::kidney distal convoluted tubule epithelial cell
+Id3,DOWN,-2.140830252922601,1,Lung::alveolar macrophage
+Ier3,UP,1.6888137761808224,1,Lung::alveolar macrophage
+Igfbp7,DOWN,-2.1466390988056205,1,Lung::alveolar macrophage
+Inmt,DOWN,-1.6774782368341985,3,Kidney::kidney proximal convoluted tubule epithelial cell;Lung::alveolar macrophage;Lung::classical monocyte
+Ipmk,UP,0.9160789819571984,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Isg15,UP,2.8366932464464005,1,Kidney::kidney loop of Henle thick ascending limb epithelial cell
+Itgam,UP,1.8842779212620744,1,Kidney::macrophage
+Jun,UP,1.2225265849848377,1,Kidney::kidney distal convoluted tubule epithelial cell
+Junb,UP,1.1795106118718477,1,Kidney::kidney distal convoluted tubule epithelial cell
+Jund,UP,1.1327715176973483,1,Kidney::kidney distal convoluted tubule epithelial cell
+Klf2,DOWN,-0.6656784135340361,1,Kidney::fenestrated cell
+Klf6,UP,1.0699508180256811,1,Kidney::kidney distal convoluted tubule epithelial cell
+Klrd1,DOWN,-0.5756923897783376,1,Lung::NK cell
+Lgals3,UP,1.0547579015691064,1,Kidney::kidney loop of Henle thick ascending limb epithelial cell
+Lpl,UP,0.5845978788480047,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Mafb,UP,1.3723250453383935,1,Lung::classical monocyte
+Mdk,UP,0.5759236340273217,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Mgl2,DOWN,-1.1240618352682412,1,Kidney::macrophage
+Mgst3,DOWN,-0.4628753974414009,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Mmp13,DOWN,-1.9794998271110755,1,Kidney::macrophage
+Mt1,UP,2.266952471047908,1,Kidney::fenestrated cell
+Mt2,UP,1.1602830141866345,4,Kidney::kidney collecting duct principal cell;Kidney::kidney distal convoluted tubule epithelial cell;Kidney::kidney loop of Henle thick ascending limb epithelial cell;Kidney::kidney proximal convoluted tubule epithelial cell
+Ndrg1,UP,1.0661035691524303,1,Kidney::kidney distal convoluted tubule epithelial cell
+Ndrg2,UP,1.2409701800183044,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Ndufs5,UP,1.2539440710254677,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Pah,DOWN,-0.3639199956395938,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Pigr,UP,1.7073410985410404,2,Kidney::kidney distal convoluted tubule epithelial cell;Kidney::kidney loop of Henle thick ascending limb epithelial cell
+Pla2g2d,UP,5.105157225170059,1,Lung::alveolar macrophage
+Plac9,DOWN,-3.215355068742714,1,Lung::alveolar macrophage
+Plk2,UP,1.5053349223273895,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Plxdc2,DOWN,-1.9071491708428292,1,Kidney::macrophage
+Ppp1r1a,UP,1.2945335516919496,1,Kidney::kidney collecting duct principal cell
+Prtn3,UP,2.08975042815169,1,Lung::classical monocyte
+Psap,UP,0.5386760951900477,1,Lung::alveolar macrophage
+Rcan1,UP,0.6915329169369485,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Rhob,UP,1.1447646768209077,2,Kidney::kidney loop of Henle thick ascending limb epithelial cell;Kidney::kidney proximal convoluted tubule epithelial cell
+Selenbp1,DOWN,-0.4355027474603747,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Serpine2,UP,2.113520345089478,1,Kidney::fenestrated cell
+Sfrp1,UP,1.1953712432865573,1,Kidney::kidney collecting duct principal cell
+Slc12a3,UP,1.3601312604070577,1,Kidney::kidney collecting duct principal cell
+Slc16a9,DOWN,-0.891682638977845,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Socs2,UP,2.3326087169781955,2,Kidney::kidney proximal convoluted tubule epithelial cell;Lung::NK cell
+Socs3,UP,1.7242705741427797,2,Kidney::kidney collecting duct principal cell;Kidney::kidney distal convoluted tubule epithelial cell
+Sparc,DOWN,-2.759385164234043,1,Lung::classical monocyte
+Spp1,UP,0.8524930958641963,2,Kidney::kidney collecting duct principal cell;Kidney::kidney distal convoluted tubule epithelial cell
+Srgn,UP,0.9773860181052696,1,Lung::alveolar macrophage
+Stat3,UP,1.295445342057932,1,Kidney::kidney distal convoluted tubule epithelial cell
+Stmn1,UP,0.5981669163025775,2,Kidney::macrophage;Lung::alveolar macrophage
+Tagln2,UP,2.221115904768189,1,Kidney::kidney distal convoluted tubule epithelial cell
+Tmem86a,DOWN,-1.1737877199449425,1,Kidney::kidney loop of Henle thick ascending limb epithelial cell
+Tmsb10,UP,1.187308400632478,1,Kidney::kidney loop of Henle thick ascending limb epithelial cell
+Tnfrsf12a,UP,1.2624357403350672,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Trib1,UP,1.6222899214294062,1,Kidney::kidney collecting duct principal cell
+Tsc22d1,UP,0.7981081099865285,1,Kidney::kidney loop of Henle thick ascending limb epithelial cell
+Tspan1,UP,0.9884083631956598,1,Kidney::kidney collecting duct principal cell
+Ttr,DOWN,-1.3708017289889745,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Ugt2b38,DOWN,-0.5379764187955608,1,Kidney::kidney proximal convoluted tubule epithelial cell
+Vim,UP,1.7092310367459678,1,Kidney::macrophage

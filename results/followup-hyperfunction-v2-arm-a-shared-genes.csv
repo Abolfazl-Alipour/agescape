@@ -1,0 +1,15 @@
+unit,primary_floor10_both,gene,dev_log2FC,age_log2FC,same_direction
+Kidney::fenestrated cell,True,Mt1,2.266952471047908,-2.3252453661699577,False
+Kidney::kidney collecting duct principal cell,True,Clu,1.1223243601584978,-1.0829535554554943,False
+Kidney::kidney collecting duct principal cell,True,Hsd11b2,-1.2268238575350594,1.585581596515261,False
+Kidney::kidney collecting duct principal cell,True,Spp1,0.7779924353095757,-1.5109239083754178,False
+Kidney::kidney distal convoluted tubule epithelial cell,True,Clu,1.2039797769544849,-1.275821132465675,False
+Kidney::kidney distal convoluted tubule epithelial cell,True,Mt2,1.3012847231773406,-1.6033942029181032,False
+Kidney::kidney loop of Henle thick ascending limb epithelial cell,True,Cebpb,1.4500011116921083,-2.067994034974503,False
+Kidney::kidney loop of Henle thick ascending limb epithelial cell,True,Cebpd,1.413915391809056,-2.918470820751156,False
+Kidney::kidney loop of Henle thick ascending limb epithelial cell,True,Mt2,0.6987905634135358,-1.2875576855380768,False
+Kidney::kidney proximal convoluted tubule epithelial cell,True,Angptl4,1.3556264336849655,-1.454651545760982,False
+Kidney::kidney proximal convoluted tubule epithelial cell,True,Cyp2d9,3.071191543809732,-2.068190275521125,False
+Kidney::kidney proximal convoluted tubule epithelial cell,True,Mt2,1.2120168765270358,-1.919587081045809,False
+Kidney::kidney proximal convoluted tubule epithelial cell,True,Ndufs5,1.2539440710254677,-2.5557699888408685,False
+Kidney::kidney proximal convoluted tubule epithelial cell,True,Tnfrsf12a,1.2624357403350672,-1.7553705631618854,False

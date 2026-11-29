@@ -1,0 +1,16 @@
+unit,design_actual,sex_term_status,sex_term_reason,n_tested_genes,n_bh_pvalues,bh_max_abs_discrepancy,bh_pass
+Kidney::kidney proximal convoluted tubule epithelial cell,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",11856,11856,1.1102230246251565e-16,True
+Kidney::epithelial cell of proximal tubule,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",10231,10231,1.1102230246251565e-16,True
+Kidney::macrophage,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",9721,9721,1.1102230246251565e-16,True
+Kidney::kidney loop of Henle thick ascending limb epithelial cell,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",10431,10431,1.1102230246251565e-16,True
+Kidney::kidney distal convoluted tubule epithelial cell,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",9304,9304,1.1102230246251565e-16,True
+Kidney::fenestrated cell,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",9565,9565,1.1102230246251565e-16,True
+Kidney::kidney collecting duct principal cell,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",9834,9834,1.1102230246251565e-16,True
+Kidney::kidney cortex artery cell,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",8062,8062,0.0,True
+Lung::classical monocyte,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",10674,10674,2.220446049250313e-16,True
+Lung::bronchial smooth muscle cell,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",10595,10595,1.1102230246251565e-16,True
+Lung::B cell,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",8871,8871,1.1102230246251565e-16,True
+Lung::alveolar macrophage,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",9398,9398,1.1102230246251565e-16,True
+Lung::non-classical monocyte,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",8087,8087,2.220446049250313e-16,True
+Lung::NK cell,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",9115,9115,1.1102230246251565e-16,True
+"Lung::CD4-positive, alpha-beta T cell",~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",6057,6057,1.3877787807814457e-17,True

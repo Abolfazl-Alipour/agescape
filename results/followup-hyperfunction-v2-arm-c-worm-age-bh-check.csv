@@ -1,0 +1,10 @@
+tissue,design_actual,platform_term_status,platform_term_reason,n_tested_genes,n_bh_pvalues,bh_max_abs_discrepancy,bh_pass
+Germline,~ platform_nextseq + age_group,kept,platform varies and the design columns are full rank,16167,16167,2.220446049250313e-16,True
+Embroynic_cells,~ platform_nextseq + age_group,kept,platform varies and the design columns are full rank,13781,13781,2.220446049250313e-16,True
+Hypodermis,~ platform_nextseq + age_group,kept,platform varies and the design columns are full rank,12089,12089,2.220446049250313e-16,True
+Neuron,~ platform_nextseq + age_group,kept,platform varies and the design columns are full rank,11637,11637,2.220446049250313e-16,True
+Muscle,~ platform_nextseq + age_group,kept,platform varies and the design columns are full rank,9613,9613,2.220446049250313e-16,True
+Intestine,~ platform_nextseq + age_group,kept,platform varies and the design columns are full rank,9948,9948,2.220446049250313e-16,True
+ARSC,~ platform_nextseq + age_group,kept,platform varies and the design columns are full rank,12128,12128,2.220446049250313e-16,True
+Pharynx,~ platform_nextseq + age_group,kept,platform varies and the design columns are full rank,7718,7718,1.1102230246251565e-16,True
+Vulva_uterus,~ platform_nextseq + age_group,kept,platform varies and the design columns are full rank,7854,7854,1.1102230246251565e-16,True

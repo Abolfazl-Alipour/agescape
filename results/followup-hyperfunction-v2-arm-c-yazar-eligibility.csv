@@ -1,0 +1,29 @@
+cell_type,n_cells_young_20_39,n_donors_young_20_39,donors_ge10_young_20_39,n_cells_mature_40_59,n_donors_mature_40_59,donors_ge10_mature_40_59,n_cells_old_60plus,n_donors_old_60plus,donors_ge10_old_60plus,eligible_dev,floor10_eligible_dev,eligible_age,floor10_eligible_age,eligible_both,floor10_both
+"central memory CD4-positive, alpha-beta T cell",26775,103,103,60226,193,193,200486,680,680,yes,True,yes,True,True,True
+"naive thymus-derived CD4-positive, alpha-beta T cell",34935,103,103,53442,193,193,169329,680,678,yes,True,yes,True,True,True
+"effector memory CD8-positive, alpha-beta T cell",13025,103,103,29599,193,192,117986,680,677,yes,True,yes,True,True,True
+natural killer cell,13001,103,103,27159,193,193,124157,680,678,yes,True,yes,True,True,True
+"naive thymus-derived CD8-positive, alpha-beta T cell",14835,103,103,13880,193,186,23194,679,540,yes,True,yes,True,True,True
+naive B cell,7019,103,100,12642,193,188,45706,679,647,yes,True,yes,True,True,True
+CD14-positive monocyte,3022,102,61,7533,190,134,25169,662,462,yes,True,yes,True,True,True
+"effector memory CD4-positive, alpha-beta T cell",3316,103,98,7162,193,183,20655,680,613,yes,True,yes,True,True,True
+memory B cell,4230,103,99,6427,193,184,19310,680,582,yes,True,yes,True,True,True
+transitional stage B cell,3110,103,96,5473,193,166,21097,676,530,yes,True,yes,True,True,True
+regulatory T cell,2819,103,96,5122,193,176,18437,680,605,yes,True,yes,True,True,True
+"central memory CD8-positive, alpha-beta T cell",1933,103,86,3847,193,151,10476,676,414,yes,True,yes,True,True,True
+gamma-delta T cell,2535,103,86,3792,192,136,12504,675,407,yes,True,yes,True,True,True
+"CD4-positive, alpha-beta cytotoxic T cell",1075,98,36,3401,183,88,13497,660,382,yes,True,yes,True,True,True
+"CD14-low, CD16-positive monocyte",985,94,29,2942,182,109,11727,649,369,yes,True,yes,True,True,True
+mucosal-associated invariant T cell,1676,102,65,2021,177,73,5009,616,180,yes,True,yes,True,True,True
+"CD16-negative, CD56-bright natural killer cell, human",891,101,36,1455,189,56,4642,657,162,yes,True,yes,True,True,True
+conventional dendritic cell,448,94,12,921,174,25,3178,603,78,yes,True,yes,True,True,True
+plasmablast,574,98,17,895,165,18,2262,527,49,yes,True,yes,True,True,True
+platelet,159,55,1,419,110,6,1222,366,16,yes,False,yes,True,True,False
+hematopoietic precursor cell,229,82,2,400,142,2,1169,477,6,yes,False,yes,False,True,False
+plasmacytoid dendritic cell,241,77,1,398,136,3,1252,422,8,yes,False,yes,True,True,False
+double negative thymocyte,253,79,2,391,149,3,1170,445,9,yes,False,yes,True,True,False
+"CD4-positive, alpha-beta T cell",70,39,1,151,96,0,545,300,1,yes,False,yes,False,True,False
+innate lymphoid cell,66,48,0,104,69,0,270,200,0,yes,False,yes,False,True,False
+"CD8-positive, alpha-beta T cell",38,21,1,53,39,0,212,154,1,no,False,yes,False,False,False
+erythrocyte,37,19,0,52,28,0,198,108,0,no,False,yes,False,False,False
+dendritic cell,19,15,0,34,26,0,127,100,0,no,False,no,False,False,False

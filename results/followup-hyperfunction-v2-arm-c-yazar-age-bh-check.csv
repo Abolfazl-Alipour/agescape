@@ -1,0 +1,26 @@
+cell_type,design_actual,sex_term_status,sex_term_reason,n_tested_genes,n_bh_pvalues,bh_max_abs_discrepancy,bh_pass
+"central memory CD4-positive, alpha-beta T cell",~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",21795,21795,2.220446049250313e-16,True
+"naive thymus-derived CD4-positive, alpha-beta T cell",~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",20958,20958,2.220446049250313e-16,True
+"effector memory CD8-positive, alpha-beta T cell",~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",20142,20142,2.220446049250313e-16,True
+natural killer cell,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",20362,20362,2.220446049250313e-16,True
+"naive thymus-derived CD8-positive, alpha-beta T cell",~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",17154,17154,2.220446049250313e-16,True
+naive B cell,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",17948,17948,1.1102230246251565e-16,True
+CD14-positive monocyte,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",17263,17263,1.1102230246251565e-16,True
+"effector memory CD4-positive, alpha-beta T cell",~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",16406,16406,2.220446049250313e-16,True
+memory B cell,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",16632,16632,2.220446049250313e-16,True
+transitional stage B cell,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",16851,16851,2.220446049250313e-16,True
+regulatory T cell,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",15693,15693,2.220446049250313e-16,True
+"central memory CD8-positive, alpha-beta T cell",~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",15323,15323,2.220446049250313e-16,True
+gamma-delta T cell,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",15045,15045,2.220446049250313e-16,True
+"CD4-positive, alpha-beta cytotoxic T cell",~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",15073,15073,2.220446049250313e-16,True
+"CD14-low, CD16-positive monocyte",~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",15645,15645,2.220446049250313e-16,True
+mucosal-associated invariant T cell,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",13397,13397,2.220446049250313e-16,True
+"CD16-negative, CD56-bright natural killer cell, human",~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",13433,13433,1.1102230246251565e-16,True
+conventional dendritic cell,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",14490,14490,1.1102230246251565e-16,True
+plasmablast,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",14293,14293,1.1102230246251565e-16,True
+platelet,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",11421,11421,1.1102230246251565e-16,True
+hematopoietic precursor cell,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",13429,13429,2.220446049250313e-16,True
+plasmacytoid dendritic cell,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",11939,11939,0.0,True
+double negative thymocyte,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",11058,11058,2.220446049250313e-16,True
+"CD4-positive, alpha-beta T cell",~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",11616,11615,2.220446049250313e-16,True
+innate lymphoid cell,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",6742,6742,0.0,True

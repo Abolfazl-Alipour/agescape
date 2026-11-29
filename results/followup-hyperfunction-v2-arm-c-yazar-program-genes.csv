@@ -1,0 +1,7 @@
+gene_set,source,source_accession,signature,n_set_genes_total,n_set_genes_in_clean_universe,n_set_genes_in_signature,n_set_genes_up_in_signature,n_set_genes_down_in_signature,genes_in_signature
+GO_cell_growth,Gene Ontology,GO:0016049,dev_pooled,400,332,5,1,4,AUTS2;CD38;CDKN2C;PRR5;SOCS2
+GO_cell_growth,Gene Ontology,GO:0016049,age_pooled,400,332,52,43,9,ABL1;ACVR1B;ADAM15;ADNP;AKAP6;ALCAM;ARHGEF11;AUTS2;BCL11A;CDKL3;CDKL5;CDKN1A;CDKN2A;CDKN2C;CEACAM1;CPNE8;CTNNB1;CXCL16;DCBLD2;DISC1;ESR2;EXTL3;HSPA1B;HYAL2;IGFBP7;MEGF8;MTPN;NAIF1;NEDD4L;NRN1;NRN1L;PLXNA4;PPARA;PUM2;RGS2;RTN4R;S100A8;S100A9;S100B;SIPA1;SMAD3;SMAD7;SMURF1;STK3;SYT1;TGFBR1;TRIM32;TRIM46;UCN;ULK1;ULK2;URI1
+GO_cell_growth,Gene Ontology,GO:0016049,dev_vs_age_pooled_shared,400,332,2,0,2,AUTS2;CDKN2C
+KEGG_mTOR_signaling,KEGG pathway,hsa04150,dev_pooled,158,136,1,0,1,PRR5
+KEGG_mTOR_signaling,KEGG pathway,hsa04150,age_pooled,158,136,20,16,4,ATP6V1A;ATP6V1G2;CAB39L;CASTOR2;DDIT4;DVL1;DVL3;FZD6;IGF1R;IRS1;LRP6;MAP2K2;PRR5L;RRAGD;SLC7A5;ULK1;ULK2;WNT10A;WNT2B;WNT7A
+KEGG_mTOR_signaling,KEGG pathway,hsa04150,dev_vs_age_pooled_shared,158,136,0,0,0,

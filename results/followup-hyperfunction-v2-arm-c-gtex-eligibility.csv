@@ -1,0 +1,7 @@
+tissue,n_samples_total,n_donors_young,n_donors_mature,n_donors_old,eligible_dev,eligible_age,eligible_both
+Whole Blood,438,68,347,23,yes,yes,True
+Muscle - Skeletal,474,67,379,28,yes,yes,True
+Lung,348,33,293,22,yes,yes,True
+Kidney - Cortex,42,1,37,4,no,yes,False
+Ovary,124,22,98,4,yes,yes,True
+Testis,214,36,169,9,yes,yes,True

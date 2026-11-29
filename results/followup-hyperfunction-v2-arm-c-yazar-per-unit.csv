@@ -1,0 +1,26 @@
+unit,primary,n_dev_significant_clean,n_age_significant_clean,n_clean_universe,n_shared,expected_shared,fold_enrichment,overlap_p_value,n_same_direction,n_reverse_direction,direction_p_value
+"CD14-low, CD16-positive monocyte",True,0,0,11023,0,0.0,,,0,0,
+CD14-positive monocyte,True,0,14,12039,0,0.0,,,0,0,
+"CD16-negative, CD56-bright natural killer cell, human",True,0,0,10113,0,0.0,,,0,0,
+"CD4-positive, alpha-beta T cell",False,0,1,8891,0,0.0,,,0,0,
+"CD4-positive, alpha-beta cytotoxic T cell",True,0,0,10609,0,0.0,,,0,0,
+"central memory CD4-positive, alpha-beta T cell",True,20,122,13868,3,0.17594462070954717,17.050819672131148,0.0006788125306030588,3,0,0.25
+"central memory CD8-positive, alpha-beta T cell",True,14,15,11134,0,0.01886114603915933,0.0,1.0,0,0,
+conventional dendritic cell,True,0,0,10806,0,0.0,,,0,0,
+double negative thymocyte,False,0,0,8383,0,0.0,,,0,0,
+"effector memory CD4-positive, alpha-beta T cell",True,6,17,11631,2,0.008769667268506576,228.0588235294118,3.0058618339325237e-05,2,0,0.5
+"effector memory CD8-positive, alpha-beta T cell",True,5,84,13025,1,0.032245681381957776,31.01190476190476,0.03183726739809553,1,0,1.0
+gamma-delta T cell,True,0,73,11079,0,0.0,,,0,0,
+hematopoietic precursor cell,False,0,0,10215,0,0.0,,,0,0,
+innate lymphoid cell,False,0,0,3809,0,0.0,,,0,0,
+memory B cell,True,0,7,11834,0,0.0,,,0,0,
+mucosal-associated invariant T cell,True,0,1,10461,0,0.0,,,0,0,
+naive B cell,True,0,51,12086,0,0.0,,,0,0,
+"naive thymus-derived CD4-positive, alpha-beta T cell",True,83,217,13599,19,1.324435620266196,14.345733163067015,3.378030860897161e-17,19,0,3.814697265624999e-06
+"naive thymus-derived CD8-positive, alpha-beta T cell",True,16,2237,12595,4,2.841762604208019,1.4075771122038445,0.3129327023015066,4,0,0.125
+natural killer cell,True,0,64,13069,0,0.0,,,0,0,
+plasmablast,True,0,0,10969,0,0.0,,,0,0,
+plasmacytoid dendritic cell,False,0,0,9009,0,0.0,,,0,0,
+platelet,False,0,0,7949,0,0.0,,,0,0,
+regulatory T cell,True,1,5,11064,0,0.0004519161243673174,0.0,1.0,0,0,
+transitional stage B cell,True,0,46,11557,0,0.0,,,0,0,

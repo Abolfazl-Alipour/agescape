@@ -1,0 +1,26 @@
+cell_type,n_donors_total,n_cells_total,n_de_p0_age,n_de_uniform_before_clean,floor10_eligible_age,design_actual,sex_term_status,sex_term_reason,n_tested_genes,n_bh_pvalues,bh_max_abs_discrepancy,bh_pass,runtime_s
+"naive thymus-derived CD8-positive, alpha-beta T cell",872,37074,3383,3099,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",17154,17154,2.220446049250313e-16,True,206.19109845161438
+"naive thymus-derived CD4-positive, alpha-beta T cell",873,222771,309,267,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",20958,20958,2.220446049250313e-16,True,515.8973598480225
+"central memory CD4-positive, alpha-beta T cell",873,260712,192,158,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",21795,21795,2.220446049250313e-16,True,243.23111200332642
+"effector memory CD8-positive, alpha-beta T cell",873,147585,126,105,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",20142,20142,2.220446049250313e-16,True,226.17599368095398
+gamma-delta T cell,867,16296,124,76,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",15045,15045,2.220446049250313e-16,True,206.63567686080933
+natural killer cell,873,151316,110,76,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",20362,20362,2.220446049250313e-16,True,432.6984586715698
+naive B cell,872,58348,94,58,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",17948,17948,1.1102230246251565e-16,True,286.7074828147888
+transitional stage B cell,869,26570,77,47,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",16851,16851,2.220446049250313e-16,True,214.3423240184784
+"central memory CD8-positive, alpha-beta T cell",869,14323,51,15,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",15323,15323,2.220446049250313e-16,True,178.92451333999634
+memory B cell,873,25737,26,7,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",16632,16632,2.220446049250313e-16,True,239.33798146247864
+CD14-positive monocyte,852,32702,20,14,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",17263,17263,1.1102230246251565e-16,True,213.86669063568115
+"CD16-negative, CD56-bright natural killer cell, human",846,6097,11,0,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",13433,13433,1.1102230246251565e-16,True,162.40208530426025
+"effector memory CD4-positive, alpha-beta T cell",873,27817,5,18,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",16406,16406,2.220446049250313e-16,True,224.94704055786133
+mucosal-associated invariant T cell,793,7030,3,1,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",13397,13397,2.220446049250313e-16,True,146.61710476875305
+regulatory T cell,873,23559,3,6,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",15693,15693,2.220446049250313e-16,True,261.35720682144165
+"CD4-positive, alpha-beta T cell",396,696,1,1,False,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",11616,11615,2.220446049250313e-16,True,48.91721200942993
+"CD14-low, CD16-positive monocyte",831,14669,0,0,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",15645,15645,2.220446049250313e-16,True,195.95429468154907
+"CD4-positive, alpha-beta cytotoxic T cell",843,16898,0,0,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",15073,15073,2.220446049250313e-16,True,193.88566613197327
+conventional dendritic cell,777,4099,0,0,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",14490,14490,1.1102230246251565e-16,True,153.87714886665344
+double negative thymocyte,594,1561,0,0,False,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",11058,11058,2.220446049250313e-16,True,107.45032286643982
+hematopoietic precursor cell,619,1569,0,0,False,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",13429,13429,2.220446049250313e-16,True,126.60337328910828
+innate lymphoid cell,269,374,0,0,False,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",6742,6742,0.0,True,50.496856689453125
+plasmablast,692,3157,0,0,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",14293,14293,1.1102230246251565e-16,True,165.80759477615356
+plasmacytoid dendritic cell,558,1650,0,0,False,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",11939,11939,0.0,True,100.79190421104431
+platelet,476,1641,0,0,False,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",11421,11421,1.1102230246251565e-16,True,96.93432402610779

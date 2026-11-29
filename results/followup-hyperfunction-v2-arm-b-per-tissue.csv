@@ -1,0 +1,3 @@
+tissue,n_dev_significant_clean,n_age_significant_clean,n_clean_universe,n_shared,expected_shared,fold_enrichment,overlap_p_value,n_same_direction,n_reverse_direction,direction_p_value
+Kidney,136,166,12406,17,1.8197646300177333,9.341867469879519,2.8904952657804165e-12,3,14,0.012725830078125016
+Lung,535,85,11904,12,3.820144489247312,3.141242440901594,0.0003943110904756216,10,2,0.038574218750000014

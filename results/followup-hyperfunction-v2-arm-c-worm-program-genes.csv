@@ -1,0 +1,7 @@
+gene_set,source,source_accession,signature,n_set_genes_total,n_set_genes_in_clean_universe,n_set_genes_in_signature,n_set_genes_up_in_signature,n_set_genes_down_in_signature,genes_in_signature
+GO_cell_growth,Gene Ontology,GO:0016049,dev_pooled,88,85,10,3,7,grdn-1;lect-2;let-756;mkk-4;mnr-1;pmk-3;sma-2;sma-5;syg-2;vhp-1
+GO_cell_growth,Gene Ontology,GO:0016049,age_pooled,88,85,46,34,12,acy-4;cebp-1;ced-10;crml-1;dgn-1;dlk-1;dma-1;dyf-7;efa-6;egl-4;enu-3.1;enu-3.2;enu-3.3;enu-3.5;enu-3.6;fsn-1;glp-1;grdn-1;ima-3;kal-1;kin-20;klc-2;lag-1;lmtr-2;lrk-1;mak-2;mek-1;mel-26;mig-2;mlk-1;mnr-1;oma-1;oma-2;pmk-3;ppm-2;rab-7;rig-6;sax-1;sec-61.G;sma-4;swan-1;syg-2;unc-51;unc-53;unc-73;vhp-1
+GO_cell_growth,Gene Ontology,GO:0016049,dev_vs_age_pooled_shared,88,85,5,4,1,grdn-1;mnr-1;pmk-3;syg-2;vhp-1
+KEGG_mTOR_signaling,KEGG pathway,cel04150,dev_pooled,80,77,8,2,6,R04A9.7;aak-1;daf-18;daf-2;ist-1;lpin-1;vha-10;vha-12
+KEGG_mTOR_signaling,KEGG pathway,cel04150,age_pooled,80,77,39,30,9,F13H10.3;Y32H12A.8;age-1;akt-1;akt-2;dsh-1;dsh-2;egl-20;fnip-2;gsk-3;ife-1;ife-5;let-363;let-60;lin-17;lmtr-2;lpin-1;mom-5;mop-25.1;mop-25.2;npp-18;par-4;pdk-1;raga-1;ragc-1;rho-1;rskn-1;skpt-1;sos-1;spe-5;unc-51;vha-10;vha-11;vha-13;vha-14;vha-15;vha-18;vha-8;vha-9
+KEGG_mTOR_signaling,KEGG pathway,cel04150,dev_vs_age_pooled_shared,80,77,2,0,2,lpin-1;vha-10

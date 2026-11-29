@@ -1,0 +1,16 @@
+unit,primary_floor10_both,n_dev_significant_clean,n_age_significant_clean,n_clean_universe,n_shared,expected_shared,fold_enrichment,overlap_p_value,n_same_direction,n_reverse_direction,direction_p_value
+Kidney::epithelial cell of proximal tubule,False,0,16,8623,0,0.0,,,0,0,
+Kidney::fenestrated cell,True,5,2,8032,1,0.001245019920318725,803.2,0.0012447098667960456,0,1,1.0
+Kidney::kidney collecting duct principal cell,True,18,22,8348,3,0.047436511739338764,63.24242424242424,1.2636847796184065e-05,0,3,0.25
+Kidney::kidney cortex artery cell,True,0,0,6871,0,0.0,,,0,0,
+Kidney::kidney distal convoluted tubule epithelial cell,True,18,9,7823,2,0.020708168221909753,96.58024691358024,0.00017831369688749268,0,2,0.5
+Kidney::kidney loop of Henle thick ascending limb epithelial cell,True,12,15,8697,3,0.020696791997240428,144.95,9.048530459258883e-07,0,3,0.25
+Kidney::kidney proximal convoluted tubule epithelial cell,True,39,28,9729,5,0.11224175146469319,44.5467032967033,7.291929213268265e-08,0,5,0.06249999999999997
+Kidney::macrophage,True,11,9,8223,0,0.012039401678219628,0.0,1.0,0,0,
+Lung::B cell,False,0,2,7410,0,0.0,,,0,0,
+"Lung::CD4-positive, alpha-beta T cell",False,0,0,4511,0,0.0,,,0,0,
+Lung::NK cell,True,6,2,6371,0,0.0018835347669125726,0.0,1.0,0,0,
+Lung::alveolar macrophage,True,20,0,7681,0,0.0,,,0,0,
+Lung::bronchial smooth muscle cell,False,5,7,8906,0,0.003929934875364922,0.0,1.0,0,0,
+Lung::classical monocyte,True,6,7,8905,0,0.004716451431779899,0.0,1.0,0,0,
+Lung::non-classical monocyte,True,0,7,6639,0,0.0,,,0,0,

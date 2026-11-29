@@ -1,0 +1,3 @@
+tissue,n_mice_total,n_cells_total,n_de_p0_age,n_de_uniform_before_clean,floor10_eligible_age,design_actual,sex_term_status,sex_term_reason,n_tested_genes,n_bh_pvalues,bh_max_abs_discrepancy,bh_pass,runtime_s
+Kidney,7,8568,192,181,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",15585,15572,2.220446049250313e-16,True,7.5997819900512695
+Lung,8,15437,112,105,True,~ sex + age_group,kept,"sex varies and the intercept, sex, and age columns are full rank",14810,14779,2.220446049250313e-16,True,8.22709059715271
