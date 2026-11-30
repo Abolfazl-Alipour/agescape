@@ -37,6 +37,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.data_root import resolve_data_root_with_repo_fallback
+
 from scripts.run_followup_between_subject_gao_yazar import (
     GAO_H5AD,
     YAZAR_CACHE,
@@ -53,7 +55,7 @@ from src.followup_organs import write_clean_csv, write_clean_markdown
 RESULT_CSV = REPO_ROOT / "results" / "followup-mature-block3-profile-cloud.csv"
 REPORT_MD = REPO_ROOT / "reports" / "followup-mature-block3-profile-cloud.md"
 RUNTIME_CSV = REPO_ROOT / "results" / "followup-mature-block3-runtime.csv"
-DATA_ROOT = REPO_ROOT.parent / f"{REPO_ROOT.name}-data" / "tmp_organs"
+DATA_ROOT = resolve_data_root_with_repo_fallback(REPO_ROOT) / "tmp_organs"
 CACHE_ROOT = DATA_ROOT / "block3_profile_cloud_mature_cache"
 ANALYSIS_VERSION = "2026-11-21-mature-v1"
 MIN_CELLS = 20

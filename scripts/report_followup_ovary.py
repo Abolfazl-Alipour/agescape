@@ -4,13 +4,17 @@
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO))
+from scripts.data_root import data_path
 RESULTS = REPO / "results"
+OVARY_DATA = data_path("ovary")
 JIN = "followup-ovary-jin"
 POST = "followup-ovary-postmenopausal"
 JIN_PRIMARY = "primary_group_depth_adjusted"
@@ -296,13 +300,13 @@ def main(test_text):
         "```bash",
         "python scripts/prepare_followup_ovary.py",
         "python scripts/fetch_followup_ovary.py --cohort GSE202601",
-        "python scripts/resource_guard.py run --path /home/reza/projects/agescape-revision-data/ovary --min-free-gb 30 --memory-gb 8 -- python scripts/run_followup_ovary_jin.py build-cache",
-        "python scripts/resource_guard.py run --path /home/reza/projects/agescape-revision-data/ovary --min-free-gb 30 --memory-gb 8 -- python scripts/run_followup_ovary_jin.py analyze",
+        f"python scripts/resource_guard.py run --path {OVARY_DATA} --min-free-gb 30 --memory-gb 8 -- python scripts/run_followup_ovary_jin.py build-cache",
+        f"python scripts/resource_guard.py run --path {OVARY_DATA} --min-free-gb 30 --memory-gb 8 -- python scripts/run_followup_ovary_jin.py analyze",
         "python scripts/fetch_followup_ovary.py --cohort GSE329417",
-        "python scripts/resource_guard.py run --path /home/reza/projects/agescape-revision-data/ovary --min-free-gb 30 --memory-gb 8 -- python scripts/prepare_followup_ovary_postmenopausal.py decompress",
-        "python scripts/resource_guard.py run --path /home/reza/projects/agescape-revision-data/ovary --min-free-gb 30 --memory-gb 8 -- python scripts/prepare_followup_ovary_postmenopausal.py inspect",
-        "python scripts/resource_guard.py run --path /home/reza/projects/agescape-revision-data/ovary --min-free-gb 30 --memory-gb 8 -- python scripts/run_followup_ovary_postmenopausal.py build-cache",
-        "python scripts/resource_guard.py run --path /home/reza/projects/agescape-revision-data/ovary --min-free-gb 30 --memory-gb 8 -- python scripts/run_followup_ovary_postmenopausal.py analyze",
+        f"python scripts/resource_guard.py run --path {OVARY_DATA} --min-free-gb 30 --memory-gb 8 -- python scripts/prepare_followup_ovary_postmenopausal.py decompress",
+        f"python scripts/resource_guard.py run --path {OVARY_DATA} --min-free-gb 30 --memory-gb 8 -- python scripts/prepare_followup_ovary_postmenopausal.py inspect",
+        f"python scripts/resource_guard.py run --path {OVARY_DATA} --min-free-gb 30 --memory-gb 8 -- python scripts/run_followup_ovary_postmenopausal.py build-cache",
+        f"python scripts/resource_guard.py run --path {OVARY_DATA} --min-free-gb 30 --memory-gb 8 -- python scripts/run_followup_ovary_postmenopausal.py analyze",
         "python scripts/run_followup_ovary_jin.py finalize",
         "python scripts/run_followup_ovary_postmenopausal.py finalize",
         "python scripts/report_followup_ovary.py",

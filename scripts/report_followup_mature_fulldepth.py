@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -12,8 +13,11 @@ import pandas as pd
 from statsmodels.stats.multitest import multipletests
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.data_root import resolve_data_root, resolve_data_root_with_repo_fallback
 RESULTS = ROOT / "results"
-DATA_ROOT = ROOT.parent / f"{ROOT.name}-data" / "tmp_organs"
+DATA_ROOT = resolve_data_root_with_repo_fallback(ROOT) / "tmp_organs"
+TOP_DATA_ROOT = resolve_data_root()
 SLICES = ["dataset", "part", "metric", "gene_set", "depth_mode", "model_spec"]
 
 
@@ -369,7 +373,7 @@ def main() -> int:
         "",
         "```",
         "PY=/home/reza/miniconda3/envs/agescape/bin/python",
-        "$PY scripts/resource_guard.py run --path /home/reza/projects/agescape-revision-data --min-free-gb 30 --memory-gb 12 -- $PY scripts/run_followup_mature_fulldepth.py --dataset yazar --stage parts12 --reuse-pass1",
+        f"$PY scripts/resource_guard.py run --path {TOP_DATA_ROOT} --min-free-gb 30 --memory-gb 12 -- $PY scripts/run_followup_mature_fulldepth.py --dataset yazar --stage parts12 --reuse-pass1",
         "$PY scripts/run_followup_mature_fulldepth.py --dataset all --stage part3 --reuse-pass1",
         "$PY -m pytest -p no:cacheprovider tests/test_followup_mature_fulldepth.py tests/test_followup_fulldepth.py -v",
         "$PY scripts/report_followup_mature_fulldepth.py",

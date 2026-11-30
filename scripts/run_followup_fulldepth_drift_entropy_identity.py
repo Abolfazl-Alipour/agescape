@@ -33,6 +33,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.data_root import resolve_data_root_with_repo_fallback
+
 from scripts.run_cross_species_expression_vector import reference_without_donor, technical_gene_mask
 from scripts.run_followup_between_subject_gao_yazar import (
     STUDY_DUMMY_MAP,
@@ -52,7 +54,7 @@ from scripts.run_h3_expression_vector import hellinger_distance
 from src.followup_muscle import count_gate
 from src.followup_organs import write_clean_csv
 
-DATA_ROOT = REPO_ROOT.parent / f"{REPO_ROOT.name}-data" / "tmp_organs"
+DATA_ROOT = resolve_data_root_with_repo_fallback(REPO_ROOT) / "tmp_organs"
 GAO_H5AD = DATA_ROOT / "organ17_gao_heart" / "GSE290367_integrated_RNA_adata.h5ad"
 YAZAR_H5AD = DATA_ROOT / "hcata" / "yazar_1e44db10.h5ad"
 YAZAR_CACHE = DATA_ROOT / "hcata" / "yazar_cache"

@@ -16,6 +16,7 @@ import scipy.sparse as sp
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
+from scripts.data_root import data_path, resolve_mssm_path
 
 from scripts import run_rev2_de_interneuron as original
 from src.followup_organs import write_clean_csv, write_clean_markdown
@@ -24,10 +25,10 @@ RESULTS = REPO / "results"
 REPORT = REPO / "reports" / "followup-11pt-block9-mature-interneuron.md"
 GENE_OUTPUT = RESULTS / "followup-11pt-block9-mature-interneuron.csv"
 REPLICATION_OUTPUT = RESULTS / "followup-11pt-block9-mature-replication.csv"
-MSSM_PATH = Path("/home/reza/workspace/rev2-mssm-null-scratch/mssm.h5ad")
+MSSM_PATH = resolve_mssm_path()
 HBCC_PATH = REPO / "scratch" / "hbcc.h5ad"
-DEFAULT_SCRATCH = Path(
-    "/home/reza/projects/agescape-revision-data/tmp_organs/followup-11pt-block9-mature-interneuron"
+DEFAULT_SCRATCH = data_path(
+    "tmp_organs", "followup-11pt-block9-mature-interneuron"
 )
 MATURE_AGE = 30.0
 MIN_AVAILABLE_GIB = 20.0
@@ -481,7 +482,7 @@ def build_report(genes: pd.DataFrame, summaries: list[dict], scratch: Path) -> N
 
 ## Verdict
 
-INCONCLUSIVE. MSSM was refit for donors age 30 years and older, but every subtype is UNTESTABLE for mature-only MSSM-to-HBCC replication because `/home/reza/projects/agescape-revision/scratch/hbcc.h5ad` is absent. Under the frozen rule, any subtype UNTESTABLE in either cohort makes the block INCONCLUSIVE. No cross-cohort null is claimed. No gene among FBN1, GABRB1, IGF1R, PHF3, TRMT11, and ZBTB16 can be confirmed as a surviving mature-only cross-cohort shared gene. All six are UNTESTABLE in HBCC for VIP, pvalb, and sst. In the supplemental MSSM-only WLS fit, GABRB1, IGF1R, and TRMT11 pass FDR in all three subtypes; FBN1 and PHF3 pass in pvalb and sst but not VIP; ZBTB16 passes only in sst. These MSSM-only patterns are not substitutes for replication.
+INCONCLUSIVE. MSSM was refit for donors age 30 years and older, but every subtype is UNTESTABLE for mature-only MSSM-to-HBCC replication because `{HBCC_PATH}` is absent. Under the frozen rule, any subtype UNTESTABLE in either cohort makes the block INCONCLUSIVE. No cross-cohort null is claimed. No gene among FBN1, GABRB1, IGF1R, PHF3, TRMT11, and ZBTB16 can be confirmed as a surviving mature-only cross-cohort shared gene. All six are UNTESTABLE in HBCC for VIP, pvalb, and sst. In the supplemental MSSM-only WLS fit, GABRB1, IGF1R, and TRMT11 pass FDR in all three subtypes; FBN1 and PHF3 pass in pvalb and sst but not VIP; ZBTB16 passes only in sst. These MSSM-only patterns are not substitutes for replication.
 
 ## Frozen specification
 
@@ -503,9 +504,9 @@ The fixed seed inherited from the original analysis is {SEED}. The MSSM fits are
 
 ## Inputs and blockers
 
-MSSM input: `/home/reza/workspace/rev2-mssm-null-scratch/mssm.h5ad`, present. Its four mature pseudobulk caches were built without copying the h5ad. Each backed h5ad batch was gated on at least 20 GiB available memory.
+MSSM input: `{MSSM_PATH}`, present. Its four mature pseudobulk caches were built without copying the h5ad. Each backed h5ad batch was gated on at least 20 GiB available memory.
 
-HBCC input: `/home/reza/projects/agescape-revision/scratch/hbcc.h5ad`, absent. The HBCC arm stopped at this path. No download or source substitution was attempted.
+HBCC input: `{HBCC_PATH}`, absent. The HBCC arm stopped at this path. No download or source substitution was attempted.
 
 The MSSM source-cohort QC route retains {int(source_cohort['full_n_donors'])} donors at age 20 and older and {int(source_cohort['n_donors'])} donors at age 30 and older before cell-type eligibility. The mature source-cohort age range is {fmt(source_cohort.get('age_min'), 0)} to {fmt(source_cohort.get('age_max'), 0)}, median {fmt(source_cohort.get('age_median'), 1)}. The original comparison target describes 212 MSSM and 88 HBCC adult donors. Across the union of tested MSSM interneuron units, {int(cohort['n_donors'])} mature donors met the 20-cell floor in at least one unit, age {fmt(cohort.get('age_min'), 0)} to {fmt(cohort.get('age_max'), 0)}, median {fmt(cohort.get('age_median'), 1)}. The table below uses original Rev2 per-unit eligible counts for like-for-like donor comparison.
 

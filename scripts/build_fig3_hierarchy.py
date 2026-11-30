@@ -10,8 +10,13 @@ Sources (all read from the repo):
   results/followup-mature-hierarchy-level2.csv
     - human cross-cohort and fly head-vs-body (observed, null mean, p)
   reports/followup-mature-concordance-hierarchy.md, lines 111-113, 186-191
-    - fly and worm Level 1 (not in the CSVs) and all Level 3 numbers;
-      hard-coded here with that citation, asserted against the tex
+    - fly and worm Level 1 (not in the CSVs); hard-coded here with that
+      citation, asserted against the tex
+  results/followup-mature-matched-p1m.csv
+  results/followup-mature-matched-p1m-pathways.csv
+  results/followup-mature-matched-p1m-pathways-summary.csv
+    - all Level 3 numbers, read by load_level3() (previously hard-coded
+      from the reports; the old values are kept as assertions there)
   report/plos-one/final-plos-one.tex, hierarchy subsection (lines 354-368)
 
 A unit is one cell type in one tissue or cohort, one separate test.
@@ -42,11 +47,101 @@ SPECIES_COLOR = {
 L1_EXTRA = {
     "Fly": (0.2191, 0.0381, 0.0010, 99, 72),
 }
-L3 = {
-    "gene_agree": 0.391, "gene_chance": 0.5, "n_pairs": 28,
+# Level 3 numbers, previously hard-coded here from the reports. These are
+# the values the figure used before load_level3() read them from the CSVs;
+# load_level3() asserts the CSV-derived values equal them, so a future CSV
+# change fails loudly instead of silently moving the figure. The tex
+# sources are lines 364, 368, 715-717; the reports are
+# reports/followup-mature-matched-p1m.md (pooled 0.391156 floored over 294
+# pair-gene rows, 0.387960 unfloored over 299) and
+# reports/followup-mature-matched-p1m-pathways.md.
+PREVIOUS_L3 = {
+    "gene_agree": 0.391, "gene_agree_unfloored": 0.388,
+    "gene_chance": 0.5, "n_pairs": 28,
     "func_agree": 0.197, "func_expected": 0.386, "n_funcs": 1423,
     "n_agree": 0, "n_disagree": 1, "n_unclear": 1422, "n_agree_rows": 280,
 }
+
+
+def load_level3():
+    """Read the Level 3 numbers from the committed CSVs.
+
+    Matched genes (results/followup-mature-matched-p1m.csv): the pooled
+    sign agreement is the pair-gene-row-weighted mean of the per-pair
+    sign_agreement_fraction, weighted by n_human_genes_tested, per arm.
+    That weighting reproduces the pooled definition in
+    scripts/run_mature_matched_p1m.py::pooled_observed, which concatenates
+    the per-pair gene rows (294 floored, 299 unfloored). n_pairs is the
+    unfloored pair count (28); the floored arm has 27 pairs. The figure
+    plots the floored agreement (0.391) against the 0.5 chance line, the
+    same pairing the tex uses on lines 364 and 368.
+
+    Pathways (results/followup-mature-matched-p1m-pathways-summary.csv and
+    results/followup-mature-matched-p1m-pathways.csv): the formal verdicts
+    (agree / disagree / unclear of testable rows) come from the summary
+    "all" row. The direction count counts testable rows whose mouse mean
+    log2FC and human mean slope have the same sign (no testable row has
+    an exactly zero mean on either side). The expected share under
+    independence is P(mouse up) * P(human up) + P(mouse down) *
+    P(human down) over the same testable rows.
+    """
+    matched = pd.read_csv(REPO / "results" /
+                          "followup-mature-matched-p1m.csv")
+    pooled, n_pairs, n_rows = {}, {}, {}
+    for arm in ("floored", "unfloored"):
+        sub = matched[matched["arm"] == arm]
+        n_pairs[arm] = len(sub)
+        with_genes = sub[sub["sign_agreement_fraction"].notna()]
+        w = with_genes["n_human_genes_tested"].astype(float)
+        n_rows[arm] = int(w.sum())
+        pooled[arm] = float((with_genes["sign_agreement_fraction"] * w).sum()
+                            / w.sum())
+    assert n_pairs == {"floored": 27, "unfloored": 28}, n_pairs
+    assert n_rows == {"floored": 294, "unfloored": 299}, n_rows
+
+    summary = pd.read_csv(REPO / "results" /
+                          "followup-mature-matched-p1m-pathways-summary.csv")
+    all_row = summary[summary["set"] == "all"].iloc[0]
+    n_funcs = int(all_row["n_testable_rows"])
+    n_agree = int(all_row["n_agree"])
+    n_disagree = int(all_row["n_disagree"])
+    n_unclear = int(all_row["n_unclear"])
+
+    pw = pd.read_csv(REPO / "results" /
+                     "followup-mature-matched-p1m-pathways.csv",
+                     usecols=["mouse_mean_log2FC", "human_mean_slope",
+                              "testable"])
+    testable = pw[pw["testable"].astype(str).str.lower() == "true"]
+    assert len(testable) == n_funcs, (len(testable), n_funcs)
+    mouse_up = (testable["mouse_mean_log2FC"] > 0).mean()
+    human_up = (testable["human_mean_slope"] > 0).mean()
+    expected = mouse_up * human_up + (1 - mouse_up) * (1 - human_up)
+    n_agree_rows = int(((testable["mouse_mean_log2FC"] > 0)
+                        == (testable["human_mean_slope"] > 0)).sum())
+
+    l3 = {
+        "gene_agree": pooled["floored"],
+        "gene_agree_unfloored": pooled["unfloored"],
+        "gene_chance": 0.5, "n_pairs": n_pairs["unfloored"],
+        "func_agree": n_agree_rows / n_funcs, "func_expected": expected,
+        "n_funcs": n_funcs, "n_agree": n_agree, "n_disagree": n_disagree,
+        "n_unclear": n_unclear, "n_agree_rows": n_agree_rows,
+    }
+    # CSV-derived values must equal the previously hard-coded values
+    # (tex rounding: 0.391 / 0.388 / 19.7% / 38.6%). If any differs, the
+    # figure must NOT silently move: fix the CSV or the tex first.
+    assert abs(l3["gene_agree"] - PREVIOUS_L3["gene_agree"]) < 5e-4, l3
+    assert abs(l3["gene_agree_unfloored"]
+               - PREVIOUS_L3["gene_agree_unfloored"]) < 5e-4, l3
+    assert l3["n_pairs"] == PREVIOUS_L3["n_pairs"], l3
+    assert abs(l3["func_agree"] - PREVIOUS_L3["func_agree"]) < 5e-4, l3
+    assert abs(l3["func_expected"] - PREVIOUS_L3["func_expected"]) < 5e-4, l3
+    assert l3["n_funcs"] == PREVIOUS_L3["n_funcs"], l3
+    assert l3["n_agree"] == PREVIOUS_L3["n_agree"], l3
+    assert l3["n_disagree"] == PREVIOUS_L3["n_disagree"], l3
+    assert l3["n_unclear"] == PREVIOUS_L3["n_unclear"], l3
+    assert l3["n_agree_rows"] == PREVIOUS_L3["n_agree_rows"], l3
+    return l3
 
 
 def load_level0():
@@ -168,6 +263,7 @@ def obs_null_panel(ax, data, order, title, xmax, qlabel_x=None,
 def main():
     l0 = load_level0()
     l1, l2 = load_levels12()
+    l3 = load_level3()
 
     fig = plt.figure(figsize=(7.2, 8.5))
     gs = GridSpec(2, 2, hspace=0.85, wspace=0.55, figure=fig)
@@ -223,32 +319,36 @@ def main():
     # title, not with a floating text that collides with the title.
     gsD = GridSpecFromSubplotSpec(1, 2, subplot_spec=gs[1, 1], wspace=0.8)
     axD1 = fig.add_subplot(gsD[0, 0])
-    axD1.barh(0, L3["gene_agree"], height=0.5, color=VERMILION, zorder=2)
-    axD1.axvline(L3["gene_chance"], color=GOLD, linewidth=1.4,
+    axD1.barh(0, l3["gene_agree"], height=0.5, color=VERMILION, zorder=2)
+    axD1.axvline(l3["gene_chance"], color=GOLD, linewidth=1.4,
                  linestyle="--", zorder=3)
-    axD1.text(L3["gene_agree"] / 2, 0, "0.391", fontsize=10, ha="center",
-              va="center", color="white", fontweight="bold")
+    axD1.text(l3["gene_agree"] / 2, 0, f"{l3['gene_agree']:.3f}", fontsize=10,
+              ha="center", va="center", color="white", fontweight="bold")
     axD1.set_yticks([])
     axD1.set_xlim(0, 0.62)
-    axD1.set_xlabel("Sign agreement\n(28 matched pairs)")
+    axD1.set_xlabel("Sign agreement\n"
+                    f"({l3['n_pairs']} matched pairs)")
     axD1.set_title("Genes", loc="left", fontsize=11.5)
     style_ax(axD1, xgrid=False)
     axD2 = fig.add_subplot(gsD[0, 1])
-    axD2.barh(0, 100 * L3["func_agree"], height=0.5, color=VERMILION, zorder=2)
-    axD2.axvline(100 * L3["func_expected"], color=GOLD, linewidth=1.4,
+    axD2.barh(0, 100 * l3["func_agree"], height=0.5, color=VERMILION, zorder=2)
+    axD2.axvline(100 * l3["func_expected"], color=GOLD, linewidth=1.4,
                  linestyle="--", zorder=3)
-    axD2.text(100 * L3["func_agree"] / 2, 0, "19.7%", fontsize=10,
+    axD2.text(100 * l3["func_agree"] / 2, 0,
+              f"{100 * l3['func_agree']:.1f}%", fontsize=10,
               ha="center", va="center", color="white", fontweight="bold")
     axD2.set_yticks([])
     axD2.set_xlim(0, 50)
-    axD2.set_xlabel("Functions agreeing (%)\n(1,423 rows)")
+    axD2.set_xlabel("Functions agreeing (%)\n"
+                    f"({l3['n_funcs']:,} rows)")
     axD2.set_title("Functions", loc="left", fontsize=11.5)
     style_ax(axD2, xgrid=False)
     fig.text(0.75, 0.46,
              "D  Level 3: across species, below chance\n"
-             "(gold line = chance 0.5 for genes, expected 38.6% for "
-             "functions)\n"
-             "Formal verdicts: 0 agree, 1 disagree, 1,422 unclear.",
+             "(gold line = chance 0.5 for genes, expected "
+             f"{100 * l3['func_expected']:.1f}% for functions)\n"
+             f"Formal verdicts: {l3['n_agree']} agree, {l3['n_disagree']} "
+             f"disagree, {l3['n_unclear']:,} unclear.",
              ha="center", fontsize=10.5, fontweight="bold", color=INK)
     # One figure-level legend for panels B and C.
     fig.legend(handles=[

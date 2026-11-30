@@ -3,14 +3,18 @@
 
 from pathlib import Path
 import json
+import sys
 
 import numpy as np
 import pandas as pd
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO))
+from scripts.data_root import data_path
 RESULTS = REPO / "results"
 PREFIX = "followup-lake-kidney"
 OUT = REPO / "reports" / "followup-lake-kidney-analysis.md"
+LAKE_DATA = data_path("lake_kidney")
 
 
 def read(name):
@@ -188,11 +192,11 @@ Full compatible comparisons with the separate `Kidney_NormalAdult` and `Kidney_L
 Run with the Agescape environment:
 
 ```bash
-python scripts/resource_guard.py run --path /home/reza/projects/agescape-revision-data/lake_kidney \
+python scripts/resource_guard.py run --path {LAKE_DATA} \
   --min-free-gb 30 --memory-gb 6 -- \
   python scripts/run_followup_lake_kidney.py run --assay scCv3
 # Repeat for snCv3 only after scCv3 completes, then:
-python scripts/resource_guard.py run --path /home/reza/projects/agescape-revision-data/lake_kidney \
+python scripts/resource_guard.py run --path {LAKE_DATA} \
   --min-free-gb 30 --memory-gb 6 -- \
   python scripts/run_followup_lake_kidney.py finalize
 python scripts/report_followup_lake_kidney.py

@@ -25,11 +25,12 @@ from statsmodels.stats.multitest import multipletests
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
+from scripts.data_root import data_path
 from src.aging_programs import load_program_tiers  # noqa: E402
 
 RESULTS = REPO / "results"
 PREFIX = "followup-lake-kidney"
-DEFAULT_DATA = Path("/home/reza/projects/agescape-revision-data/lake_kidney")
+DEFAULT_DATA = data_path("lake_kidney")
 CHUNK = 500
 MIN_DONORS = 6
 MIN_CELLS = 20

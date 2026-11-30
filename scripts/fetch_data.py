@@ -3,6 +3,13 @@
 fetch_data.py — Downloads missing datasets declared in data/manifest/*.json.
 Downloads to data/raw/.partial/ using curl -C -, verifies SHA-256, and renames into place.
 Supports optional --only <name> filter.
+
+Verification: manifests with a "sha256" value are verified by SHA-256 as before.
+Manifests with "sha256": null (no upstream checksum is published, e.g. CELLxGENE
+datasets and GEO supplementary files) are verified by exact byte size
+("size_bytes", required in that case) instead. A clear warning is printed that
+no upstream checksum exists, and after a successful download the local SHA-256
+is computed and printed so it can be recorded in the manifest.
 """
 
 import argparse
@@ -45,6 +52,11 @@ def main():
         with open(m_path, "r") as f:
             meta = json.load(f)
 
+        if "filename" not in meta:
+            # Kind-B descriptive manifest (per-donor/per-file lists, no
+            # top-level download entry); fetched by a dedicated script.
+            continue
+
         filename = meta["filename"]
         if args.only and filename != args.only:
             continue
@@ -55,16 +67,33 @@ def main():
 
         target_path = raw_dir / filename
         target_path.parent.mkdir(parents=True, exist_ok=True)
-        expected_sha = meta["sha256"]
+        expected_sha = meta.get("sha256")
+        expected_size = meta.get("size_bytes")
         url = meta.get("url")
 
+        if expected_sha is None and expected_size is None:
+            print(f"[ERROR] Manifest for {filename} has neither sha256 nor size_bytes; cannot verify download.")
+            sys.exit(1)
+
+        if expected_sha is None:
+            print(f"[WARN] {filename} has no upstream SHA-256 (none is published for this source).")
+            print(f"       Verification is by exact byte size only (expected {expected_size} bytes).")
+
         if target_path.exists():
-            actual_sha = compute_sha256(target_path)
-            if actual_sha.lower() == expected_sha.lower():
-                print(f"[OK] {filename} exists and SHA-256 verified.")
-                continue
+            if expected_sha is not None:
+                actual_sha = compute_sha256(target_path)
+                if actual_sha.lower() == expected_sha.lower():
+                    print(f"[OK] {filename} exists and SHA-256 verified.")
+                    continue
+                else:
+                    print(f"[WARN] {filename} exists but SHA-256 mismatch. Re-downloading...")
             else:
-                print(f"[WARN] {filename} exists but SHA-256 mismatch. Re-downloading...")
+                actual_size = target_path.stat().st_size
+                if actual_size == expected_size:
+                    print(f"[OK] {filename} exists and size verified ({actual_size} bytes; no upstream SHA-256, see warning above).")
+                    continue
+                else:
+                    print(f"[WARN] {filename} exists but size mismatch (expected {expected_size}, got {actual_size}). Re-downloading...")
 
         if not url:
             print(f"[ERROR] No URL provided in manifest for {filename} and file is missing/mismatched.")
@@ -80,16 +109,32 @@ def main():
             partial_path.unlink(missing_ok=True)
             sys.exit(1)
 
-        downloaded_sha = compute_sha256(partial_path)
-        if downloaded_sha.lower() != expected_sha.lower():
-            print(f"[ERROR] Checksum mismatch for downloaded file {filename}:")
-            print(f"  Expected: {expected_sha}")
-            print(f"  Got:      {downloaded_sha}")
-            partial_path.unlink(missing_ok=True)
-            sys.exit(1)
+        if expected_sha is not None:
+            downloaded_sha = compute_sha256(partial_path)
+            if downloaded_sha.lower() != expected_sha.lower():
+                print(f"[ERROR] Checksum mismatch for downloaded file {filename}:")
+                print(f"  Expected: {expected_sha}")
+                print(f"  Got:      {downloaded_sha}")
+                partial_path.unlink(missing_ok=True)
+                sys.exit(1)
 
-        partial_path.rename(target_path)
-        print(f"[DONE] Successfully downloaded and verified {filename}")
+            partial_path.rename(target_path)
+            print(f"[DONE] Successfully downloaded and verified {filename}")
+        else:
+            downloaded_size = partial_path.stat().st_size
+            if downloaded_size != expected_size:
+                print(f"[ERROR] Size mismatch for downloaded file {filename}:")
+                print(f"  Expected: {expected_size} bytes")
+                print(f"  Got:      {downloaded_size} bytes")
+                partial_path.unlink(missing_ok=True)
+                sys.exit(1)
+
+            local_sha = compute_sha256(partial_path)
+            partial_path.rename(target_path)
+            print(f"[DONE] Successfully downloaded and size-verified {filename} ({downloaded_size} bytes).")
+            print(f"       WARNING: no upstream SHA-256 exists for this file; verification was by exact byte size only.")
+            print(f"       Local SHA-256: {local_sha}")
+            print(f"       Record it in data/manifest/{m_path.name} (replace \"sha256\": null).")
 
 
 if __name__ == "__main__":

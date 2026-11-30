@@ -626,12 +626,12 @@ def main() -> int:
 - **Verdict**: Mouse `P1_Clean` shows no significant positive transport in human `GSE302126` bone marrow lineages, `GSE302126` sternum-only donors, `GSE302126` HSCs, or the `{len(adult_meta_tbl)}`-donor multi-study exact-age adult HSC atlas (`all empirical q_BH >= 0.05` across tested primary cohorts).
 
 ## 5. Output Artifacts
-- [Donors](file:///home/reza/projects/agescape-revision/results/{OUT_PREFIX}-donors.csv)
-- [Fractions](file:///home/reza/projects/agescape-revision/results/{OUT_PREFIX}-fractions.csv)
-- [Gene Summary](file:///home/reza/projects/agescape-revision/results/{OUT_PREFIX}-gene-summary.csv)
-- [Top Genes](file:///home/reza/projects/agescape-revision/results/{OUT_PREFIX}-top-genes.csv)
-- [Concordance](file:///home/reza/projects/agescape-revision/results/{OUT_PREFIX}-concordance.csv)
-- [P1 Signature](file:///home/reza/projects/agescape-revision/results/{OUT_PREFIX}-p1-signature.csv)
+- [Donors](file://{REPO_ROOT}/results/{OUT_PREFIX}-donors.csv)
+- [Fractions](file://{REPO_ROOT}/results/{OUT_PREFIX}-fractions.csv)
+- [Gene Summary](file://{REPO_ROOT}/results/{OUT_PREFIX}-gene-summary.csv)
+- [Top Genes](file://{REPO_ROOT}/results/{OUT_PREFIX}-top-genes.csv)
+- [Concordance](file://{REPO_ROOT}/results/{OUT_PREFIX}-concordance.csv)
+- [P1 Signature](file://{REPO_ROOT}/results/{OUT_PREFIX}-p1-signature.csv)
 """
 
     report_path = write_clean_markdown(report_text, REPO_ROOT / "reports" / f"{OUT_PREFIX}.md")

@@ -324,13 +324,13 @@ In `K_C = {len(fam_c_main_adj)}` major skin cell types (primary `age_per_decade 
 - **Consistent with Agescape core claims**: {verdict_summary}
 
 ## 5. Output Artifacts
-- [Donors & Cell Counts](file:///home/reza/projects/agescape-revision/results/{prefix}-donors.csv)
-- [Main Fractions](file:///home/reza/projects/agescape-revision/results/{prefix}-fractions-main.csv)
-- [Fine Fractions](file:///home/reza/projects/agescape-revision/results/{prefix}-fractions-fine.csv)
-- [Gene Summary](file:///home/reza/projects/agescape-revision/results/{prefix}-gene-summary.csv)
-- [Top Genes](file:///home/reza/projects/agescape-revision/results/{prefix}-top-genes.csv)
-- [Concordance](file:///home/reza/projects/agescape-revision/results/{prefix}-concordance.csv)
-- [P1 Signature](file:///home/reza/projects/agescape-revision/results/{prefix}-p1-signature.csv)
+- [Donors & Cell Counts](file://{REPO_ROOT}/results/{prefix}-donors.csv)
+- [Main Fractions](file://{REPO_ROOT}/results/{prefix}-fractions-main.csv)
+- [Fine Fractions](file://{REPO_ROOT}/results/{prefix}-fractions-fine.csv)
+- [Gene Summary](file://{REPO_ROOT}/results/{prefix}-gene-summary.csv)
+- [Top Genes](file://{REPO_ROOT}/results/{prefix}-top-genes.csv)
+- [Concordance](file://{REPO_ROOT}/results/{prefix}-concordance.csv)
+- [P1 Signature](file://{REPO_ROOT}/results/{prefix}-p1-signature.csv)
 """
     write_clean_markdown(md_text, reports_dir / f"{prefix}.md")
     clean_temp_dir(tmp_dir)

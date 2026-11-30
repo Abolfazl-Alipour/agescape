@@ -51,6 +51,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.data_root import resolve_data_root_with_repo_fallback
+
 from scripts.run_followup_between_subject_gao_yazar import (  # noqa: E402
     GAO_H5AD,
     MIN_CELLS_PER_DONOR,
@@ -71,7 +73,7 @@ from src.followup_organs import (  # noqa: E402
     write_clean_markdown,
 )
 
-DATA_ROOT = REPO_ROOT.parent / f"{REPO_ROOT.name}-data" / "tmp_organs"
+DATA_ROOT = resolve_data_root_with_repo_fallback(REPO_ROOT) / "tmp_organs"
 CACHE_ROOT = DATA_ROOT / "block1_cache"
 RESULTS_DIR = REPO_ROOT / "results"
 REPORTS_DIR = REPO_ROOT / "reports"

@@ -18,6 +18,7 @@ from statsmodels.stats.multitest import multipletests
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
+from scripts.data_root import data_path
 
 from src.followup_muscle import NULL_SEED, count_gate
 from src.followup_organs import (
@@ -29,8 +30,8 @@ from src.followup_organs import (
     write_clean_csv,
 )
 
-H5AD_PATH = Path(
-    "/home/reza/projects/agescape-revision-data/tmp_organs/organ17_gao_heart/GSE290367_integrated_RNA_adata.h5ad"
+H5AD_PATH = data_path(
+    "tmp_organs", "organ17_gao_heart", "GSE290367_integrated_RNA_adata.h5ad"
 )
 RESULTS_DIR = REPO_ROOT / "results"
 PREFIX = "followup-organ-17-heart-gao"

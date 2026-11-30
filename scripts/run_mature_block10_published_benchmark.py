@@ -31,6 +31,7 @@ from statsmodels.stats.multitest import multipletests
 REPO = Path(__file__).resolve().parents[1]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
+from scripts.data_root import add_data_root_argument, resolve_data_root
 
 from scripts.run_followup_hcata_pool_sensitivity import load_cache
 from scripts.run_followup_organ_17_heart_gao import (
@@ -54,8 +55,8 @@ RESULTS_CSV = RESULTS / "followup-mature-block10-benchmark-results.csv"
 REPORT = REPO / "reports" / "followup-mature-block10.md"
 ORIGINAL_RESULTS_CSV = RESULTS / "followup-11pt-block10-benchmark-results.csv"
 DONOR_COUNTS_CSV = RESULTS / "followup-mature-block10-donor-counts.csv"
-SOURCE_DIR = Path("/home/reza/projects/agescape-revision-data/tmp_organs/block10_signatures")
-YAZAR_CACHE = Path("/home/reza/projects/agescape-revision-data/tmp_organs/hcata/yazar_cache")
+SOURCE_DIR = resolve_data_root() / "tmp_organs" / "block10_signatures"
+YAZAR_CACHE = resolve_data_root() / "tmp_organs" / "hcata" / "yazar_cache"
 ITERATIONS = 2000
 SEED = 20261105
 MIN_DONORS = 6
@@ -935,9 +936,14 @@ def validate_outputs(registry: pd.DataFrame, results: pd.DataFrame, preflight: p
 
 
 def main() -> int:
+    global SOURCE_DIR, YAZAR_CACHE
     parser = argparse.ArgumentParser()
     parser.add_argument("--preflight", action="store_true", help="Freeze registry and family sizes without fitting models")
+    add_data_root_argument(parser)
     args = parser.parse_args()
+    if args.data_root is not None:
+        SOURCE_DIR = resolve_data_root(args.data_root) / "tmp_organs" / "block10_signatures"
+        YAZAR_CACHE = resolve_data_root(args.data_root) / "tmp_organs" / "hcata" / "yazar_cache"
     signatures = load_frozen_signatures()
     cohort_inputs = {
         "Gao_Heart": load_gao_inputs(),

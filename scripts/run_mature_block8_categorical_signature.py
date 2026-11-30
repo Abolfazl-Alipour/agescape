@@ -27,6 +27,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.data_root import resolve_data_root_with_repo_fallback
+
 from scripts.run_followup_between_subject_gao_yazar import (  # noqa: E402
     _prune_covariate_matrix,
     assign_age_bin,
@@ -35,7 +37,7 @@ from scripts.run_followup_11pt_block1_residual_dispersion import mde80_exact_nct
 from scripts.run_mature_p1m_transport import load_programs  # noqa: E402
 from src.followup_organs import sanitize_dashes, write_clean_csv, write_clean_markdown  # noqa: E402
 
-DATA_ROOT = REPO_ROOT.parent / f"{REPO_ROOT.name}-data" / "tmp_organs"
+DATA_ROOT = resolve_data_root_with_repo_fallback(REPO_ROOT) / "tmp_organs"
 BLOCK1_CACHE = DATA_ROOT / "block1_cache"
 CACHE_ROOT = DATA_ROOT / "block8_mature_categorical_signature_cache"
 RESULTS_DIR = REPO_ROOT / "results"

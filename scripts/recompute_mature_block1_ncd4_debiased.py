@@ -40,14 +40,17 @@ Outputs:
 """
 
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from scipy import stats as scipy_stats
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from scripts.data_root import resolve_data_root, resolve_repo_root
 
-REPO = Path("/home/reza/projects/agescape-revision")
-DATA = Path("/home/reza/projects/agescape-revision-data")
+REPO = resolve_repo_root()
+DATA = resolve_data_root()
 CACHE = DATA / "tmp_organs" / "block1_cache_mature" / "yazar"
 NCD4 = "naive thymus-derived CD4-positive, alpha-beta T cell"
 

@@ -18,13 +18,14 @@ from scipy import sparse as sp
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
+from scripts.data_root import data_path
 
 from scripts import resource_guard
 from src.followup_muscle import count_gate
 from src.followup_organs import download_with_guard
 
-CACHE_ROOT = Path("/home/reza/projects/agescape-revision-data/tmp_organs/ts2_rem")
-EXISTING_BLOOD = Path("/home/reza/projects/agescape-revision-data/ts2/blood.h5ad")
+CACHE_ROOT = data_path("tmp_organs", "ts2_rem")
+EXISTING_BLOOD = data_path("ts2", "blood.h5ad")
 
 TISSUE_ASSETS = [
     ("Blood", None, EXISTING_BLOOD, False),

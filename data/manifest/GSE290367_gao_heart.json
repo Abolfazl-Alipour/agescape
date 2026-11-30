@@ -1,0 +1,21 @@
+{
+  "doi": "10.1186/s13059-026-04061-7",
+  "filename": "GSE290367_integrated_RNA_adata.h5ad.gz",
+  "geo_accession": "GSE290367",
+  "notes": "CORE paper-1 dataset: Fig. 2 concentration. RNA file only; gunzip after download to obtain GSE290367_integrated_RNA_adata.h5ad (local working copy, ~97 GB uncompressed; budget ~112 GB peak: 15 GB download + 97 GB uncompressed). Content check after gunzip: 2,275,105 nuclei, 13 cell types, 299 donors (obs donor_id). Repo script expects the gunzipped file at ../agescape-revision-data/tmp_organs/organ17_gao_heart/GSE290367_integrated_RNA_adata.h5ad. The repo's primary analysis subset is smaller (117 donors ages 20-91 after exclusions); do not mistake the subset for the file-level check.",
+  "optional": false,
+  "paper": "Gao et al. 2026, Genome Biology 27(1):126 (integrative single-nucleus multiomic atlas of the human left ventricle)",
+  "pmid": 41937210,
+  "related_files_not_needed_for_paper_1": [
+    {
+      "filename": "GSE290367_integrated_ATAC_adata.h5ad.gz",
+      "note": "snATAC-seq atlas; NOT needed for paper 1.",
+      "size_bytes": 27856745832,
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE290nnn/GSE290367/suppl/GSE290367_integrated_ATAC_adata.h5ad.gz"
+    }
+  ],
+  "sha256": null,
+  "sha256_note": "GEO publishes no checksum for supplementary files. Verify by exact byte size (14913359994); compute and record a local sha256 of the .gz after download. Byte-equality of the existing Beast gunzipped copy is still open (exact local byte size never recorded); close it with ls -l plus the 2,275,105 nuclei / 13 cell types / 299 donors content check.",
+  "size_bytes": 14913359994,
+  "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE290nnn/GSE290367/suppl/GSE290367_integrated_RNA_adata.h5ad.gz"
+}

@@ -16,6 +16,7 @@ from statsmodels.stats.multitest import multipletests
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
+from scripts.data_root import data_path
 
 from src.followup_muscle import NULL_SEED
 from src.followup_organs import (
@@ -26,7 +27,7 @@ from src.followup_organs import (
     write_clean_csv,
 )
 
-CACHE_ROOT = Path("/home/reza/projects/agescape-revision-data/tmp_organs/ts2_rem")
+CACHE_ROOT = data_path("tmp_organs", "ts2_rem")
 RESULTS_DIR = REPO_ROOT / "results"
 PREFIX = "followup-ts2-remaining"
 

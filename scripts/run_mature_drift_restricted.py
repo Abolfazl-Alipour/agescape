@@ -23,6 +23,7 @@ from anndata.io import read_elem, sparse_dataset
 REPO = Path(__file__).resolve().parents[1]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
+from scripts.data_root import add_data_root_argument, resolve_data_root
 
 from scripts.run_cross_species_expression_vector import technical_gene_mask
 from scripts.run_rev2_hellinger import (
@@ -35,7 +36,7 @@ from scripts.run_rev2_hellinger import (
 
 RESULTS = REPO / "results"
 SCRATCH = REPO / "scratch" / "mature-drift"
-DATA_ROOT = Path("/home/reza/projects/agescape-revision-data")
+DATA_ROOT = resolve_data_root()
 HUMAN_H5ADS = DATA_ROOT / "human-h5ads"
 MODEL_USED = "kimi-code/k3.1-pro"
 RUNTIME_CSV = RESULTS / "followup-mature-drift-runtime.csv"
@@ -625,9 +626,14 @@ def reuse_pipeline() -> None:
 
 
 def main() -> int:
+    global DATA_ROOT, HUMAN_H5ADS
     parser = argparse.ArgumentParser()
     parser.add_argument("--stage", choices=("all", "reuse", "mouse", "human", "interaction"), default="all")
+    add_data_root_argument(parser)
     args = parser.parse_args()
+    if args.data_root is not None:
+        DATA_ROOT = resolve_data_root(args.data_root)
+        HUMAN_H5ADS = DATA_ROOT / "human-h5ads"
     RESULTS.mkdir(exist_ok=True)
     SCRATCH.mkdir(parents=True, exist_ok=True)
     stages = {

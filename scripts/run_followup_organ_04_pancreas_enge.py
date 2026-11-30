@@ -392,12 +392,12 @@ Minimum empirical null `q_BH = {min_q_c_all:.4f}` (minimum analytic `q_BH = {min
 - **Explicit limits**: Cohort spans pediatric development to midlife (`1 to 54` yr) with no elderly donors (`>= 60` yr) and uses FACS-sorted Smart-seq2 capture.
 
 ## 5. Output Artifacts
-- [Donors](file:///home/reza/projects/agescape-revision/results/{prefix}-donors.csv)
-- [Fractions](file:///home/reza/projects/agescape-revision/results/{prefix}-fractions.csv)
-- [Gene Summary](file:///home/reza/projects/agescape-revision/results/{prefix}-gene-summary.csv)
-- [Top Genes](file:///home/reza/projects/agescape-revision/results/{prefix}-top-genes.csv)
-- [Concordance](file:///home/reza/projects/agescape-revision/results/{prefix}-concordance.csv)
-- [P1 Signature](file:///home/reza/projects/agescape-revision/results/{prefix}-p1-signature.csv)
+- [Donors](file://{REPO_ROOT}/results/{prefix}-donors.csv)
+- [Fractions](file://{REPO_ROOT}/results/{prefix}-fractions.csv)
+- [Gene Summary](file://{REPO_ROOT}/results/{prefix}-gene-summary.csv)
+- [Top Genes](file://{REPO_ROOT}/results/{prefix}-top-genes.csv)
+- [Concordance](file://{REPO_ROOT}/results/{prefix}-concordance.csv)
+- [P1 Signature](file://{REPO_ROOT}/results/{prefix}-p1-signature.csv)
 """
     write_clean_markdown(md_text, reports_dir / f"{prefix}.md")
     clean_temp_dir(tmp_dir)

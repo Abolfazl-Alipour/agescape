@@ -13,6 +13,7 @@ import gc
 import itertools
 from pathlib import Path
 import re
+import sys
 
 import anndata as ad
 import numpy as np
@@ -23,11 +24,13 @@ from scipy.stats import f as f_dist
 from statsmodels.stats.multitest import multipletests
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO))
+from scripts.data_root import data_path, legacy_interim_path
 RESULTS = REPO / "results"
 H5AD_CANDIDATES = [
     REPO / "data" / "interim" / "m1-qc-cleaned.h5ad",
-    Path("/home/reza/projects/agescape/data/interim/m1-qc-cleaned.h5ad"),
-    Path("/home/reza/projects/agescape-revision-data/m1-qc-cleaned.h5ad"),
+    legacy_interim_path("m1-qc-cleaned.h5ad"),
+    data_path("m1-qc-cleaned.h5ad"),
 ]
 SEX_GENES = {"Xist", "Tsix", "Ddx3y", "Eif2s3y", "Uty", "Kdm5d"}
 RAREFY_UMI = 1500

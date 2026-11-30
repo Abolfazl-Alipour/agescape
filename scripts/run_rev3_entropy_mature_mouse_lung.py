@@ -30,13 +30,15 @@ from statsmodels.stats.multitest import multipletests
 REPO = Path(__file__).resolve().parent.parent
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
+from scripts.data_root import data_path, legacy_interim_path
 
 from scripts.run_h3_transcriptional_disorder import AGE_MAP, TARGET_CELL_TYPES, excluded_gene_mask
 
 RESULTS = REPO / "results"
 SOURCE_CANDIDATES = [
     REPO / "data" / "interim" / "m1-qc-cleaned.h5ad",
-    Path("/home/reza/projects/agescape/data/interim/m1-qc-cleaned.h5ad"),
+    legacy_interim_path("m1-qc-cleaned.h5ad"),
+    data_path("m1-qc-cleaned.h5ad"),
 ]
 DEPTH_SPECS = (
     ("500", 500),

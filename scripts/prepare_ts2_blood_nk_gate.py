@@ -11,12 +11,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 import urllib.request
 
 import pandas as pd
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO))
+from scripts.data_root import data_path
 RESULTS = REPO / "results"
 MANIFEST = REPO / "data" / "manifest" / "tabula_sapiens_2_0_blood.json"
 COVERAGE = RESULTS / "followup-ts2-celltype-coverage.csv"
@@ -228,7 +231,7 @@ def build_manifest(collection, dataset, asset, size, donors):
             "local_H5AD": None,
             "guarded_download_command": (
                 "python scripts/resource_guard.py download --url " + asset["url"]
-                + " --output /home/reza/projects/agescape-revision-data/ts2/blood.h5ad"
+                + " --output " + str(data_path("ts2", "blood.h5ad"))
                 + " --min-free-gb 30 --max-file-gb 3"
             ),
         },

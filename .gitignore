@@ -1,6 +1,7 @@
 /data/*
 !/data/manifest/
 !/data/reference/
+!/data/README.md
 !app/data/
 *.h5ad
 *.rds

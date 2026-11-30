@@ -15,13 +15,14 @@ from statsmodels.stats.multitest import multipletests
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
+from scripts.data_root import resolve_mssm_path
 
 from scripts.run_rev2_de_interneuron import _age_from_stage, _cat_eq
 from src.followup_organs import write_clean_csv, write_clean_markdown
 
 RESULTS = REPO / "results"
 REPORT = REPO / "reports" / "followup-11pt-block6-depth-extension.md"
-MSSM_PATH = Path("/home/reza/workspace/rev2-mssm-null-scratch/mssm.h5ad")
+MSSM_PATH = resolve_mssm_path()
 SEED = 20261120
 MIN_CELLS = 20
 MIN_DONORS = 6

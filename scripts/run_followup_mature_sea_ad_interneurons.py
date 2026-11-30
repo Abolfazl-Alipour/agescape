@@ -391,7 +391,7 @@ def analyze(data_root: Path, discovery_source: Path, permutations: int, bootstra
     plan = sea.load_plan()
     eligibility_validation = validate_eligibility(data_root)
     assert sea.sha256(discovery_source) == json.loads(
-        (Path("/home/reza/projects/agescape-revision-data/tmp_organs/followup-11pt-block9-mature-interneuron")
+        (data_root.parent / "tmp_organs" / "followup-11pt-block9-mature-interneuron"
          / "run_summary_mature.json").read_text()
     )["mature_discovery_sha256"]
     frames, genomes, targeted, sensitivities, lodo, lodo_genes = [], [], [], [], [], []

@@ -183,10 +183,10 @@ def main() -> None:
 - **Verdict**: Null transport for the mouse `P1_Clean` aging signature in human primary dermal fibroblasts (`empirical p = {c_cont['empirical_null_pvalue']:.4f}` continuous; `{c_bin['empirical_null_pvalue']:.4f}` binary).
 
 ## 5. Output Artifacts
-- [Donors](file:///home/reza/projects/agescape-revision/results/{prefix}-donors.csv)
-- [Gene Summary](file:///home/reza/projects/agescape-revision/results/{prefix}-gene-summary.csv)
-- [Top Genes](file:///home/reza/projects/agescape-revision/results/{prefix}-top-genes.csv)
-- [P1 Signature](file:///home/reza/projects/agescape-revision/results/{prefix}-p1-signature.csv)
+- [Donors](file://{REPO_ROOT}/results/{prefix}-donors.csv)
+- [Gene Summary](file://{REPO_ROOT}/results/{prefix}-gene-summary.csv)
+- [Top Genes](file://{REPO_ROOT}/results/{prefix}-top-genes.csv)
+- [P1 Signature](file://{REPO_ROOT}/results/{prefix}-p1-signature.csv)
 """
     write_clean_markdown(md_text, reports_dir / f"{prefix}.md")
     clean_temp_dir(tmp_dir)

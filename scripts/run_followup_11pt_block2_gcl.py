@@ -30,6 +30,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.data_root import resolve_data_root_with_repo_fallback
+
 from scripts.run_followup_between_subject_gao_yazar import (
     build_human_gene_projection,
     read_csr_chunk,
@@ -42,7 +44,7 @@ from src.followup_organs import write_clean_csv, write_clean_markdown
 
 RESULT_CSV = REPO_ROOT / "results" / "followup-11pt-block2-gcl.csv"
 REPORT_MD = REPO_ROOT / "reports" / "followup-11pt-block2-gcl.md"
-DATA_ROOT = REPO_ROOT.parent / f"{REPO_ROOT.name}-data" / "tmp_organs"
+DATA_ROOT = resolve_data_root_with_repo_fallback(REPO_ROOT) / "tmp_organs"
 CACHE_ROOT = DATA_ROOT / "block2_gcl_cache"
 ANALYSIS_VERSION = "2026-11-20-v1"
 MIN_FREE_GIB = 20.0

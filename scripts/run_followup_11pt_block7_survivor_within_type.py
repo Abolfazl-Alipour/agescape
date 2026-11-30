@@ -27,6 +27,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.data_root import resolve_data_root_with_repo_fallback
 from scripts.run_followup_between_subject_gao_yazar import _prune_covariate_matrix
 from src.followup_organs import (
     counts_to_log2cpm,
@@ -35,7 +36,7 @@ from src.followup_organs import (
     write_clean_markdown,
 )
 
-DATA_ROOT = REPO_ROOT.parent / f"{REPO_ROOT.name}-data" / "tmp_organs"
+DATA_ROOT = resolve_data_root_with_repo_fallback(REPO_ROOT) / "tmp_organs"
 BLOCK1_CACHE = DATA_ROOT / "block1_cache"
 CACHE_ROOT = DATA_ROOT / "block7_cache"
 RESULTS_DIR = REPO_ROOT / "results"
@@ -85,8 +86,8 @@ This protocol and gene list were frozen before any Block 7 score, model, or resu
 
 ### Inputs and exact source files
 
-- Gao h5ad: `/home/reza/projects/agescape-revision-data/tmp_organs/organ17_gao_heart/GSE290367_integrated_RNA_adata.h5ad`.
-- Yazar h5ad: `/home/reza/projects/agescape-revision-data/tmp_organs/hcata/yazar_1e44db10.h5ad`, with `YAZAR_CACHE` and exclusion of rows labeled `peripheral blood mononuclear cell`.
+- Gao h5ad: `{DATA_ROOT / "organ17_gao_heart" / "GSE290367_integrated_RNA_adata.h5ad"}`.
+- Yazar h5ad: `{DATA_ROOT / "hcata" / "yazar_1e44db10.h5ad"}`, with `YAZAR_CACHE` and exclusion of rows labeled `peripheral blood mononuclear cell`.
 - Donor tables: `results/followup-between-subject-gao-donors.csv` and `results/followup-between-subject-yazar-donors.csv`.
 - Full-depth Part 2 spread inputs, identified by listing `results/`: `results/followup-fulldepth-gao-spread.csv` and `results/followup-fulldepth-yazar-spread.csv`.
 - Paper-cohort fraction input: `results/reviewer-phase1-composition-global-bh.csv`, 431 tests, `effect` is CLR slope per year. It is recorded as required, but is not joined to Gao or Yazar because it contains no Gao or Yazar rows and no matching full-depth Part 2 spread slopes.

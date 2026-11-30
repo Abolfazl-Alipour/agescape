@@ -18,6 +18,7 @@ from statsmodels.stats.multitest import multipletests
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
+from scripts.data_root import data_path
 
 from scripts import run_followup_11pt_block9_mature_interneuron as block9
 from scripts import run_rev2_de_interneuron as original
@@ -27,9 +28,8 @@ from src.followup_organs import write_clean_csv
 REPO = Path(__file__).resolve().parent.parent
 RESULTS = REPO / "results"
 MSSM_PATH = block9.MSSM_PATH
-HBCC_PATH = Path(
-    "/home/reza/projects/agescape-revision-data/human-h5ads/"
-    "5c97eeeb-7e52-44b3-b010-b832b1f5424c.h5ad"
+HBCC_PATH = data_path(
+    "human-h5ads", "5c97eeeb-7e52-44b3-b010-b832b1f5424c.h5ad"
 )
 DEFAULT_SCRATCH = block9.DEFAULT_SCRATCH
 MATURE_AGE = block9.MATURE_AGE

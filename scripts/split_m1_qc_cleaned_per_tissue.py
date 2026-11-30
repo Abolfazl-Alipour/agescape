@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import gc
 import os
+import sys
 from pathlib import Path
 
 import anndata as ad
@@ -13,7 +14,9 @@ import numpy as np
 import pandas as pd
 
 REPO = Path(__file__).resolve().parent.parent
-DEFAULT_SOURCE = Path("/home/reza/projects/agescape/data/interim/m1-qc-cleaned.h5ad")
+sys.path.insert(0, str(REPO))
+from scripts.data_root import legacy_interim_path
+DEFAULT_SOURCE = legacy_interim_path("m1-qc-cleaned.h5ad")
 DEFAULT_OUTPUT = REPO / "data" / "interim"
 EXPECTED_COUNTS = {
     "Marrow": 39471,

@@ -58,7 +58,7 @@ def main() -> None:
 - **None run** (no expression or cell-count matrices downloaded). Documented blocker recorded cleanly.
 
 ## 4. Output Artifacts
-- [Verified Metadata CSV](file:///home/reza/projects/agescape-revision/results/{prefix}-metadata.csv)
+- [Verified Metadata CSV](file://{REPO_ROOT}/results/{prefix}-metadata.csv)
 """
     write_clean_markdown(md_text, reports_dir / f"{prefix}.md")
     print("DONE Dataset 03 (BLOCKED access check documented)")

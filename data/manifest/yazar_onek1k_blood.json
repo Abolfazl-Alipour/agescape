@@ -1,0 +1,18 @@
+{
+  "collection": "Single-cell eQTL mapping identifies cell type specific genetic control of autoimmune disease (CELLxGENE)",
+  "collection_id": "dde06e0f-ab3b-46be-96a2-a8082383c4a1",
+  "dataset_id": "3faad104-2ab8-4434-816d-474d8d2641db",
+  "dataset_version_id": "1e44db10-b572-46cc-adae-dcc7acd44ca6",
+  "doi": "10.1126/science.abf3041",
+  "etag": "596cdef7817b065de4c8d4cb5be1daa7-529",
+  "filename": "1e44db10-b572-46cc-adae-dcc7acd44ca6.h5ad",
+  "geo_accession": "GSE196830",
+  "notes": "CORE paper-1 dataset: Fig. 2 concentration + naive CD4 dispersion. Processed CELLxGENE h5ad (NOT the GEO raw FASTQs). 1,248,980 cells; drop the 131 rows whose cell_type is 'peripheral blood mononuclear cell' (Azimuth doublets) to reproduce the repo's 1,248,849 kept cells. Rebuild the repo cache with scripts/extract_hcata_study_cache.py --study yazar.",
+  "optional": false,
+  "paper": "Yazar et al. 2022, Science 376(6589):eabf3041 (OneK1K PBMC, 982 donors, 1,267,758 PBMCs)",
+  "pmid": 35389779,
+  "sha256": null,
+  "sha256_note": "No upstream SHA-256 is published by CELLxGENE (assets carry filesize only). Verify by exact byte size (4434273970); compute and record a local sha256 after download. S3/CDN multipart ETag from HEAD: 596cdef7817b065de4c8d4cb5be1daa7-529 (NOT a SHA-256).",
+  "size_bytes": 4434273970,
+  "url": "https://datasets.cellxgene.cziscience.com/1e44db10-b572-46cc-adae-dcc7acd44ca6.h5ad"
+}

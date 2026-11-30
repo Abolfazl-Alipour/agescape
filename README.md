@@ -6,21 +6,51 @@ Agescape is a reproducible analysis of mouse, human, naked mole-rat, fruit fly, 
 
 ## Current manuscript
 
-The primary manuscript is [`report/manuscript-aging-mechanisms.md`](report/manuscript-aging-mechanisms.md). The project design and reviewer guide are in [`PROJECT_OVERVIEW.md`](PROJECT_OVERVIEW.md). Operational details are in [`HANDOFF.md`](HANDOFF.md). `PLAN.md` and `KICKOFF.md` are historical documents.
+The primary manuscript is Paper 1, the uniformity paper:
+[`report/plos-one/final-plos-one.tex`](report/plos-one/final-plos-one.tex).
+The tex is frozen; the Google Doc is the working copy. Do not edit the tex
+and do not build a PDF from it here. Paper 2 (mTOR/transport) lives in the
+separate public repo `agescape-mtor`. The project design and reviewer guide
+are in [`PROJECT_OVERVIEW.md`](PROJECT_OVERVIEW.md). Operational details are
+in [`HANDOFF.md`](HANDOFF.md). `PLAN.md` and `KICKOFF.md` are historical
+documents.
 
 ## Main results
 
-- The primary analysis uses the filtered 139-gene `P1_Clean` signature. The 257-gene `P0_Raw257` score is a labeled sensitivity analysis in every human arm.
-- In PsychAD cortex, the primary whole-cortex score was not associated with age before adjustment (slope +0.000186 per year, p = 0.3494) or after covariate adjustment (slope -0.000209, p = 0.4004).
-- Three of 252 primary human cell-type tests survived the shared BH correction: MSSM L2/3 neurons, MSSM oligodendrocytes, and PsychAD EN_L3_5_IT_3 neurons. No OPC or microglial result survived that primary correction. Glial transport is a candidate finding.
-- Across 13 adequately covered mouse organs, 8 had at least one age-associated cell-type fraction change at FDR 0.05. Three of 11 human cohort datasets had such a change. Naked mole-rat skin had no significant change, but five animals cannot establish stability. See `report/organ-cell-composition.md`.
-- Mouse lung fibroblast Cdkn1a increased with age (slope +0.1080 per month, q = 0.0322). Within-cell entropy showed no consistent age-related increase. Off-program expression had no FDR-significant cell-type result, while Bayesian hierarchical analysis gave a weak positive trend with intervals including zero. See `report/transcriptional-disorder.md` and `report/transcriptional-disorder-bayesian.md`.
-- The naked mole-rat comparison did not detect a slope in five animals. It cannot establish equivalence or senescence specificity.
-- Fly, worm, and zebrafish show cell-fraction changes and cell-type-specific expression changes, but not a universal increase in whole-transcriptome displacement. Worm has the strongest positive vector result, with a smaller and less secure effect under a balanced day-6 reference. Zebrafish has stronger evidence for immune-fraction change than cell-intrinsic drift. See `report/extended-cross-species-aging.md`.
-- Grouping cell types by biological proliferative capacity did not explain aging-effect magnitude. Across-species absolute-effect permutation p-values were 0.9220 for cell fractions and 0.9530 for depth-adjusted expression vectors. This post hoc analysis does not measure actual cell turnover. See `report/proliferation-and-aging.md`.
-- Universal Clock 2 gave MAE 0.36 years in mouse liver and 5.06 years across 661 human tissue profiles. Predictive R-squared was 0.3169 and 0.6383, respectively. The evaluations are not presented as independent validation.
+Paper 1 (mature 30-plus window, pooled family of 577 fraction tests):
 
-Every public number is generated from a committed aggregate result table. The manuscript does not use the app as its source of evidence.
+1. 577 cell-type fraction tests, 39 pass (mouse 114 tests / 2 pass, human
+   285 / 11, fly 162 / 25, worm 16 / 1). Headline MSSM brain rows: L6b
+   glutamatergic neurons +0.020/yr (q 0.00421), oligodendrocytes +0.017/yr
+   (q 0.00450), oligodendrocyte precursor cells -0.012/yr (q 0.00424).
+   20 fly rows and 1 worm cluster (ARSC) pass every check that could be run.
+2. Propeller check over all 577 rows: 68 pass, 32 of the 39 scan passes also
+   pass, sign agreement 478 of 577.
+3. Concentration falls in heart and blood: scatter falls in Gao heart
+   (-0.0723, p 0.041) and Yazar blood (-0.0197, p 6.69e-05); Shannon falls in
+   Yazar blood (-0.0298, p 0.0036); stricter off-program E2 falls in both
+   (Gao -0.127, p 0.031; Yazar -0.033, p 0.0031). MSSM brain pooled null;
+   microglia rise on all three measures.
+4. P1m signature: 1,914 genes (1,119 up, 795 down), 1,724 human orthologs,
+   36 of 151 units eligible.
+5. Hierarchy: Level 0, 311 units. Level 1: mouse passes (q 0.0440), human
+   null. Level 2: fly head-vs-body passes (p 0.0020). Level 3: matched-gene
+   pooled sign agreement 0.391 floored / 0.388 unfloored; pathway 0 agree,
+   1 disagree, 1,422 unclear of 1,423.
+6. Drift: whole profiles do not drift. Mouse Hellinger null (p 0.816),
+   human null (p 0.611). The one surviving candidate is naive CD4 residual
+   dispersion (+0.00071/decade, debiased +0.000313).
+7. Interneuron: MSSM-HBCC correlations VIP r 0.7523, parvalbumin 0.6299,
+   somatostatin 0.6996; TRMT11 is the only shared gene in all three subtypes
+   in both cohorts; SEA-AD middle temporal gyrus (15 donors) does not
+   replicate the gene program.
+8. Published signatures: Harries 6-gene and Peters 1,497-gene survive;
+   Sood 150-probe and de Magalhaes 73-gene do not.
+
+Every public number is generated from a committed aggregate result table.
+The manuscript does not use the app as its source of evidence. The numbers
+above are verified by `python3 scripts/verify_paper1_numbers.py` (19/19
+checks); see `REPRODUCE.md`.
 
 ## AI-assistance disclosure
 
@@ -28,75 +58,58 @@ AI coding agents assisted with analysis implementation and review under human di
 
 ## Reproduce and verify
 
+Full instructions are in [`REPRODUCE.md`](REPRODUCE.md). Quick start:
+
 ```bash
 git clone https://github.com/Abolfazl-Alipour/agescape.git
 cd agescape
-conda create -n agescape --file environment.lock
+conda env create -f environment.yml
 conda activate agescape
+export AGESCAPE_DATA_ROOT=/path/to/your/data
 python scripts/fetch_data.py
+python scripts/fetch_census_h5ads.py
+python scripts/fetch_sea_ad.py
 pytest -v
-python scripts/check_app_data.py
-python scripts/check_app_assets.py
 ```
 
-The app checks require fetched public raw inputs because some source files are gitignored. Controlled-access DLPFC donor-level values are not required for the app-data gate.
-
-Run the core pipeline:
+Then run the 24-step Paper 1 pipeline in order (see `REPRODUCE.md` section 3)
+and verify the headline numbers:
 
 ```bash
-python scripts/run_all.py
+python3 scripts/verify_paper1_numbers.py
 ```
 
-Run the hierarchical Bayesian transcriptional-disorder analysis in its separate environment:
+Expect 19/19 PASS. The figure builders run from committed files only:
+
+```bash
+bash scripts/build_all_figures.sh
+python3 scripts/build_si_figures.py
+```
+
+Do NOT run `scripts/run_all.py` for Paper 1; it is superseded by the 24-step
+list in `REPRODUCE.md`. Do NOT run the paper-2-only scripts (transport,
+held-out, reverse, organ sweep, hyperfunction). The Bayesian stage uses a
+separate environment:
 
 ```bash
 conda env create -f environment-bayesian.yml
 conda activate agescape-bayesian
-python scripts/run_h3_bayesian_disorder.py
 ```
 
-The Bayesian stage uses a pinned public diagnostic-workflow revision. Large posterior NetCDF files and diagnostic plots stay local and are gitignored. Aggregate posterior and diagnostic tables are committed.
+Do NOT run `scripts/run_mature_bayesian_human_drift.py` expecting a Paper 1
+number: it did not converge, and the manuscript reports no mature human
+Bayesian drift numbers.
 
-Run the human public-cohort and composition stages with the supplemental dependencies:
+The PsychAD stage requires separately authorized inputs under
+`data/external/dlpfc-atlas/` (AD Knowledge Portal data use agreement,
+Synapse `syn62064518`). Only the committed aggregates reproduce the Paper 1
+PsychAD numbers; rebuilding the slopes from scratch needs the RDS. See
+`data/README.md`. Do not commit Synapse credentials, controlled RDS files,
+donor-level scores, or donor identifiers from controlled data.
 
-```bash
-python -m pip install -r requirements-supplemental.txt
-python scripts/run_m9_pipeline.py
-python scripts/run_human_transport_inference.py
-python scripts/run_h2_composition.py
-python scripts/run_d3_human_composition_sensitivity.py
-python scripts/run_organ_composition.py
-python scripts/export_app_data.py
-```
-
-The PsychAD stage requires separately authorized inputs under `data/external/dlpfc-atlas/`:
-
-```bash
-python scripts/run_m10_pipeline.py
-python scripts/generate_m10_stratified_summary.py
-python scripts/run_human_transport_inference.py
-python scripts/audit_m9_m10_donor_overlap.py
-```
-
-Do not commit Synapse credentials, controlled RDS files, donor-level scores, or donor identifiers from controlled data.
-
-Prepare and run the extended fly, worm, and zebrafish analyses:
-
-```bash
-python scripts/fetch_data.py --include-optional
-python scripts/prepare_extended_data.py
-python scripts/run_afca_aging.py
-python scripts/run_gao_worm_aging.py
-python scripts/run_gao_worm_aging.py --vector-only --reference-age 6
-python scripts/audit_gao_worm_vector.py
-python scripts/audit_gao_worm_vector.py --suffix=-reference6
-python scripts/run_roux_worm_aging.py
-python scripts/run_zebrafish_testis_aging.py
-python scripts/audit_zebrafish_aging.py
-python scripts/plot_extended_aging.py
-```
-
-Bayesian extended commands and input preparation are listed in `notes/extended-analysis-methods.md`. Optional manifests download large public objects, so use `python scripts/fetch_data.py --only <target-filename>` when only one arm is needed.
+Optional manifests download large public objects, so use
+`python scripts/fetch_data.py --only <target-filename>` when only one arm
+is needed.
 
 ## Repository layout
 

@@ -31,6 +31,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.data_root import resolve_data_root_with_repo_fallback
+
 from scripts.run_cross_species_expression_vector import reference_without_donor, technical_gene_mask
 from scripts.run_followup_de_man_entropy import SEEDS as ENTROPY_SEEDS
 from scripts.run_followup_de_man_entropy import kl_uniform, multinomial_downsample, shannon
@@ -47,7 +49,7 @@ from scripts.run_rev3_randomness_variability_test import (
 from src.followup_muscle import count_gate
 from src.followup_organs import ERCC_RE, assert_no_forbidden_dashes, write_clean_csv, write_clean_markdown
 
-DATA_ROOT = REPO_ROOT.parent / f"{REPO_ROOT.name}-data" / "tmp_organs"
+DATA_ROOT = resolve_data_root_with_repo_fallback(REPO_ROOT) / "tmp_organs"
 GAO_H5AD = DATA_ROOT / "organ17_gao_heart" / "GSE290367_integrated_RNA_adata.h5ad"
 YAZAR_H5AD = DATA_ROOT / "hcata" / "yazar_1e44db10.h5ad"
 YAZAR_CACHE = DATA_ROOT / "hcata" / "yazar_cache"

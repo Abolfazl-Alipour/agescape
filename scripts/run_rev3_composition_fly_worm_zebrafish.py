@@ -39,13 +39,14 @@ from statsmodels.stats.multitest import multipletests
 REPO = Path(__file__).resolve().parent.parent
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
+from scripts.data_root import legacy_interim_path
 
 from scripts.run_afca_aging import afca_obs
 from scripts.run_gao_worm_aging import REPRODUCTIVE as WORM_REPRODUCTIVE, normal_obs as worm_normal_obs
 from scripts.run_zebrafish_testis_aging import standard_obs as zfish_standard_obs
 
 RESULTS = REPO / "results"
-AGESCAPE_DATA = Path("/home/reza/projects/agescape/data/interim")
+AGESCAPE_DATA = legacy_interim_path()
 
 # Reference maximum-lifespan 10%-increment scales used across the Agescape codebase
 LIFESPAN_10PCT_SCALES = {

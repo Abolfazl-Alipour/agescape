@@ -22,6 +22,7 @@ from statsmodels.stats.multitest import multipletests
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
+from scripts.data_root import data_path
 
 from scripts.run_rev2_de_interneuron import _age_from_stage, _cat_eq
 
@@ -57,7 +58,7 @@ PART_B_CSV = RESULTS / "followup-mature-block6-mssm-depth.csv"
 ORIG_PART_A_CSV = RESULTS / "followup-11pt-block6-depth-per-cell-type.csv"
 ORIG_PART_B_CSV = RESULTS / "followup-11pt-block6-mssm-depth.csv"
 POOLED_MATURE_CSV = RESULTS / "followup-mature-nov17-depth.csv"
-MSSM_PATH = Path("/home/reza/projects/agescape-revision-data/mssm.h5ad")
+MSSM_PATH = data_path("mssm.h5ad")
 
 SEED = 20261120
 MATURE_MIN_AGE = 30.0
@@ -682,7 +683,7 @@ def write_report(
         "- Gao donor table: `results/followup-between-subject-gao-donors.csv` (non-pooled cell-type rows restricted to `age_years >= 30`).",
         "- Yazar donor table: `results/followup-between-subject-yazar-donors.csv` (non-pooled cell-type rows restricted to `age_years >= 30`).",
         "- Original Block 6 tables (read-only comparison and Part B verification source): `results/followup-11pt-block6-depth-per-cell-type.csv` and `results/followup-11pt-block6-mssm-depth.csv`.",
-        "- MSSM h5ad verification source: `/home/reza/projects/agescape-revision-data/mssm.h5ad` (column-selective `obs` read via `h5py`; sparse expression matrix `X` not loaded).",
+        f"- MSSM h5ad verification source: `{MSSM_PATH}` (column-selective `obs` read via `h5py`; sparse expression matrix `X` not loaded).",
         "- Pooled mature cross-check only (excluded from Part A): `results/followup-mature-nov17-depth.csv`. At 30-plus, pooled adjusted `mean_log_umi_ge1500` slopes are null in both Gao (`"
         + f"{gao_pooled_p['slope_per_decade']:+.4f}` per decade, `p = {gao_pooled_p['p_value']:.4f}`, N = {int(gao_pooled_p['n_donors'])}, lost {int(gao_pooled_p['n_donors_lost_to_age_restriction'])}"
         + ") and Yazar (`"
@@ -710,7 +711,7 @@ def write_report(
         "",
         "The four pre-stated MSSM neuronal units are `GABAergic neuron`, `VIP GABAergic cortical interneuron`, `pvalb GABAergic cortical interneuron`, and `sst GABAergic cortical interneuron`. Per-donor mean natural-log UMI uses full-depth per-cell `n_counts` passing the `fetch_unit_h5ad` QC route: primary data, disease `normal`, `n_counts >= 1500`, parsed age 30 to 120 years, and at least 20 eligible cells per donor per unit (minimum 6 donors per unit). Primary donor-level OLS regresses `mean_log_umi_full_depth` on `age_per_decade + sex_male`. The declared mature primary BH family consists of exactly these four MSSM neuronal units. Sensitivity 1 (`unadjusted`) fits age-only OLS on the same 30-plus eligible donors and receives no q-values.",
         "",
-        "Direct refitting from `/home/reza/projects/agescape-revision-data/mssm.h5ad` verified all four existing `mature_age30_plus` rows in `results/followup-11pt-block6-mssm-depth.csv` to machine precision (exact integer matches on `n_donors`, `n_cells`, and `residual_df`; maximum absolute float difference `"
+        f"Direct refitting from `{MSSM_PATH}` verified all four existing `mature_age30_plus` rows in `results/followup-11pt-block6-mssm-depth.csv` to machine precision (exact integer matches on `n_donors`, `n_cells`, and `residual_df`; maximum absolute float difference `"
         + f"{max_mssm_verify_diff:.3e}"
         + "` across slope, SE, 95 percent CI, p-value, MDE80, outcome SD, and age summaries). Because all four rows verified, the primary Part B table reuses those verified rows verbatim and applies the declared four-unit BH family.",
         "",
@@ -903,7 +904,7 @@ def write_report(
     )
     lines.extend([
         "",
-        "All four mature `primary` rows (`age_per_decade + sex_male`, age 30-plus; observed ages 31 to 89) were verified directly against `/home/reza/projects/agescape-revision-data/mssm.h5ad` (all reused: "
+        f"All four mature `primary` rows (`age_per_decade + sex_male`, age 30-plus; observed ages 31 to 89) were verified directly against `{MSSM_PATH}` (all reused: "
         + str(all_reused)
         + f"; maximum absolute difference across all numeric fields = `{max_mssm_verify_diff:.3e}`) and corrected with BH across the declared four-unit neuronal family. All four units show statistically significant negative depth slopes after four-unit BH correction (`q` from `2.76e-05` to `0.0064`), with high power (`MDE80 SD` from `0.1442` to `0.1573` SD per decade). The unadjusted age-only 30-plus sensitivity (`model = unadjusted`, directly fit from `mssm.h5ad`, no BH q) agrees in sign and magnitude across all four units.",
         "",
@@ -1031,7 +1032,7 @@ def write_report(
         "## Caveats",
         "",
         "- **MSSM nested-unit caveat**: The four MSSM neuronal units (`GABAergic neuron`, `VIP GABAergic cortical interneuron`, `pvalb GABAergic cortical interneuron`, and `sst GABAergic cortical interneuron`) are nested and overlapping neuronal populations sharing donors rather than four statistically independent cell classes. The four-unit BH family reflects the pre-stated test structure, not independence across units.",
-        "- **MSSM missing-covariate caveat**: The MSSM model adjusts only for sex (`age_per_decade + sex_male`). No batch, pool, postmortem interval, RIN, or processing-cohort covariates enter the model. Direct inspection of `/home/reza/projects/agescape-revision-data/mssm.h5ad` `obs` confirmed that `Source` (`M`), `assay` (`10x 3' v3`), and `suspension_type` (`nucleus`) are constant across all 4,140,453 cells, and no technical batch or pool column is available to adjust for potential unmeasured confounding.",
+        f"- **MSSM missing-covariate caveat**: The MSSM model adjusts only for sex (`age_per_decade + sex_male`). No batch, pool, postmortem interval, RIN, or processing-cohort covariates enter the model. Direct inspection of `{MSSM_PATH}` `obs` confirmed that `Source` (`M`), `assay` (`10x 3' v3`), and `suspension_type` (`nucleus`) are constant across all 4,140,453 cells, and no technical batch or pool column is available to adjust for potential unmeasured confounding.",
         "- **Batch and pool confounding in Gao and Yazar**: Unadjusted slopes remain heavily confounded by study in Gao (negative bias) and pool in Yazar (positive bias). Study or pool fixed effects remove these apparent trends in every primary cell type.",
         "- **Power and non-equivalence**: MDE80 values are minimum detectable effects for 80 percent power at two-sided alpha 0.05, not equivalence proofs. Where MDE80 exceeds 0.50 SD per decade (`Gao Epicardial`, `Gao Mast`, `Yazar MAIT`), null results are explicitly treated as underpowered rather than evidence of absence.",
         "",

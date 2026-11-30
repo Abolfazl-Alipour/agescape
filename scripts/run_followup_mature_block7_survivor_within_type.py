@@ -35,6 +35,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.data_root import resolve_data_root_with_repo_fallback
 from scripts.run_followup_between_subject_gao_yazar import _prune_covariate_matrix
 from src.followup_organs import (
     counts_to_log2cpm,
@@ -43,7 +44,7 @@ from src.followup_organs import (
     write_clean_markdown,
 )
 
-DATA_ROOT = REPO_ROOT.parent / f"{REPO_ROOT.name}-data" / "tmp_organs"
+DATA_ROOT = resolve_data_root_with_repo_fallback(REPO_ROOT) / "tmp_organs"
 BLOCK1_CACHE = DATA_ROOT / "block1_cache"
 CACHE_ROOT = DATA_ROOT / "block7_mature_cache"
 RESULTS_DIR = REPO_ROOT / "results"
@@ -1535,7 +1536,7 @@ def generate_report() -> dict[str, Any]:
     prov_rows = [
         [
             "Gao counts cache (Block 1)",
-            "`/home/reza/projects/agescape-revision-data/tmp_organs/block1_cache/gao`",
+            f"`{BLOCK1_CACHE / 'gao'}`",
             "Reused Block 1 donor-sharded post-mask UMI >= 1500 cache",
             f"{score_audits['gao']['n_donors_mature']} of {score_audits['gao']['n_donors_original']} donors >= 30 "
             f"({score_audits['gao']['n_donors_under30_excluded']} excluded; ages {score_audits['gao']['age_min_mature']:.0f} to {score_audits['gao']['age_max_mature']:.0f}; "
@@ -1543,7 +1544,7 @@ def generate_report() -> dict[str, Any]:
         ],
         [
             "Yazar counts cache (Block 1)",
-            "`/home/reza/projects/agescape-revision-data/tmp_organs/block1_cache/yazar`",
+            f"`{BLOCK1_CACHE / 'yazar'}`",
             "Reused Block 1 donor-sharded post-mask UMI >= 1500 cache",
             f"{score_audits['yazar']['n_donors_mature']} of {score_audits['yazar']['n_donors_original']} donors >= 30 "
             f"({score_audits['yazar']['n_donors_under30_excluded']} excluded; ages {score_audits['yazar']['age_min_mature']:.0f} to {score_audits['yazar']['age_max_mature']:.0f}; "

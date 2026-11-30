@@ -25,13 +25,14 @@ from scipy.stats import pearsonr, spearmanr
 REPO = Path(__file__).resolve().parents[1]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
+from scripts.data_root import add_data_root_argument, resolve_data_root
 
 from scripts import run_rev2_concordance as rev2
 from scripts.run_mature_p1m_transport import COHORTS, read_csr_block, read_obs_columns
 
 RESULTS = REPO / "results"
 REPORTS = REPO / "reports"
-DATA_ROOT = Path("/home/reza/projects/agescape-revision-data")
+DATA_ROOT = resolve_data_root()
 WORK_DIR = DATA_ROOT / "matched-p1m"
 HUMAN_CACHE = WORK_DIR / "human-units.pkl"
 PAIR_GENE_CSV = WORK_DIR / "pair-gene-rows.csv"
@@ -680,11 +681,19 @@ def write_report(output: pd.DataFrame, audit: pd.DataFrame, summaries: dict[str,
 
 
 def main() -> int:
+    global DATA_ROOT, WORK_DIR, HUMAN_CACHE, PAIR_GENE_CSV, YAZAR_H5AD
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--gene-permutations", type=int, default=2000)
     parser.add_argument("--age-permutations", type=int, default=1000)
     parser.add_argument("--refresh-human-cache", action="store_true")
+    add_data_root_argument(parser)
     args = parser.parse_args()
+    if args.data_root is not None:
+        DATA_ROOT = resolve_data_root(args.data_root)
+        WORK_DIR = DATA_ROOT / "matched-p1m"
+        HUMAN_CACHE = WORK_DIR / "human-units.pkl"
+        PAIR_GENE_CSV = WORK_DIR / "pair-gene-rows.csv"
+        YAZAR_H5AD = DATA_ROOT / "tmp_organs" / "hcata" / "yazar_1e44db10.h5ad"
     assert args.gene_permutations >= 2000, "Owner order requires at least 2,000 gene-label permutations"
     assert args.age_permutations >= 200, "Owner order requires at least 200 donor-age permutations"
     start = time.monotonic()

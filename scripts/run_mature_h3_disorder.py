@@ -23,6 +23,7 @@ from statsmodels.stats.multitest import multipletests
 REPO = Path(__file__).resolve().parents[1]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
+from scripts.data_root import data_path
 
 from scripts.run_followup_de_man_entropy import (
     SEEDS,
@@ -45,7 +46,7 @@ from scripts.run_rev3_entropy_mature_mouse_lung import (
 )
 
 RESULTS = REPO / "results"
-DATA = Path("/home/reza/projects/agescape-revision-data/de-man")
+DATA = data_path("de-man")
 OUTPUT = RESULTS / "followup-mature-h3-disorder.csv"
 DONOR_OUTPUT = RESULTS / "followup-mature-h3-disorder-donors.csv"
 MARKER_OUTPUT = RESULTS / "followup-mature-h3-marker-provenance.csv"

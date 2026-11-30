@@ -18,6 +18,7 @@ import pandas as pd
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
+from scripts.data_root import resolve_data_root
 
 from src.followup_organs import (  # noqa: E402
     add_bh,
@@ -29,7 +30,7 @@ from src.followup_organs import (  # noqa: E402
     write_clean_csv,
 )
 
-DATA_ROOT = Path("/home/reza/projects/agescape-revision-data")
+DATA_ROOT = resolve_data_root()
 HCATA_TMP = DATA_ROOT / "tmp_organs" / "hcata"
 RESULTS_DIR = REPO_ROOT / "results"
 P1_ITERATIONS = 2000
