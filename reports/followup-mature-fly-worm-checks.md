@@ -3,6 +3,8 @@
 Branch: `followup-mature-fly-worm-checks` (from master `db40edc`).
 Date: 2026-11-25. The scan, the tex, and master are untouched. No tex change, no deck change.
 
+Updated 2026-11-30: propeller verdicts now use the full 577-wide BH correction (one correction across all 577 propeller p-values, the bar the paper uses) instead of the within-cohort and pooled-26 corrections. The male accessory gland main cell flips from PASS to FAIL (577-wide q 0.0709), so 20 fly rows pass every check, not 21. The within-cohort and pooled-26 q values stay in `results/followup-mature-fly-worm-propeller.csv` as the record; the operative values are the 577-wide q values in `results/followup-mature-propeller-full-577.csv` (column `q_propeller_pooled_577`), also carried in `results/followup-mature-fly-worm-checks-summary.csv` as `propeller_q_577` / `propeller_pass_577`.
+
 ## What was checked
 
 The pooled mature fraction scan (`results/mature-all-species-composition.csv`,
@@ -74,33 +76,36 @@ varies). Worm propeller fits include age, log total cells, and
 `platform_nextseq` (it varies); sex is dropped because it is constant (all
 worm pools are female/hermaphrodite).
 
-Results for the 26 passing rows:
+Results for the 26 passing rows (577-wide BH correction, one correction across all 577 propeller p-values, the bar the paper uses):
 
-- Within-cohort BH q below 0.05: 23 of 26.
-- Pooled-across-the-26 BH q below 0.05: 24 of 26.
+- 577-wide BH q below 0.05: 22 of 26.
 - Propeller effect sign agrees with the scan sign: 24 of 26.
 
-The three propeller failures (within-cohort q, the bar matching the
-mammalian precedent):
+The four propeller failures (577-wide q):
 
 1. `hemocyte_body` (fly body): propeller effect +0.0001 logit, p 0.960,
-   within-cohort q 0.974, pooled q 0.960. The independent method finds
-   nothing. The scan slope is -0.0110 per day.
+   577-wide q 0.984. The independent method finds nothing. The scan slope
+   is -0.0110 per day.
 2. `ejaculatory bulb` (fly body): propeller effect -0.0043 logit (same sign),
-   p 0.301, within-cohort q 0.417, pooled q 0.313. The independent method
-   finds nothing.
+   p 0.301, 577-wide q 0.638. The independent method finds nothing.
 3. `adult ventral nervous system` (fly body): propeller effect +0.0042 logit,
-   OPPOSITE sign to the scan (-0.0081 per day), p 0.0289, within-cohort q
-   0.0605 (fail), pooled q 0.0313 (pass). This is the only row where the
-   independent method points the other way.
+   OPPOSITE sign to the scan (-0.0081 per day), p 0.0289, 577-wide q 0.168
+   (fail). This is the only row where the independent method points the
+   other way.
+4. `male accessory gland main cell` (fly body): propeller effect -0.0108 logit
+   (same sign as the scan, -0.0134 per day), p 0.0093, within-cohort q 0.0239
+   (pass), pooled-26 q 0.0105 (pass), 577-wide q 0.0709 (fail). The
+   independent method finds a real effect in the same direction, but it does
+   not survive the full 577-wide correction, so it fails the bar the paper
+   uses. This is the row that flips the count from 21 fly passes to 20.
 
-The remaining 23 rows pass the within-cohort propeller bar. The worm row
-ARSC passes clearly: propeller effect +0.320 logit, p 0.00078,
-within-cohort q 0.0091, pooled q 0.0012.
+The remaining 22 rows pass the 577-wide propeller bar. The worm row ARSC
+passes clearly: propeller effect +0.320 logit, p 0.00078, 577-wide q 0.0129.
 
 Note: the pooled-26 q is a second correction over the already-selected 26
-rows, not a fresh discovery scan. It is reported alongside the within-cohort
-q, not instead of it.
+rows, not a fresh discovery scan. It is superseded by the 577-wide q above
+and stays in `results/followup-mature-fly-worm-propeller.csv` as the record,
+alongside the within-cohort q.
 
 ## 4. Leave-one-pool-out (LODO)
 
@@ -195,54 +200,56 @@ row was refit within male pools only (18 pools) and within female pools only
 
 ## 6. Per-row verdicts
 
-Propeller verdict uses the within-cohort q (the bar matching the mammalian
-precedent); the pooled-26 q is shown alongside. LODO verdict is sign-hold
+Propeller verdict uses the 577-wide q (one BH correction across all 577
+propeller p-values, the bar the paper uses). LODO verdict is sign-hold
 across all refits. Analog verdict is both-sexes sign-hold (fly) or
 platform-adjusted agreement (worm).
 
-| Organ | Cell type | Scan q | Prop q within | Prop q pooled-26 | LODO | Analog | Overall |
-|---|---|---|---|---|---|---|---|
-| body | 16-cell germline cyst in germarium region 2a and 2b | 0.0086 | 0.00061 | 0.00024 | holds | both sexes | PASS |
-| body | adult Malpighian tubule principal cell of lower ureter | 0.0042 | 0.0106 | 0.0044 | holds | both sexes | PASS |
-| body | adult differentiating enterocyte | 0.0142 | 0.00096 | 0.00044 | holds | both sexes | PASS |
-| body | adult fat body_body | 0.0000010 | 0.0000010 | 0.00000030 | holds | both sexes | PASS |
-| body | adult ventral nervous system | 0.0323 | 0.0605 FAIL | 0.0313 | holds | male-only | FAIL |
-| body | ejaculatory bulb | 0.0042 | 0.417 FAIL | 0.313 | holds | both sexes | FAIL |
-| body | enteroendocrine cell | 0.0204 | 0.0010 | 0.00053 | holds | both sexes | PASS |
-| body | escort cell | 0.0293 | 0.0017 | 0.00077 | holds | both sexes | PASS |
-| body | follicle stem cell and prefollicle cell | 0.0016 | 0.00000081 | 0.000000098 | holds | both sexes | PASS |
-| body | hemocyte_body | 0.0086 | 0.974 FAIL | 0.960 | holds | both sexes | FAIL |
-| body | male accessory gland main cell | 0.0336 | 0.0239 | 0.0105 | holds | both sexes | PASS |
-| body | posterior midgut* | 0.0175 | 0.00061 | 0.00024 | holds | female-only | FAIL |
-| body | prefollicle cell/stalk follicle cell | 0.00048 | 0.0000010 | 0.00000030 | holds | both sexes | PASS |
-| body | stalk follicle cell | 0.0012 | 0.0000036 | 0.0000011 | holds | both sexes | PASS |
-| head | T neuron T3 | 0.0124 | 0.0055 | 0.00089 | holds | both sexes | PASS |
-| head | centrifugal neuron C2 | 0.0418 | 0.0168 | 0.0036 | holds | both sexes | PASS |
-| head | distal medullary amacrine neuron Dm8 | 0.0124 | 0.0083 | 0.0016 | holds | both sexes | PASS |
-| head | epithelial cell_head | 0.0000013 | 0.00000035 | 0.000000098 | holds | both sexes | PASS |
-| head | neuron 1 | 0.0417 | 0.0232 | 0.0049 | holds | both sexes | PASS |
-| head | ocellus retinula cell | 0.0320 | 0.0184 | 0.0040 | holds | both sexes | PASS |
-| head | olfactory receptor neuron | 0.0145 | 0.0055 | 0.00089 | holds | both sexes | PASS |
-| head | photoreceptor cell R7 | 0.0040 | 0.00017 | 0.000025 | holds | both sexes | PASS |
-| head | pigment cell | 0.0042 | 0.00017 | 0.000025 | holds | both sexes | PASS |
-| head | skeletal muscle of head | 0.0000023 | 0.000000040 | 0.000000012 | holds | both sexes | PASS |
-| head | transmedullary neuron Tm29 | 0.0145 | 0.0055 | 0.00075 | holds | both sexes | PASS |
-| Whole animal | ARSC | 0.0417 | 0.0091 | 0.0012 | holds | platform agrees | PASS |
+| Organ | Cell type | Scan q | Prop q 577-wide | LODO | Analog | Overall |
+|---|---|---|---|---|---|---|
+| body | 16-cell germline cyst in germarium region 2a and 2b | 0.0086 | 0.00298 | holds | both sexes | PASS |
+| body | adult Malpighian tubule principal cell of lower ureter | 0.0042 | 0.0352 | holds | both sexes | PASS |
+| body | adult differentiating enterocyte | 0.0142 | 0.0047 | holds | both sexes | PASS |
+| body | adult fat body_body | 0.0000010 | 0.00000472 | holds | both sexes | PASS |
+| body | adult ventral nervous system | 0.0323 | 0.168 FAIL | holds | male-only | FAIL |
+| body | ejaculatory bulb | 0.0042 | 0.638 FAIL | holds | both sexes | FAIL |
+| body | enteroendocrine cell | 0.0204 | 0.00546 | holds | both sexes | PASS |
+| body | escort cell | 0.0293 | 0.00824 | holds | both sexes | PASS |
+| body | follicle stem cell and prefollicle cell | 0.0016 | 0.00000216 | holds | both sexes | PASS |
+| body | hemocyte_body | 0.0086 | 0.984 FAIL | holds | both sexes | FAIL |
+| body | male accessory gland main cell | 0.0336 | 0.0709 FAIL | holds | both sexes | FAIL |
+| body | posterior midgut* | 0.0175 | 0.00298 | holds | female-only | FAIL |
+| body | prefollicle cell/stalk follicle cell | 0.00048 | 0.00000472 | holds | both sexes | PASS |
+| body | stalk follicle cell | 0.0012 | 0.0000181 | holds | both sexes | PASS |
+| head | T neuron T3 | 0.0124 | 0.00989 | holds | both sexes | PASS |
+| head | centrifugal neuron C2 | 0.0418 | 0.0279 | holds | both sexes | PASS |
+| head | distal medullary amacrine neuron Dm8 | 0.0124 | 0.0144 | holds | both sexes | PASS |
+| head | epithelial cell_head | 0.0000013 | 0.00000216 | holds | both sexes | PASS |
+| head | neuron 1 | 0.0417 | 0.0396 | holds | both sexes | PASS |
+| head | ocellus retinula cell | 0.0320 | 0.0322 | holds | both sexes | PASS |
+| head | olfactory receptor neuron | 0.0145 | 0.00974 | holds | both sexes | PASS |
+| head | photoreceptor cell R7 | 0.0040 | 0.000333 | holds | both sexes | PASS |
+| head | pigment cell | 0.0042 | 0.000335 | holds | both sexes | PASS |
+| head | skeletal muscle of head | 0.0000023 | 0.000000257 | holds | both sexes | PASS |
+| head | transmedullary neuron Tm29 | 0.0145 | 0.00768 | holds | both sexes | PASS |
+| Whole animal | ARSC | 0.0417 | 0.0129 | holds | platform agrees | PASS |
 
-Overall: 22 of 26 rows pass every check run (21 fly plus ARSC). Four fly
+Overall: 21 of 26 rows pass every check run (20 fly plus ARSC). Five fly
 rows carry at least one failed check: `hemocyte_body` (propeller finds
 nothing), `ejaculatory bulb` (propeller null), `adult ventral nervous
-system` (propeller points the other way, within-cohort q fails, male-only),
-`posterior midgut*` (female-only). No row fails LODO.
+system` (propeller points the other way, 577-wide q fails, male-only),
+`male accessory gland main cell` (propeller 577-wide q 0.0709, fails the
+full correction), `posterior midgut*` (female-only). No row fails LODO.
 
 ## 7. What this does and does not show
 
 - The fly and worm passes are not single-pool artifacts: LODO holds for all
   26 rows, and every leave-one-out refit stays nominally significant.
-- The independent method (propeller) confirms 23 of 26 rows on the
-  within-cohort bar and 24 of 26 on the pooled-26 bar. It finds nothing for
-  hemocyte_body and ejaculatory bulb, and points the other way for adult
-  ventral nervous system.
+- The independent method (propeller) confirms 22 of 26 rows on the
+  577-wide bar. It finds nothing for hemocyte_body and ejaculatory bulb,
+  points the other way for adult ventral nervous system, and does not
+  survive the full correction for the male accessory gland main cell
+  (577-wide q 0.0709).
 - The sex splits mean two fly rows are single-sex driven in the pooled-sex
   fit. They still pass the scan and LODO; the split is disclosed, not hidden.
 - The study-aware check could not be run for either species, so a
