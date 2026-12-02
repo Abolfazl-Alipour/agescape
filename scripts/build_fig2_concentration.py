@@ -157,10 +157,10 @@ def main():
     labels = [
         "William Gao heart, scatter",
         "William Gao heart, Shannon entropy",
-        "William Gao heart, off-program count (E2)",
+        "William Gao heart, stricter off-program count (E2)",
         "Yazar blood, scatter",
         "Yazar blood, Shannon entropy",
-        "Yazar blood, off-program count (E2)",
+        "Yazar blood, stricter off-program count (E2)",
     ]
     keys = [("gao", "scatter"), ("gao", "shannon"), ("gao", "E2"),
             ("yazar", "scatter"), ("yazar", "shannon"), ("yazar", "E2")]
@@ -239,7 +239,7 @@ def main():
            qlabels=["p 0.96", "p 0.011, q 0.021", "p 0.010, q 0.041",
                     "p 0.090"],
            xlim=(-1.1, 2.6),
-           xlabel="Off-program count (E2, genes per cell per decade)",
+           xlabel="Stricter off-program count (E2, genes per cell per decade)",
            opens=[True, False, False, True])
     ax3.set_title("B3  Off-program count", loc="left", fontsize=12)
     style_ax(ax3)
