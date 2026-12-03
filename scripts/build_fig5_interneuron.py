@@ -31,6 +31,27 @@ ZERO_GREY = "#dddddd"
 def main():
     genes = pd.read_csv(REPO / "results" /
                         "followup-mature-interneuron-genes.csv")
+    rep = pd.read_csv(REPO / "results" /
+                      "followup-mature-interneuron-replication.csv")
+    rep = rep.set_index("short_type")
+    # Genome-wide MSSM-to-HBCC correlations (tex Results L410). No
+    # interval for these correlations exists in the source report
+    # (reports/followup-mature-interneuron.md) or in the replication
+    # CSV: the report's only 95 percent CI table is for the SEA-AD
+    # correlations, which are different numbers, so the panels print
+    # r and gene count with no interval.
+    STATS = {
+        "VIP": {"r": 0.7523, "n": 1862, "both_fdr": 4},
+        "pvalb": {"r": 0.6299, "n": 1797, "both_fdr": 8},
+        "sst": {"r": 0.6996, "n": 1826, "both_fdr": 41},
+        "GABA": {"r": 0.4085, "n": 1792, "both_fdr": 0},
+    }
+    for short, s in STATS.items():
+        row = rep.loc[short]
+        assert abs(float(row["gw_pearson_r"]) - s["r"]) < 5e-5, (short, row)
+        assert int(row["n_tested_both"]) == s["n"], (short, row)
+        assert int(row["both_fdr_same_direction"]) == s["both_fdr"], \
+            (short, row)
     tr = genes[genes["gene"] == "TRMT11"]
     assert set(tr["short_type"]) == {"VIP", "pvalb", "sst"}
     assert (tr["tier"] == "both_FDR").all()
@@ -71,6 +92,15 @@ def main():
         ax.set_xlabel("Mount Sinai brain samples (MSSM) age slope", fontsize=12)
         ax.set_ylabel("Human Brain Collection Core (HBCC) age slope", fontsize=12)
         style_ax(ax, xgrid=False)
+        # Genome-wide correlation, gene count, and both-cohort FDR
+        # count, printed on the panel (no interval exists in sources).
+        s = STATS[short]
+        ax.text(0.04, 0.96,
+                f"r = {s['r']:.4f}\nn = {s['n']:,} genes\n"
+                f"{s['both_fdr']} pass FDR in both cohorts",
+                transform=ax.transAxes, ha="left", va="top", fontsize=11,
+                color=INK, bbox=dict(facecolor="white", alpha=0.85,
+                                     edgecolor="none", pad=3))
         t = tr[tr["short_type"] == short]
         if len(t):
             row = t.iloc[0]

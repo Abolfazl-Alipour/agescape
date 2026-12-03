@@ -146,11 +146,12 @@ def main():
            [dr["mouse_overall"]["lo"], dr["human_overall"]["lo"]],
            [dr["mouse_overall"]["hi"], dr["human_overall"]["hi"]],
            [GREY, GREY],
-           qlabels=["p 0.82  (n = 14 mice)  undecided: wide interval",
-                    "p 0.61  (n = 407 donors)  established null: narrow interval"],
+           qlabels=["p 0.82  (n = 14 mice)  inconclusive: wide interval",
+                    "p 0.61  (n = 407 donors)  non-detection with adequate "
+                    "precision"],
            xlim=(-0.55, 1.05), xlabel="",
            opens=[True, True])
-    axA1.set_title("A  Whole-profile drift: both null, for different reasons",
+    axA1.set_title("A  Whole-profile drift: no significant slope in either species",
                    loc="left", fontsize=13)
     style_ax(axA1)
     axA1.tick_params(labelbottom=False)
@@ -226,8 +227,8 @@ def main():
         ("Coordination, heart", COORD["gao"]),
         ("Coordination, blood", COORD["yazar"]),
     ]
-    segs = [("prove", "Prove / pass", GREEN),
-            ("not_prove", "Do not prove", GREY),
+    segs = [("prove", "Supported", GREEN),
+            ("not_prove", "Non-detection\n(adequate precision)", GREY),
             ("inconclusive", "Inconclusive", LIGHT_GREY),
             ("untestable", "Untestable", "white")]
     y = np.arange(len(bars) - 1, -1, -1, dtype=float)
@@ -253,7 +254,7 @@ def main():
     axB2.set_yticklabels([b[0] for b in bars], fontsize=10)
     axB2.set_xlim(0, 30)
     axB2.set_xlabel("Cell types")
-    axB2.set_title("B2  Verdict counts: almost nothing proves", loc="left",
+    axB2.set_title("B2  Verdict counts by decision category", loc="left",
                    fontsize=12)
     style_ax(axB2, xgrid=False)
     axB2.xaxis.grid(True, color="#E5E5E5", linewidth=0.7)
@@ -264,8 +265,8 @@ def main():
                 loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=2,
                 frameon=False, fontsize=9.5)
     fig.text(0.5, 0.35,
-             "B  Disorder: one passing type (naive CD4 T cells),\n"
-             "and no general rise in disorder or coordination loss.",
+             "B  Disorder: one passing type (naive CD4 T cells);\n"
+             "gene coordination is inconclusive in both datasets.",
              ha="center", fontsize=10.5, fontweight="bold", color=INK)
 
     OUT.mkdir(parents=True, exist_ok=True)

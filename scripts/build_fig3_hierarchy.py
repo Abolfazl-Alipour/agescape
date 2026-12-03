@@ -1,4 +1,4 @@
-"""Figure 3: agreement breaks as the comparison widens (Levels 0-3).
+"""Figure 4: agreement across comparison levels (Levels 0-3).
 
 Sources (all read from the repo):
   results/followup-mature-hierarchy-level0.csv
@@ -42,6 +42,7 @@ SPECIES_COLOR = {
     "Fly": GREEN,
     "Worm": VERMILION,
 }
+LIGHT_GREY = "#CCCCCC"
 # Level 1 fly, from the hierarchy report (cited in load_levels12).
 # Worm Level 1 is read from the level2 CSV (single stratum).
 L1_EXTRA = {
@@ -268,7 +269,7 @@ def main():
     fig = plt.figure(figsize=(7.2, 8.5))
     gs = GridSpec(2, 2, hspace=0.85, wspace=0.55, figure=fig)
     fig.subplots_adjust(bottom=0.16)
-    fig.suptitle("Agreement breaks as the comparison widens",
+    fig.suptitle("How agreement changes as the comparison widens",
                  fontsize=14, fontweight="bold", y=0.995)
 
     # --- A: Level 0, share of units with at least one significant gene --
@@ -317,7 +318,19 @@ def main():
     # --- D: Level 3, across species: below chance ------------------------
     # The gold dashed line is the chance level; it is named in the panel
     # title, not with a floating text that collides with the title.
-    gsD = GridSpecFromSubplotSpec(1, 2, subplot_spec=gs[1, 1], wspace=0.8)
+    # The top row keeps the two direction-only bars (genes, functions).
+    # The Functions panel is wider than the Genes panel, and its value
+    # label is one point smaller, so "19.7%" fits inside its bar: at
+    # equal widths the label clipped at the left spine. The bottom row
+    # is a stacked bar of the formal pathway verdicts, so the 1,422
+    # unclear rows are the dominant visual segment instead of a small
+    # text line: 0 agree and 1 disagree are too small to see at this
+    # scale, and the counts are carried in the axis label. The bottom
+    # bar carries no title of its own: the axis label names the
+    # verdicts, and a title here collided with the row above it.
+    gsD = GridSpecFromSubplotSpec(2, 2, subplot_spec=gs[1, 1],
+                                  height_ratios=[1, 0.9], hspace=1.6,
+                                  wspace=0.8, width_ratios=[1, 1.3])
     axD1 = fig.add_subplot(gsD[0, 0])
     axD1.barh(0, l3["gene_agree"], height=0.5, color=VERMILION, zorder=2)
     axD1.axvline(l3["gene_chance"], color=GOLD, linewidth=1.4,
@@ -335,7 +348,7 @@ def main():
     axD2.axvline(100 * l3["func_expected"], color=GOLD, linewidth=1.4,
                  linestyle="--", zorder=3)
     axD2.text(100 * l3["func_agree"] / 2, 0,
-              f"{100 * l3['func_agree']:.1f}%", fontsize=10,
+              f"{100 * l3['func_agree']:.1f}%", fontsize=9,
               ha="center", va="center", color="white", fontweight="bold")
     axD2.set_yticks([])
     axD2.set_xlim(0, 50)
@@ -343,12 +356,28 @@ def main():
                     f"({l3['n_funcs']:,} rows)")
     axD2.set_title("Functions", loc="left", fontsize=11.5)
     style_ax(axD2, xgrid=False)
+    axD3 = fig.add_subplot(gsD[1, :])
+    axD3.barh(0, l3["n_agree"], left=0, height=0.5, color=GREEN, zorder=2)
+    axD3.barh(0, l3["n_disagree"], left=l3["n_agree"], height=0.5,
+              color=VERMILION, zorder=2)
+    axD3.barh(0, l3["n_unclear"],
+              left=l3["n_agree"] + l3["n_disagree"], height=0.5,
+              color=LIGHT_GREY, zorder=2)
+    axD3.text(l3["n_funcs"] / 2, 0,
+              f"{l3['n_unclear']:,} unclear "
+              f"({100 * l3['n_unclear'] / l3['n_funcs']:.1f}%)",
+              ha="center", va="center", fontsize=10, fontweight="bold",
+              color=INK)
+    axD3.set_yticks([])
+    axD3.set_xlim(0, l3["n_funcs"])
+    axD3.set_xlabel(f"Formal verdicts: {l3['n_agree']} agree, "
+                    f"{l3['n_disagree']} disagree, {l3['n_unclear']:,} "
+                    "unclear")
+    style_ax(axD3, xgrid=False)
     fig.text(0.75, 0.46,
              "D  Level 3: across species, below chance\n"
              "(gold line = chance 0.5 for genes, expected "
-             f"{100 * l3['func_expected']:.1f}% for functions)\n"
-             f"Formal verdicts: {l3['n_agree']} agree, {l3['n_disagree']} "
-             f"disagree, {l3['n_unclear']:,} unclear.",
+             f"{100 * l3['func_expected']:.1f}% for functions)",
              ha="center", fontsize=10.5, fontweight="bold", color=INK)
     # One figure-level legend for panels B and C.
     fig.legend(handles=[

@@ -237,7 +237,7 @@ def main():
                  show_xlabel=True, xlim=(-0.05, 0.36),
                  xlabel="CLR slope per day (log share of cells in the tissue)")
 
-    # Panel C: propeller confirmation, -log10(propeller q).
+    # Panel C: propeller comparison, -log10(propeller q).
     axC = fig.add_subplot(gs[2, 0])
     vals = [-np.log10(d["prop_q"]) for d in all_rows]
     labels = ([MAMMALIAN_SHORT[d["cell_type"]] for d in mam_rows] +
@@ -251,10 +251,11 @@ def main():
              fontsize=9.5, color=GOLD, ha="left", va="bottom")
     axC.set_yticks(y)
     axC.set_yticklabels(labels, fontsize=10)
-    axC.set_xlabel("Propeller confirmation: -log10(propeller q), "
+    axC.set_xlabel("Propeller comparison: -log10(propeller q), "
                    "577-test correction (right of the line = passes)")
     axC.set_xlim(0, 7.5)
-    axC.set_title("C  Propeller, a second method, confirms all 24 rows",
+    axC.set_title("C  Propeller, a second method: directional agreement "
+                  "on all 24 rows",
                   loc="left", fontsize=13)
     style_ax(axC)
     for yi, d in zip(y, all_rows):
@@ -262,7 +263,8 @@ def main():
                  fontsize=9, color=INK)
     fig.text(0.5, 0.01,
              "577 fractions tested (114 mouse, 285 human, 162 fly, 16 worm); "
-             "39 pass correction. All 24 headline rows pass propeller too.",
+             "39 pass correction. All 24 headline rows show directional "
+             "agreement under propeller, an alternative compositional model.",
              ha="center", fontsize=9.5, color=GREY)
 
     OUT.mkdir(parents=True, exist_ok=True)
