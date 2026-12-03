@@ -10,7 +10,7 @@ The manuscript reports the pooled mature 577-test fraction family as primary (39
 
 The manuscript retains the scoped conclusion that no uniform response was detected under its stringent operational construct, without settling upstream causes or excluding shared mechanisms with cell-type-specific consequences.
 
-Current package, head 4035d45: `agescape-4035d45.pdf` (45 pages, md5 8627a1d242989c198b09e0c17da0a660), `agescape-overleaf-4035d45.zip` (23 files, md5 b1271f97c2f18bad1d8a6c72cc96ca92), `agescape-4035d45.docx` (md5 f4b6b3f7c304acbf542fd52ce11d52fb). Tex md5 19971d5de47e42e258178b278dab6c45. Checker PASS: abstract 374 words, five figures, 78 cited references, 6 SI figures. Tests: not re-run (text-only tex changes; 230 passed, 1 skipped at d5e903e).
+Current package, head d2c505d: `agescape-d2c505d.pdf` (45 pages, md5 ff3d21eef0b67d1aad5d04bd267d5c2b), `agescape-overleaf-d2c505d.zip` (23 files, md5 8775c990742e8f95c7bba3c57108551e), `agescape-d2c505d.docx` (md5 a93dcdbff8cb20366f9fea2d604e1507). Tex md5 19971d5de47e42e258178b278dab6c45. Checker PASS: abstract 374 words, five figures, 78 cited references, 6 SI figures. Tests: not re-run (figure-label-only change; 230 passed, 1 skipped at d5e903e).
 
 Affiliation is Kavox Labs. Funding, competing interests, and ethics statements are author-confirmed in the source. No journal submission has been made.
 
