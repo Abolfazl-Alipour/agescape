@@ -12,6 +12,8 @@
 
 \usepackage{hyperref}
 
+\usepackage{xurl}
+
 \usepackage{caption}
 
 \captionsetup{font=small}
@@ -385,7 +387,7 @@ Gene-level age effects share direction across mouse cell types more than permute
 
 The concordance test compares gene-level age-effect vectors between cell types within a tissue or cohort, against a joint donor-permutation null, as defined in Methods. Mouse within-tissue concordance passes the primary two-test family (mouse within-tissue and human within-cohort): observed mean Pearson 0.2105 against a null mean of 0.1465 (p = 0.0220, q = 0.0440; q is a permutation p value, not a probability of a positive effect), across 59 concordance units and 14 mice. The female null is coarse: only 4 of the 14 mice are female, giving 6 distinct joint age assignments. The excess over the null (0.064) is smaller than the smallest effect this test could detect at 80 percent power (0.068), and the joint null mean is 70 percent of the observed correlation, so most of the correlation is donor sharing across cell types, not age concordance. The test asks whether gene-level age effects point the same way in different cell types from the same donor. The null shuffles each donor's age label once and reuses it for all that donor's cell types, so cell types from the same donor still share a donor; most of the observed correlation comes from that sharing, not from age. The six-row family also passes (q = 0.0460) but is a sensitivity, not the primary, because its three gene sets test the same hypothesis with overlapping genes. The signal is carried by limb muscle alone (observed 0.428 against a null mean of 0.190, p = 0.001, q = 0.007 across seven tissues); marrow (0.292 against 0.189, p = 0.019) fails correction across tissues (q = 0.066) and is not a carrier. Mouse cross-tissue concordance is null (0.0604, p = 0.1029). Human concordance is null (0.1793 against a null mean of 0.2126, p = 0.8152) across 127 units and 416 donors in seven cohorts. Shared cell-type names across species are not proven evolutionary matches; the paper reports no conserved direction. Fly and worm concordance are exploratory mature refits, not part of the primary mammalian family (see the four-level hierarchy subsection below).
 
-\subsection*{Agreement breaks as the comparison widens: a four-level hierarchy}
+\subsection*{How agreement changes as the comparison widens: a four-level hierarchy}
 
 Age-effect agreement falls across four widening levels, from single cell types to whole species (Figure 4). The concordance test above asks one question at one width: do gene-level age effects agree within a tissue? The same question can be asked at four widths, from a single cell type up to whole species. A unit is one cell type in one tissue or cohort, one separate test. A slope vector is the list of per-gene age slopes for one unit. Concordance is the mean pairwise Pearson correlation of slope vectors between units. Level 0 asks whether single cell types show age signal at all. Level 1 asks whether cell types agree within one tissue or cohort. Level 2 asks whether they agree across tissues or cohorts of one species. Level 3 asks whether they agree across species. Level 0 was computed for this hierarchy, as were the human cross-cohort and fly head-versus-body Level 2 rows. The fly and worm Level 1 rows are mature refits from the concordance analysis.
 
@@ -401,7 +403,7 @@ The hierarchy shows the age signal is local: it exists in single cell types, agr
 
 \begin{figure}[htbp]\centering\includegraphics[width=0.92\textwidth]{figures-v3/fig3_drift.pdf}\caption{Whole-profile drift and disorder do not rise in general. (A) Whole-profile drift, measured as Hellinger distance from a mature reference (18-month mice; human donors aged 30 to 39). Slopes are standard deviations per tenth of lifespan, with 95 percent intervals. Mouse (14 mice) shows no significant slope and a wide interval, so absence is undecided; human (407 donors) shows no significant slope, and the interval excludes large drift but not a small effect. Mouse organs disagree in sign: lung and kidney fall, limb muscle and spleen rise. Human drift also depends on the depth model: the inverse-square-root model is nominally positive while the linear, quadratic, and spline models are slightly negative. (B) Disorder. Left: residual dispersion, how much single genes vary between cells after removing the average trend, in Yazar blood naive CD4 T cells, the one passing type. The primary slope is +0.00071 per decade; after removing finite-cell-count bias it is +0.00031 per decade (Bayesian interval, direction probability 0.9997). About 56 percent of the raw signal is bias in the mature window (66.4 percent in the full-range analysis). Right: result counts. Residual dispersion passes in 0 of 13 heart types and 1 of 16 blood cell types; gene coordination passes in 0 of 13 heart types and 0 of 28 blood cell types. Gene coordination is inconclusive in both datasets: 0 of 13 heart types and 0 of 28 blood types support it, 7 of 13 heart and 10 of 28 blood types are inconclusive, and 12 of 28 blood types are untestable.}\end{figure}
 
-\begin{figure}[htbp]\centering\includegraphics[width=0.92\textwidth,height=0.75\textheight,keepaspectratio]{figures-v3/fig4_hierarchy.pdf}\caption{Agreement breaks as the comparison widens: a four-level hierarchy. A unit is one cell type in one tissue or cohort, one separate test. (A) Level 0, single cell types. Share of units with at least one gene changing with age at false-discovery-rate q below 0.05. The signal is broad only in fly; in mouse it sits 96 percent in three limb-muscle units, in human 50 percent in three Mount Sinai School of Medicine brain units, and in worm 98 percent in embryonic and germline cells. (B) Level 1, within one tissue or cohort. Observed mean correlation of per-gene age slopes between cell types (filled dot) against the donor-permutation null mean (open circle). Agreement holds in mouse, fly, and worm, but not in human. (C) Level 2, across tissues or cohorts of one species. Agreement holds only in fly (head versus body). Worm has a single stratum, so its Level 1 result is its Level 2 result. (D) Level 3, across species. Genes and biological functions go in opposite directions more often than chance allows: pooled sign agreement 0.391 against 0.5 expected by chance (28 matched mouse-human pairs), and 19.7 percent of functions agree against 38.6 percent expected if mouse and human directions were independent (1,423 rows; formal results 0 agree, 1 disagree, 1,422 unclear).}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=0.92\textwidth,height=0.75\textheight,keepaspectratio]{figures-v3/fig4_hierarchy.pdf}\caption{How agreement changes as the comparison widens: a four-level hierarchy. A unit is one cell type in one tissue or cohort, one separate test. (A) Level 0, single cell types. Share of units with at least one gene changing with age at false-discovery-rate q below 0.05. The signal is broad only in fly; in mouse it sits 96 percent in three limb-muscle units, in human 50 percent in three Mount Sinai School of Medicine brain units, and in worm 98 percent in embryonic and germline cells. (B) Level 1, within one tissue or cohort. Observed mean correlation of per-gene age slopes between cell types (filled dot) against the donor-permutation null mean (open circle). Agreement holds in mouse, fly, and worm, but not in human. (C) Level 2, across tissues or cohorts of one species. Agreement holds only in fly (head versus body). Worm has a single stratum, so its Level 1 result is its Level 2 result. (D) Level 3, across species. Genes and biological functions go in opposite directions more often than chance allows: pooled sign agreement 0.391 against 0.5 expected by chance (28 matched mouse-human pairs), and 19.7 percent of functions agree against 38.6 percent expected if mouse and human directions were independent (1,423 rows; formal results 0 agree, 1 disagree, 1,422 unclear).}\end{figure}
 
 \subsection*{Interneuron correlations replicate across two cohorts}
 
@@ -677,160 +679,160 @@ Appendix C. Datasets not analyzed. Datasets not analyzed: Zou skin and Zhou adip
 
 \section*{References}
 
-1. Tyshkovskiy A, Kholdina D, Davitadze M, Moliere A, Moldakozhayev A, Tongu Y, et al. (2026). Universal transcriptomic hallmarks of mammalian ageing and mortality. Nature. https://doi.org/10.1038/s41586-026-10542-3
+1. Tyshkovskiy A, Kholdina D, Davitadze M, Moliere A, Moldakozhayev A, Tongu Y, et al. (2026). Universal transcriptomic hallmarks of mammalian ageing and mortality. Nature. \url{https://doi.org/10.1038/s41586-026-10542-3}
 
-2. Jeffries AM, Yu T, Ziegenfuss JS, Tolles AK, Baer CE, Sotelo CB, et al. (2025). Single-cell transcriptomic and genomic changes in the ageing human brain. Nature. https://doi.org/10.1038/s41586-025-09435-8
+2. Jeffries AM, Yu T, Ziegenfuss JS, Tolles AK, Baer CE, Sotelo CB, et al. (2025). Single-cell transcriptomic and genomic changes in the ageing human brain. Nature. \url{https://doi.org/10.1038/s41586-025-09435-8}
 
-3. Enge M, Arda HE, Mignardi M, Beausang J, Bottino R, Kim SK, et al. (2017). Single-Cell Analysis of Human Pancreas Reveals Transcriptional Signatures of Aging and Somatic Mutation Patterns. Cell. https://doi.org/10.1016/j.cell.2017.09.004
+3. Enge M, Arda HE, Mignardi M, Beausang J, Bottino R, Kim SK, et al. (2017). Single-Cell Analysis of Human Pancreas Reveals Transcriptional Signatures of Aging and Somatic Mutation Patterns. Cell. \url{https://doi.org/10.1016/j.cell.2017.09.004}
 
-4. De Man R, McDonough JE, Adams TS, Nikola F, Rangel R, Anderson S, et al. (2026). Single-cell atlas of human lung aging identifies cell type dyssynchrony and increased transcriptional entropy. Nature Communications. https://doi.org/10.1038/s41467-026-68810-9
+4. De Man R, McDonough JE, Adams TS, Nikola F, Rangel R, Anderson S, et al. (2026). Single-cell atlas of human lung aging identifies cell type dyssynchrony and increased transcriptional entropy. Nature Communications. \url{https://doi.org/10.1038/s41467-026-68810-9}
 
-5. Hwang CD, Rahmayanti S, Endo Y, Caragher SP, Weber L, Mroueh J, et al. (2026). Transcriptional programs diverge in aging mouse and human skeletal muscle. Aging. https://doi.org/10.18632/aging.206382
+5. Hwang CD, Rahmayanti S, Endo Y, Caragher SP, Weber L, Mroueh J, et al. (2026). Transcriptional programs diverge in aging mouse and human skeletal muscle. Aging. \url{https://doi.org/10.18632/aging.206382}
 
-6. L\'opez-Ot\'in C, Blasco MA, Partridge L, Serrano M, Kroemer G (2023). Hallmarks of aging: An expanding universe. Cell. https://doi.org/10.1016/j.cell.2022.11.001
+6. L\'opez-Ot\'in C, Blasco MA, Partridge L, Serrano M, Kroemer G (2023). Hallmarks of aging: An expanding universe. Cell. \url{https://doi.org/10.1016/j.cell.2022.11.001}
 
-7. Williams GC (1957). Pleiotropy, natural selection, and the evolution of senescence. Evolution. https://doi.org/10.2307/2406060
+7. Williams GC (1957). Pleiotropy, natural selection, and the evolution of senescence. Evolution. \url{https://doi.org/10.2307/2406060}
 
-8. Kirkwood TBL (1977). Evolution of ageing. Nature. https://doi.org/10.1038/270301a0
+8. Kirkwood TBL (1977). Evolution of ageing. Nature. \url{https://doi.org/10.1038/270301a0}
 
-9. Blagosklonny MV (2006). Aging and immortality: quasi-programmed senescence and its pharmacologic inhibition. Cell Cycle. https://doi.org/10.4161/cc.5.18.3288
+9. Blagosklonny MV (2006). Aging and immortality: quasi-programmed senescence and its pharmacologic inhibition. Cell Cycle. \url{https://doi.org/10.4161/cc.5.18.3288}
 
-10. Blagosklonny MV (2021). The hyperfunction theory of aging: three common misconceptions. Oncoscience. https://doi.org/10.18632/oncoscience.545
+10. Blagosklonny MV (2021). The hyperfunction theory of aging: three common misconceptions. Oncoscience. \url{https://doi.org/10.18632/oncoscience.545}
 
-11. Peters MJ, Joehanes R, Pilling LC, Schurmann C, Conneely KN, Powell J, et al. (2015). The transcriptional landscape of age in human peripheral blood. Nature Communications. https://doi.org/10.1038/ncomms9570
+11. Peters MJ, Joehanes R, Pilling LC, Schurmann C, Conneely KN, Powell J, et al. (2015). The transcriptional landscape of age in human peripheral blood. Nature Communications. \url{https://doi.org/10.1038/ncomms9570}
 
-12. Petkovich DA, Podolskiy DI, Lobanov AV, Lee SG, Miller RA, Gladyshev VN (2017). Using DNA methylation profiling to evaluate biological age and longevity interventions. Cell Metabolism. https://doi.org/10.1016/j.cmet.2017.03.016
+12. Petkovich DA, Podolskiy DI, Lobanov AV, Lee SG, Miller RA, Gladyshev VN (2017). Using DNA methylation profiling to evaluate biological age and longevity interventions. Cell Metabolism. \url{https://doi.org/10.1016/j.cmet.2017.03.016}
 
-13. Tyshkovskiy A, Ma S, Shindyapina AV, Tikhonov S, Lee SG, Bozaykut P, et al. (2023). Distinct longevity mechanisms across and within species and their association with aging. Cell. https://doi.org/10.1016/j.cell.2023.05.002
+13. Tyshkovskiy A, Ma S, Shindyapina AV, Tikhonov S, Lee SG, Bozaykut P, et al. (2023). Distinct longevity mechanisms across and within species and their association with aging. Cell. \url{https://doi.org/10.1016/j.cell.2023.05.002}
 
-14. Roux AE, Yuan H, Podshivalova K, Hendrickson D, Kerr R, Kenyon C, et al. (2023). Individual cell types in C. elegans age differently and activate distinct cell-protective responses. Cell Reports. https://doi.org/10.1016/j.celrep.2023.112902
+14. Roux AE, Yuan H, Podshivalova K, Hendrickson D, Kerr R, Kenyon C, et al. (2023). Individual cell types in C. elegans age differently and activate distinct cell-protective responses. Cell Reports. \url{https://doi.org/10.1016/j.celrep.2023.112902}
 
-15. Martinez-Jimenez CP, Eling N, Chen HC, Vallejos CA, Kolodziejczyk AA, Connor F, et al. (2017). Aging increases cell-to-cell transcriptional variability upon immune stimulation. Science. https://doi.org/10.1126/science.aah4115
+15. Martinez-Jimenez CP, Eling N, Chen HC, Vallejos CA, Kolodziejczyk AA, Connor F, et al. (2017). Aging increases cell-to-cell transcriptional variability upon immune stimulation. Science. \url{https://doi.org/10.1126/science.aah4115}
 
-16. Ximerakis M, Lipnick SL, Innes BT, Simmons SK, Adiconis X, Dionne D, et al. (2019). Single-cell transcriptomic profiling of the aging mouse brain. Nature Neuroscience. https://doi.org/10.1038/s41593-019-0491-3
+16. Ximerakis M, Lipnick SL, Innes BT, Simmons SK, Adiconis X, Dionne D, et al. (2019). Single-cell transcriptomic profiling of the aging mouse brain. Nature Neuroscience. \url{https://doi.org/10.1038/s41593-019-0491-3}
 
-17. Zhang MJ, Pisco AO, Darmanis S, Zou J (2021). Mouse aging cell atlas analysis reveals global and cell type-specific aging signatures. eLife. https://doi.org/10.7554/eLife.62293
+17. Zhang MJ, Pisco AO, Darmanis S, Zou J (2021). Mouse aging cell atlas analysis reveals global and cell type-specific aging signatures. eLife. \url{https://doi.org/10.7554/eLife.62293}
 
-18. Dobner S, Kleissl L, T\'oth F, Paxton RL, Yordanova I, Brazdilova K, et al. (2026). Uncovering the transcriptional hallmarks of endothelial cell aging via integrated single-cell analysis. Nature Aging. https://doi.org/10.1038/s43587-026-01247-3
+18. Dobner S, Kleissl L, T\'oth F, Paxton RL, Yordanova I, Brazdilova K, et al. (2026). Uncovering the transcriptional hallmarks of endothelial cell aging via integrated single-cell analysis. Nature Aging. \url{https://doi.org/10.1038/s43587-026-01247-3}
 
-19. Ibanez-Sole O, Ascension AM, Arauzo-Bravo MJ, Izeta A (2022). Lack of evidence for increased transcriptional noise in aged tissues. eLife. https://doi.org/10.7554/eLife.80380
+19. Ibanez-Sole O, Ascension AM, Arauzo-Bravo MJ, Izeta A (2022). Lack of evidence for increased transcriptional noise in aged tissues. eLife. \url{https://doi.org/10.7554/eLife.80380}
 
-20. The Tabula Muris Consortium, Almanzar N, Antony J, Baghel AS, Bakerman I, Bansal I, et al. (2020). A single-cell transcriptomic atlas characterizes ageing tissues in the mouse. Nature. https://doi.org/10.1038/s41586-020-2496-1
+20. The Tabula Muris Consortium, Almanzar N, Antony J, Baghel AS, Bakerman I, Bansal I, et al. (2020). A single-cell transcriptomic atlas characterizes ageing tissues in the mouse. Nature. \url{https://doi.org/10.1038/s41586-020-2496-1}
 
-21. CZI Cell Science Program, Abdulla S, Aevermann B, Assis P, Badajoz S, Bell SM, et al. (2025). CZ CELLxGENE Discover: a single-cell data platform for scalable exploration, analysis and modeling of aggregated data. Nucleic Acids Research. https://doi.org/10.1093/nar/gkae1142
+21. CZI Cell Science Program, Abdulla S, Aevermann B, Assis P, Badajoz S, Bell SM, et al. (2025). CZ CELLxGENE Discover: a single-cell data platform for scalable exploration, analysis and modeling of aggregated data. Nucleic Acids Research. \url{https://doi.org/10.1093/nar/gkae1142}
 
-22. Yang H, Clarence T, Scott MR, Wang X, Prashant NM, Pjanic M, et al. (2026). Lifespan single-cell transcriptomic atlas of the human prefrontal cortex. Nature. https://doi.org/10.1038/s41586-026-10271-7
+22. Yang H, Clarence T, Scott MR, Wang X, Prashant NM, Pjanic M, et al. (2026). Lifespan single-cell transcriptomic atlas of the human prefrontal cortex. Nature. \url{https://doi.org/10.1038/s41586-026-10271-7}
 
-23. Lu TC, Brbic M, Park YJ, Jackson T, Chen J, Kolluru SS, et al. (2023). Aging Fly Cell Atlas identifies exhaustive aging features at cellular resolution. Science. https://doi.org/10.1126/science.adg0934
+23. Lu TC, Brbic M, Park YJ, Jackson T, Chen J, Kolluru SS, et al. (2023). Aging Fly Cell Atlas identifies exhaustive aging features at cellular resolution. Science. \url{https://doi.org/10.1126/science.adg0934}
 
-24. Gao SM, Qi Y, Zhang Q, Guan Y, Lee YT, Ding L, et al. (2024). Aging atlas reveals cell-type-specific effects of pro-longevity strategies. Nature Aging. https://doi.org/10.1038/s43587-024-00631-1
+24. Gao SM, Qi Y, Zhang Q, Guan Y, Lee YT, Ding L, et al. (2024). Aging atlas reveals cell-type-specific effects of pro-longevity strategies. Nature Aging. \url{https://doi.org/10.1038/s43587-024-00631-1}
 
-25. Gao W, Hu P, Wick B, Qiu Q, Zhang H, Li Y, et al. (2026). An integrative single-nucleus multiomic atlas of the human left ventricle identifies gene regulatory network dynamics across cardiac development, aging, and disease. Genome Biology. https://doi.org/10.1186/s13059-026-04061-7
+25. Gao W, Hu P, Wick B, Qiu Q, Zhang H, Li Y, et al. (2026). An integrative single-nucleus multiomic atlas of the human left ventricle identifies gene regulatory network dynamics across cardiac development, aging, and disease. Genome Biology. \url{https://doi.org/10.1186/s13059-026-04061-7}
 
-26. Yazar S, Alquicira-Hernandez J, Wing K, Senabouth A, Gordon MG, Andersen S, et al. (2022). Single-cell eQTL mapping identifies cell type-specific genetic control of autoimmune disease. Science. https://doi.org/10.1126/science.abf3041
+26. Yazar S, Alquicira-Hernandez J, Wing K, Senabouth A, Gordon MG, Andersen S, et al. (2022). Single-cell eQTL mapping identifies cell type-specific genetic control of autoimmune disease. Science. \url{https://doi.org/10.1126/science.abf3041}
 
-27. Perez RK, Gordon MG, Subramaniam M, Kim MC, Hartoularos GC, Targ S, et al. (2022). Single-cell RNA-seq reveals cell type-specific molecular and genetic associations to lupus. Science. https://doi.org/10.1126/science.abf1970
+27. Perez RK, Gordon MG, Subramaniam M, Kim MC, Hartoularos GC, Targ S, et al. (2022). Single-cell RNA-seq reveals cell type-specific molecular and genetic associations to lupus. Science. \url{https://doi.org/10.1126/science.abf1970}
 
-28. Li J, Wang J, Ibarra IL, Cheng X, Luecken MD, Lu J, et al. (2026). Single-cell atlas of the transcriptome and chromatin accessibility in the human retina. Nature Genetics. https://doi.org/10.1038/s41588-025-02454-1
+28. Li J, Wang J, Ibarra IL, Cheng X, Luecken MD, Lu J, et al. (2026). Single-cell atlas of the transcriptome and chromatin accessibility in the human retina. Nature Genetics. \url{https://doi.org/10.1038/s41588-025-02454-1}
 
-29. Sol\'e-Boldo L, Raddatz G, Sch\"utz S, Mallm JP, Rippe K, Lonsdorf AS, et al. (2020). Single-cell transcriptomes of the human skin reveal age-related loss of fibroblast priming. Communications Biology. https://doi.org/10.1038/s42003-020-0922-4
+29. Sol\'e-Boldo L, Raddatz G, Sch\"utz S, Mallm JP, Rippe K, Lonsdorf AS, et al. (2020). Single-cell transcriptomes of the human skin reveal age-related loss of fibroblast priming. Communications Biology. \url{https://doi.org/10.1038/s42003-020-0922-4}
 
-30. Bartz J, Ma X, Zhang L, Dong X (2025). Human Cell Aging Transcriptome Atlas (HCATA): a single-cell atlas of age-associated transcriptomic alterations across human tissues. Communications Biology. https://doi.org/10.1038/s42003-025-08845-8
+30. Bartz J, Ma X, Zhang L, Dong X (2025). Human Cell Aging Transcriptome Atlas (HCATA): a single-cell atlas of age-associated transcriptomic alterations across human tissues. Communications Biology. \url{https://doi.org/10.1038/s42003-025-08845-8}
 
-31. The GTEx Consortium, Aguet F, Anand S, Ardlie KG, Gabriel S, Getz GA, et al. (2020). The GTEx Consortium atlas of genetic regulatory effects across human tissues. Science. https://doi.org/10.1126/science.aaz1776
+31. The GTEx Consortium, Aguet F, Anand S, Ardlie KG, Gabriel S, Getz GA, et al. (2020). The GTEx Consortium atlas of genetic regulatory effects across human tissues. Science. \url{https://doi.org/10.1126/science.aaz1776}
 
-32. The Tabula Sapiens Consortium (2026). Tabula Sapiens 2.0: A comprehensive transcriptomic atlas of human cell types. Cell. https://doi.org/10.1016/j.cell.2026.08.010
+32. The Tabula Sapiens Consortium (2026). Tabula Sapiens 2.0: A comprehensive transcriptomic atlas of human cell types. Cell. \url{https://doi.org/10.1016/j.cell.2026.08.010}
 
-33. Wolf FA, Angerer P, Theis FJ (2018). SCANPY: large-scale single-cell gene expression data analysis. Genome Biology. https://doi.org/10.1186/s13059-017-1382-0
+33. Wolf FA, Angerer P, Theis FJ (2018). SCANPY: large-scale single-cell gene expression data analysis. Genome Biology. \url{https://doi.org/10.1186/s13059-017-1382-0}
 
-34. Benjamini Y, Hochberg Y (1995). Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing. Journal of the Royal Statistical Society Series B: Statistical Methodology. https://doi.org/10.1111/j.2517-6161.1995.tb02031.x
+34. Benjamini Y, Hochberg Y (1995). Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing. Journal of the Royal Statistical Society Series B: Statistical Methodology. \url{https://doi.org/10.1111/j.2517-6161.1995.tb02031.x}
 
-35. Phipson B, Sim CB, Porrello ER, Hewitt AW, Powell J, Oshlack A (2022). propeller: testing for differences in cell type proportions in single cell data. Bioinformatics. https://doi.org/10.1093/bioinformatics/btac582
+35. Phipson B, Sim CB, Porrello ER, Hewitt AW, Powell J, Oshlack A (2022). propeller: testing for differences in cell type proportions in single cell data. Bioinformatics. \url{https://doi.org/10.1093/bioinformatics/btac582}
 
-36. Ritchie ME, Phipson B, Wu D, Hu Y, Law CW, Shi W, et al. (2015). limma powers differential expression analyses for RNA-sequencing and microarray studies. Nucleic Acids Research. https://doi.org/10.1093/nar/gkv007
+36. Ritchie ME, Phipson B, Wu D, Hu Y, Law CW, Shi W, et al. (2015). limma powers differential expression analyses for RNA-sequencing and microarray studies. Nucleic Acids Research. \url{https://doi.org/10.1093/nar/gkv007}
 
-37. Sposato AL, Hollins HL, Llewellyn DR, Weber JM, Schrock MN, Farrell JA, et al. (2024). Germ cell progression through zebrafish spermatogenesis declines with age. Development. https://doi.org/10.1242/dev.204319
+37. Sposato AL, Hollins HL, Llewellyn DR, Weber JM, Schrock MN, Farrell JA, et al. (2024). Germ cell progression through zebrafish spermatogenesis declines with age. Development. \url{https://doi.org/10.1242/dev.204319}
 
-38. Savina A, Jaffredo T, Saldmann F, Faulkes CG, Moguelet P, Leroy C, et al. (2022). Single-cell transcriptomics reveals age-resistant maintenance of cell identities, stem cell compartments and differentiation trajectories in long-lived naked mole-rats skin. Aging. https://doi.org/10.18632/aging.204054
+38. Savina A, Jaffredo T, Saldmann F, Faulkes CG, Moguelet P, Leroy C, et al. (2022). Single-cell transcriptomics reveals age-resistant maintenance of cell identities, stem cell compartments and differentiation trajectories in long-lived naked mole-rats skin. Aging. \url{https://doi.org/10.18632/aging.204054}
 
-39. de Magalhaes JP (2004). HAGR: the Human Ageing Genomic Resources. Nucleic Acids Research. https://doi.org/10.1093/nar/gki017
+39. de Magalhaes JP (2004). HAGR: the Human Ageing Genomic Resources. Nucleic Acids Research. \url{https://doi.org/10.1093/nar/gki017}
 
-40. Harries LW, Hernandez D, Henley W, Wood AR, Holly AC, Bradley-Smith RM, et al. (2011). Human aging is characterized by focused changes in gene expression and deregulation of alternative splicing. Aging Cell. https://doi.org/10.1111/j.1474-9726.2011.00726.x
+40. Harries LW, Hernandez D, Henley W, Wood AR, Holly AC, Bradley-Smith RM, et al. (2011). Human aging is characterized by focused changes in gene expression and deregulation of alternative splicing. Aging Cell. \url{https://doi.org/10.1111/j.1474-9726.2011.00726.x}
 
-41. de Magalhaes JP, Curado J, Church GM (2009). Meta-analysis of age-related gene expression profiles identifies common signatures of aging. Bioinformatics. https://doi.org/10.1093/bioinformatics/btp073
+41. de Magalhaes JP, Curado J, Church GM (2009). Meta-analysis of age-related gene expression profiles identifies common signatures of aging. Bioinformatics. \url{https://doi.org/10.1093/bioinformatics/btp073}
 
-42. Sood S, Gallagher IJ, Lunnon K, Rullman E, Keohane A, Crossland H, et al. (2015). A novel multi-tissue RNA diagnostic of healthy ageing relates to cognitive health status. Genome Biology. https://doi.org/10.1186/s13059-015-0750-x
+42. Sood S, Gallagher IJ, Lunnon K, Rullman E, Keohane A, Crossland H, et al. (2015). A novel multi-tissue RNA diagnostic of healthy ageing relates to cognitive health status. Genome Biology. \url{https://doi.org/10.1186/s13059-015-0750-x}
 
-43. Liberzon A, Birger C, Thorvaldsdottir H, Ghandi M, Mesirov JP, Tamayo P (2015). The Molecular Signatures Database Hallmark Gene Set Collection. Cell Systems. https://doi.org/10.1016/j.cels.2015.12.004
+43. Liberzon A, Birger C, Thorvaldsdottir H, Ghandi M, Mesirov JP, Tamayo P (2015). The Molecular Signatures Database Hallmark Gene Set Collection. Cell Systems. \url{https://doi.org/10.1016/j.cels.2015.12.004}
 
-44. Sikkema L, Ramirez-Suastegui C, Strobl DC, Gillett TE, Zappia L, Madissoon E, et al. (2023). An integrated cell atlas of the lung in health and disease. Nature Medicine. https://doi.org/10.1038/s41591-023-02327-2
+44. Sikkema L, Ramirez-Suastegui C, Strobl DC, Gillett TE, Zappia L, Madissoon E, et al. (2023). An integrated cell atlas of the lung in health and disease. Nature Medicine. \url{https://doi.org/10.1038/s41591-023-02327-2}
 
-45. Thomson Z, He Z, Swanson E, Henderson K, Phalen C, Zaim SR, et al. (2023). Trimodal single-cell profiling reveals a novel pediatric CD8$\alpha\alpha$+ T cell subset and broad age-related molecular reprogramming across the T cell compartment. Nature Immunology. https://doi.org/10.1038/s41590-023-01641-8
+45. Thomson Z, He Z, Swanson E, Henderson K, Phalen C, Zaim SR, et al. (2023). Trimodal single-cell profiling reveals a novel pediatric CD8$\alpha\alpha$+ T cell subset and broad age-related molecular reprogramming across the T cell compartment. Nature Immunology. \url{https://doi.org/10.1038/s41590-023-01641-8}
 
-46. Sloan NX, Mares J, Daly AC, Grier S, Haq I, Jackson CA, et al. (2026). Uncovering the signatures of aging and senescence in the human dorsolateral prefrontal cortex. Cell Genomics. https://doi.org/10.1016/j.xgen.2025.101127
+46. Sloan NX, Mares J, Daly AC, Grier S, Haq I, Jackson CA, et al. (2026). Uncovering the signatures of aging and senescence in the human dorsolateral prefrontal cortex. Cell Genomics. \url{https://doi.org/10.1016/j.xgen.2025.101127}
 
-47. Rudd BD, Venturi V, Li G, Samadder P, Ertelt JM, Way SS, et al. (2011). Nonrandom attrition of the naive CD8+ T-cell pool with aging governed by T-cell receptor:pMHC interactions. Proceedings of the National Academy of Sciences. https://doi.org/10.1073/pnas.1107594108
+47. Rudd BD, Venturi V, Li G, Samadder P, Ertelt JM, Way SS, et al. (2011). Nonrandom attrition of the naive CD8+ T-cell pool with aging governed by T-cell receptor:pMHC interactions. Proceedings of the National Academy of Sciences. \url{https://doi.org/10.1073/pnas.1107594108}
 
-48. Egorov ES, Kasatskaya SA, Zubov VN, Izraelson M, Nakonechnaya TO, Staroverov DB, et al. (2018). The Changing Landscape of Naive T Cell Receptor Repertoire With Human Aging. Frontiers in Immunology. https://doi.org/10.3389/fimmu.2018.01618
+48. Egorov ES, Kasatskaya SA, Zubov VN, Izraelson M, Nakonechnaya TO, Staroverov DB, et al. (2018). The Changing Landscape of Naive T Cell Receptor Repertoire With Human Aging. Frontiers in Immunology. \url{https://doi.org/10.3389/fimmu.2018.01618}
 
-49. Long Y, Ni X, Chen T, Huang X, Hong Q, Wang J, et al. (2025). Genetic determinants of gene expression noise and its role in complex trait variation. Cell Reports. https://doi.org/10.1016/j.celrep.2025.116612
+49. Long Y, Ni X, Chen T, Huang X, Hong Q, Wang J, et al. (2025). Genetic determinants of gene expression noise and its role in complex trait variation. Cell Reports. \url{https://doi.org/10.1016/j.celrep.2025.116612}
 
-50. The Gene Ontology Consortium, Carbon S, Douglass E, Good BM, Unni DR, Harris NL, et al. (2021). The Gene Ontology resource: enriching a GOld mine. Nucleic Acids Research. https://doi.org/10.1093/nar/gkaa1113
+50. The Gene Ontology Consortium, Carbon S, Douglass E, Good BM, Unni DR, Harris NL, et al. (2021). The Gene Ontology resource: enriching a GOld mine. Nucleic Acids Research. \url{https://doi.org/10.1093/nar/gkaa1113}
 
-51. de Magalhaes JP, Church GM (2005). Genomes optimize reproduction: aging as a consequence of the developmental program. Physiology. https://doi.org/10.1152/physiol.00010.2005
+51. de Magalhaes JP, Church GM (2005). Genomes optimize reproduction: aging as a consequence of the developmental program. Physiology. \url{https://doi.org/10.1152/physiol.00010.2005}
 
-52. Lui JC, Chen W, Barnes KM, Baron J (2010). Changes in gene expression associated with aging commonly originate during juvenile growth. Mechanisms of Ageing and Development. https://doi.org/10.1016/j.mad.2010.08.010
+52. Lui JC, Chen W, Barnes KM, Baron J (2010). Changes in gene expression associated with aging commonly originate during juvenile growth. Mechanisms of Ageing and Development. \url{https://doi.org/10.1016/j.mad.2010.08.010}
 
-53. Harrison DE, Strong R, Sharp ZD, Nelson JF, Astle CM, Flurkey K, et al. (2009). Rapamycin fed late in life extends lifespan in genetically heterogeneous mice. Nature. https://doi.org/10.1038/nature08221
+53. Harrison DE, Strong R, Sharp ZD, Nelson JF, Astle CM, Flurkey K, et al. (2009). Rapamycin fed late in life extends lifespan in genetically heterogeneous mice. Nature. \url{https://doi.org/10.1038/nature08221}
 
-54. Baker DJ, Wijshake T, Tchkonia T, LeBrasseur NK, Childs BG, van de Sluis B, et al. (2011). Clearance of p16Ink4a-positive senescent cells delays ageing-associated disorders. Nature. https://doi.org/10.1038/nature10600
+54. Baker DJ, Wijshake T, Tchkonia T, LeBrasseur NK, Childs BG, van de Sluis B, et al. (2011). Clearance of p16Ink4a-positive senescent cells delays ageing-associated disorders. Nature. \url{https://doi.org/10.1038/nature10600}
 
-55. Levy O, Amit G, Vaknin D, Snir T, Efroni S, Castaldi P, et al. (2020). Age-related loss of gene-to-gene transcriptional coordination among single cells. Nature Metabolism. https://doi.org/10.1038/s42255-020-00304-4
+55. Levy O, Amit G, Vaknin D, Snir T, Efroni S, Castaldi P, et al. (2020). Age-related loss of gene-to-gene transcriptional coordination among single cells. Nature Metabolism. \url{https://doi.org/10.1038/s42255-020-00304-4}
 
-56. Bahar R, Hartmann CH, Rodriguez KA, Denny AD, Busuttil RA, Dolle ME, et al. (2006). Increased cell-to-cell variation in gene expression in ageing mouse heart. Nature. https://doi.org/10.1038/nature04844
+56. Bahar R, Hartmann CH, Rodriguez KA, Denny AD, Busuttil RA, Dolle ME, et al. (2006). Increased cell-to-cell variation in gene expression in ageing mouse heart. Nature. \url{https://doi.org/10.1038/nature04844}
 
-57. Angelidis I, Simon LM, Fernandez IE, Strunz M, Mayr CH, Greiffo FR, et al. (2019). An atlas of the aging lung mapped by single cell transcriptomics and deep tissue proteomics. Nature Communications. https://doi.org/10.1038/s41467-019-08831-9
+57. Angelidis I, Simon LM, Fernandez IE, Strunz M, Mayr CH, Greiffo FR, et al. (2019). An atlas of the aging lung mapped by single cell transcriptomics and deep tissue proteomics. Nature Communications. \url{https://doi.org/10.1038/s41467-019-08831-9}
 
-58. dos Santos GA, Castro JP, Guardia GDA, dos Santos FF, Birbrair A, Galante PAF (2026). Tissue-level transcriptomic entropy reveals organ-specific aging patterns and predicts cancer progression. Aging Cell. https://doi.org/10.1111/acel.70696
+58. dos Santos GA, Castro JP, Guardia GDA, dos Santos FF, Birbrair A, Galante PAF (2026). Tissue-level transcriptomic entropy reveals organ-specific aging patterns and predicts cancer progression. Aging Cell. \url{https://doi.org/10.1111/acel.70696}
 
-59. Zakar-Polyak E, Csordas A, Palovics R, Kerepesi C (2024). Profiling the transcriptomic age of single-cells in humans. Communications Biology. https://doi.org/10.1038/s42003-024-07094-5
+59. Zakar-Polyak E, Csordas A, Palovics R, Kerepesi C (2024). Profiling the transcriptomic age of single-cells in humans. Communications Biology. \url{https://doi.org/10.1038/s42003-024-07094-5}
 
-60. Warren LA, Rossi DJ, Schiebinger GR, Weissman IL, Kim SK, Quake SR (2007). Transcriptional instability is not a universal attribute of aging. Aging Cell. https://doi.org/10.1111/j.1474-9726.2007.00337.x
+60. Warren LA, Rossi DJ, Schiebinger GR, Weissman IL, Kim SK, Quake SR (2007). Transcriptional instability is not a universal attribute of aging. Aging Cell. \url{https://doi.org/10.1111/j.1474-9726.2007.00337.x}
 
-61. Liu P, Song R, Elison GL, Peng W, Acar M (2017). Noise reduction as an emergent property of single-cell aging. Nature Communications. https://doi.org/10.1038/s41467-017-00752-9
+61. Liu P, Song R, Elison GL, Peng W, Acar M (2017). Noise reduction as an emergent property of single-cell aging. Nature Communications. \url{https://doi.org/10.1038/s41467-017-00752-9}
 
-62. Sivakumar S, LeFebre RW, Menichetti G, Iijima H, Mugler A, Ambrosio F (2025). A novel information-theoretic approach reveals loss of effective biomolecular communication in aging muscle cells. The Journals of Gerontology, Series A: Biological Sciences and Medical Sciences. https://doi.org/10.1093/gerona/glaf195
+62. Sivakumar S, LeFebre RW, Menichetti G, Iijima H, Mugler A, Ambrosio F (2025). A novel information-theoretic approach reveals loss of effective biomolecular communication in aging muscle cells. The Journals of Gerontology, Series A: Biological Sciences and Medical Sciences. \url{https://doi.org/10.1093/gerona/glaf195}
 
-63. Salzer MC, Lafzi A, Berenguer-Llergo A, Youssif C, Castellanos A, Solanas G, et al. (2018). Identity noise and adipogenic traits characterize dermal fibroblast aging. Cell. https://doi.org/10.1016/j.cell.2018.10.012
+63. Salzer MC, Lafzi A, Berenguer-Llergo A, Youssif C, Castellanos A, Solanas G, et al. (2018). Identity noise and adipogenic traits characterize dermal fibroblast aging. Cell. \url{https://doi.org/10.1016/j.cell.2018.10.012}
 
-64. Connolly E, Pan T, Aluru M, Chockalingam S, Dhere V, Gibson G (2024). Loss of immune cell identity with age inferred from large atlases of single cell transcriptomes. Aging Cell. https://doi.org/10.1111/acel.14306
+64. Connolly E, Pan T, Aluru M, Chockalingam S, Dhere V, Gibson G (2024). Loss of immune cell identity with age inferred from large atlases of single cell transcriptomes. Aging Cell. \url{https://doi.org/10.1111/acel.14306}
 
-65. Gabitto MI, Travaglini KJ, Rachleff VM, Kaplan ES, Long B, Ariza J, et al. (2024). Integrated multimodal cell atlas of Alzheimer's disease. Nature Neuroscience. https://doi.org/10.1038/s41593-024-01774-5
+65. Gabitto MI, Travaglini KJ, Rachleff VM, Kaplan ES, Long B, Ariza J, et al. (2024). Integrated multimodal cell atlas of Alzheimer's disease. Nature Neuroscience. \url{https://doi.org/10.1038/s41593-024-01774-5}
 
-66. Buckley MT, Sun ED, George BM, Liu L, Schaum N, Xu L, et al. (2023). Cell-type-specific aging clocks to quantify aging and rejuvenation in neurogenic regions of the brain. Nature Aging. https://doi.org/10.1038/s43587-022-00335-4
+66. Buckley MT, Sun ED, George BM, Liu L, Schaum N, Xu L, et al. (2023). Cell-type-specific aging clocks to quantify aging and rejuvenation in neurogenic regions of the brain. Nature Aging. \url{https://doi.org/10.1038/s43587-022-00335-4}
 
-67. Karakaslar EO, Katiyar N, Hasham M, Youn A, Sharma S, Chung CH, et al. (2023). Transcriptional activation of Jun and Fos members of the AP-1 complex is a conserved signature of immune aging that contributes to inflammaging. Aging Cell. https://doi.org/10.1111/acel.13792
+67. Karakaslar EO, Katiyar N, Hasham M, Youn A, Sharma S, Chung CH, et al. (2023). Transcriptional activation of Jun and Fos members of the AP-1 complex is a conserved signature of immune aging that contributes to inflammaging. Aging Cell. \url{https://doi.org/10.1111/acel.13792}
 
-68. Oh HS, Rutledge J, Nachun D, P\'alovics R, Abiose O, Moran-Losada P, et al. (2023). Organ aging signatures in the plasma proteome track health and disease. Nature. https://doi.org/10.1038/s41586-023-06802-1
+68. Oh HS, Rutledge J, Nachun D, P\'alovics R, Abiose O, Moran-Losada P, et al. (2023). Organ aging signatures in the plasma proteome track health and disease. Nature. \url{https://doi.org/10.1038/s41586-023-06802-1}
 
-69. Oh HS-H, Le Guen Y, Rappoport N, Urey DY, Farinas A, Rutledge J, et al. (2025). Plasma proteomics links brain and immune system aging with healthspan and longevity. Nature Medicine. https://doi.org/10.1038/s41591-025-03798-1
+69. Oh HS-H, Le Guen Y, Rappoport N, Urey DY, Farinas A, Rutledge J, et al. (2025). Plasma proteomics links brain and immune system aging with healthspan and longevity. Nature Medicine. \url{https://doi.org/10.1038/s41591-025-03798-1}
 
-70. Ahadi S, Zhou W, Sch\"ussler-Fiorenza Rose SM, Sailani MR, Contrepois K, Avina M, et al. (2020). Personal aging markers and ageotypes revealed by deep longitudinal profiling. Nature Medicine. https://doi.org/10.1038/s41591-019-0719-5
+70. Ahadi S, Zhou W, Sch\"ussler-Fiorenza Rose SM, Sailani MR, Contrepois K, Avina M, et al. (2020). Personal aging markers and ageotypes revealed by deep longitudinal profiling. Nature Medicine. \url{https://doi.org/10.1038/s41591-019-0719-5}
 
-71. Schaum N, Lehallier B, Hahn O, P\'alovics R, Hosseinzadeh S, Lee SE, et al. (2020). Ageing hallmarks exhibit organ-specific temporal signatures. Nature. https://doi.org/10.1038/s41586-020-2499-y
+71. Schaum N, Lehallier B, Hahn O, P\'alovics R, Hosseinzadeh S, Lee SE, et al. (2020). Ageing hallmarks exhibit organ-specific temporal signatures. Nature. \url{https://doi.org/10.1038/s41586-020-2499-y}
 
-72. Kivim\"aki M, Frank P, Pentti J, Jokela M, Nyberg ST, Blake A, et al. (2025). Proteomic organ-specific ageing signatures and 20-year risk of age-related diseases: the Whitehall II observational cohort study. The Lancet Digital Health. https://doi.org/10.1016/j.landig.2025.01.006
+72. Kivim\"aki M, Frank P, Pentti J, Jokela M, Nyberg ST, Blake A, et al. (2025). Proteomic organ-specific ageing signatures and 20-year risk of age-related diseases: the Whitehall II observational cohort study. The Lancet Digital Health. \url{https://doi.org/10.1016/j.landig.2025.01.006}
 
-73. Wen J, Tian YE, Skampardoni I, Yang Z, Cui Y, Anagnostakis F, et al. (2024). The genetic architecture of biological age in nine human organ systems. Nature Aging. https://doi.org/10.1038/s43587-024-00662-8
+73. Wen J, Tian YE, Skampardoni I, Yang Z, Cui Y, Anagnostakis F, et al. (2024). The genetic architecture of biological age in nine human organ systems. Nature Aging. \url{https://doi.org/10.1038/s43587-024-00662-8}
 
-74. Yang JH, Hayano M, Griffin PT, Amorim JA, Bonkowski MS, Apostolides JK, et al. (2023). Loss of epigenetic information as a cause of mammalian aging. Cell. https://doi.org/10.1016/j.cell.2022.12.027
+74. Yang JH, Hayano M, Griffin PT, Amorim JA, Bonkowski MS, Apostolides JK, et al. (2023). Loss of epigenetic information as a cause of mammalian aging. Cell. \url{https://doi.org/10.1016/j.cell.2022.12.027}
 
-75. Lu Y, Brommer B, Tian X, Krishnan A, Meer M, Wang C, et al. (2020). Reprogramming to recover youthful epigenetic information and restore vision. Nature. https://doi.org/10.1038/s41586-020-2975-4
+75. Lu Y, Brommer B, Tian X, Krishnan A, Meer M, Wang C, et al. (2020). Reprogramming to recover youthful epigenetic information and restore vision. Nature. \url{https://doi.org/10.1038/s41586-020-2975-4}
 
-76. Sender R, Milo R (2021). The distribution of cellular turnover in the human body. Nature Medicine. https://doi.org/10.1038/s41591-020-01182-9
+76. Sender R, Milo R (2021). The distribution of cellular turnover in the human body. Nature Medicine. \url{https://doi.org/10.1038/s41591-020-01182-9}
 
-77. Saul D, Kosinsky RL, Atkinson EJ, Doolittle ML, Zhang X, LeBrasseur NK, et al. (2022). A new gene set identifies senescent cells and predicts senescence-associated pathways across tissues. Nature Communications. https://doi.org/10.1038/s41467-022-32552-1
+77. Saul D, Kosinsky RL, Atkinson EJ, Doolittle ML, Zhang X, LeBrasseur NK, et al. (2022). A new gene set identifies senescent cells and predicts senescence-associated pathways across tissues. Nature Communications. \url{https://doi.org/10.1038/s41467-022-32552-1}
 
-78. Zhu H, Chen J, Liu K, Gao L, Wu H, Ma L, et al. (2023). Human PBMC scRNA-seq-based aging clocks reveal ribosome to inflammation balance as a single-cell aging hallmark and super longevity. Science Advances. https://doi.org/10.1126/sciadv.abq7599
+78. Zhu H, Chen J, Liu K, Gao L, Wu H, Ma L, et al. (2023). Human PBMC scRNA-seq-based aging clocks reveal ribosome to inflammation balance as a single-cell aging hallmark and super longevity. Science Advances. \url{https://doi.org/10.1126/sciadv.abq7599}
 
 \end{document}
