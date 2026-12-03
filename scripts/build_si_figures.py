@@ -669,9 +669,9 @@ def build_s6():
         assert abs(float(r["pvalue"]) - p) < 5e-4, (r, p)
 
     pts = [
-        ("Gao heart cohort\nstricter off-program count",
+        ("Gao heart cohort\nyoung-silent ectopic count (E2)",
          e2g, "slope -0.127, p 0.031", MOUSE),
-        ("Yazar blood cohort\nstricter off-program count",
+        ("Yazar blood cohort\nyoung-silent ectopic count (E2)",
          e2y, "slope -0.033, p 0.0031", HUMAN),
     ]
     fig, ax = plt.subplots(figsize=(9, 5.6))
@@ -693,9 +693,9 @@ def build_s6():
     ax.set_xlim(-0.28, 0.14)
     ax.set_ylim(-0.6, 1.6)
     ax.set_xlabel("Change per decade of age (standard deviations)")
-    ax.set_title("Stricter off-program count falls with age in both cohorts", fontsize=12)
+    ax.set_title("Young-silent ectopic count falls with age in both cohorts", fontsize=12)
     ax.text(0.0, -0.30,
-            "Stricter count: genes silent in young cells of the same type, matched by depth.\n"
+            "Young-silent ectopic count: genes silent in young cells of the same type, matched by depth.\n"
             "Gao 103 donors, Yazar 919 donors.",
             transform=ax.transAxes, fontsize=10, va="top", ha="left")
     save(fig, "s6-ectopic-e2")

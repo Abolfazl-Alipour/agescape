@@ -241,7 +241,7 @@ def main():
            xlim=(-1.1, 2.6),
            xlabel="young-silent ectopic count (E2, genes per cell per decade)",
            opens=[True, False, False, True])
-    ax3.set_title("B3  Off-program count", loc="left", fontsize=12)
+    ax3.set_title("B3  Young-silent ectopic count", loc="left", fontsize=12)
     style_ax(ax3)
     fig.text(0.5, 0.48,
              "B  Brain (Mount Sinai brain samples, 209 donors, 21 cell types):\n"
