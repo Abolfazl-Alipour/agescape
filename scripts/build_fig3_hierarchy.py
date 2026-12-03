@@ -361,7 +361,7 @@ def main():
         frameon=False, fontsize=10)
 
     OUT.mkdir(parents=True, exist_ok=True)
-    pdf, png = save_fig(fig, OUT, "fig3_hierarchy")
+    pdf, png = save_fig(fig, OUT, "fig4_hierarchy")
     print(f"wrote {pdf}  {pdf.stat().st_size} bytes")
     print(f"wrote {png}  {png.stat().st_size} bytes")
 

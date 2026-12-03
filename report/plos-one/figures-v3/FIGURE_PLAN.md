@@ -55,9 +55,9 @@ SI figures are unchanged and are not counted as main figures.
   caption runs about 154 pt, so the float is about 844 pt against a 679 pt
   text height. A fresh build with a 0.95 cap still warned "Float too large
   for page by 119.95818 pt". With the 0.75 cap the figure renders about
-  0.68\textwidth wide and fits one page with its caption. Figure 3 is
+  0.68\textwidth wide and fits one page with its caption. Figure 4 is
   capped the same way (0.75\textheight): a fresh build warned it was
-  19.45682 pt too large (caption about 154 pt). Figures 2, 4, and 5 fit
+  19.45682 pt too large (caption about 154 pt). Figures 2, 3, and 5 fit
   at full width and are uncapped.
 - Plot script: `scripts/build_fig1_fractions.py` (style: `scripts/figstyle.py`)
 - Results subsection: "Cell-type fractions shift in specific cell types
@@ -172,13 +172,71 @@ also null (p 0.36 to 0.48).
 
 ---
 
-## Figure 3. Agreement breaks as the comparison widens
+## Figure 3. Whole-profile drift and disorder do not rise in general
 
-- File: `report/plos-one/figures-v3/fig3_hierarchy.pdf` (and .png)
+- File: `report/plos-one/figures-v3/fig3_drift.pdf` (and .png)
+- Size: 7.2 x 9.0 in.
+- Plot script: `scripts/build_fig4_drift.py` (script name keeps the old figure number; it now writes fig3_drift)
+- Results subsections: "No uniform transcriptional drift from mature to
+  old" (tex line 370) and "No general rise in disorder or coordination
+  loss" (tex line 434).
+- Source data: `results/followup-mature-drift-mouse.csv` (Panel A
+  overall, `variant == global`, `depth == full`, and per-organ,
+  `variant == per_tissue`, `depth == full`, both `linear_log_umi`) and
+  `results/followup-mature-drift-human.csv` (Panel A overall and the
+  depth-model strip, `variant == global`); the script asserts the
+  overall and organ slopes and p values against the tex.
+  `results/followup-mature-block1-residual-dispersion.csv` (Panel B1
+  naive CD4 slopes for the primary, reweighted, unadjusted, and rarefied
+  arms, and the per-type verdict counts for the dispersion bars; the
+  script asserts the primary slope and q and the 0 of 13 / 1 of 16
+  counts). The debiased CD4 slope (+0.000313, Bayesian interval
+  0.000132 to 0.000492, direction probability 0.9997) and the
+  gene-coordination verdict counts (Gao 0 prove, 6 do not prove, 7
+  inconclusive; Yazar 0 prove, 6 do not prove, 10 inconclusive, 12
+  untestable) are from the tex disorder subsection and are hard-coded in
+  the script with that citation.
+- Panels: (A) Whole-profile drift forest, SD change per tenth of
+  lifespan, 11 rows (mouse and human overall; 4 mouse organs; 5 human
+  depth models). (B1) Naive CD4 residual dispersion, primary,
+  reweighted, debiased (Bayesian interval), unadjusted, rarefied.
+  (B2) Verdict-count stacked bars: residual dispersion heart 0 of 13
+  and blood 1 of 16; gene coordination heart 0 of 13 and blood 0 of 28.
+- Note: the Bayesian mouse drift (+0.0389, region-of-practical-
+  equivalence probability 0.449) is a caption note only, not plotted:
+  it is a different interval type.
+
+### Caption (exact text)
+
+Whole-profile drift and disorder do not rise in general. (A)
+Whole-profile drift, measured as Hellinger distance from a mature
+reference (18-month mice; human donors aged 30 to 39). Slopes are
+standard deviations per tenth of lifespan, with 95 percent intervals.
+Mouse (14 mice) shows no significant slope and a wide interval, so absence is undecided;
+human (407 donors) shows no significant slope, and the interval excludes large drift but not a small effect. Mouse organs
+disagree in sign: lung and kidney fall, limb muscle and spleen rise.
+Human drift also depends on the depth model: the inverse-square-root
+model is nominally positive while the linear, quadratic, and spline
+models are slightly negative. (B) Disorder. Left: residual dispersion,
+how much single genes vary between cells after removing the average
+trend, in Yazar blood naive CD4 T cells, the one passing type. The
+primary slope is +0.00071 per decade; after removing finite-cell-count
+bias it is +0.00031 per decade (Bayesian interval, direction probability
+0.9997). About 56 percent of the raw signal is bias. Right: result
+counts. Residual dispersion passes in 0 of 13 heart types and 1 of 16
+blood cell types; gene coordination passes in 0 of 13 heart types and 0 of
+28 blood cell types. No general rise in disorder or coordination loss is
+supported.
+
+---
+
+## Figure 4. Agreement breaks as the comparison widens
+
+- File: `report/plos-one/figures-v3/fig4_hierarchy.pdf` (and .png)
 - Size: 7.2 x 8.5 in.
-- Plot script: `scripts/build_fig3_hierarchy.py`
+- Plot script: `scripts/build_fig3_hierarchy.py` (script name keeps the old figure number; it now writes fig4_hierarchy)
 - Results subsection: "Agreement breaks as the comparison widens: a
-  four-level hierarchy" (tex line 354).
+  four-level hierarchy" (tex line 388).
 - Source data: `results/followup-mature-hierarchy-level0.csv` (Panel A;
   the script aggregates per species and asserts the top-unit
   concentration shares against the tex: mouse 96.0 percent in 3
@@ -222,66 +280,8 @@ Level 3, across species. Genes and biological functions go in opposite
 directions more often than chance allows: pooled sign agreement 0.391
 against 0.5 expected by chance (28 matched mouse-human pairs), and
 19.7 percent of functions agree against 38.6 percent expected if mouse
-and human directions were independent (1,423 rows; formal verdicts 0
+and human directions were independent (1,423 rows; formal results 0
 agree, 1 disagree, 1,422 unclear).
-
----
-
-## Figure 4. Whole-profile drift and disorder do not rise in general
-
-- File: `report/plos-one/figures-v3/fig4_drift.pdf` (and .png)
-- Size: 7.2 x 9.0 in.
-- Plot script: `scripts/build_fig4_drift.py`
-- Results subsections: "No uniform transcriptional drift from mature to
-  old" (tex line 337) and "No general rise in disorder or coordination
-  loss" (tex line 399).
-- Source data: `results/followup-mature-drift-mouse.csv` (Panel A
-  overall, `variant == global`, `depth == full`, and per-organ,
-  `variant == per_tissue`, `depth == full`, both `linear_log_umi`) and
-  `results/followup-mature-drift-human.csv` (Panel A overall and the
-  depth-model strip, `variant == global`); the script asserts the
-  overall and organ slopes and p values against the tex.
-  `results/followup-mature-block1-residual-dispersion.csv` (Panel B1
-  naive CD4 slopes for the primary, reweighted, unadjusted, and rarefied
-  arms, and the per-type verdict counts for the dispersion bars; the
-  script asserts the primary slope and q and the 0 of 13 / 1 of 16
-  counts). The debiased CD4 slope (+0.000313, Bayesian interval
-  0.000132 to 0.000492, direction probability 0.9997) and the
-  gene-coordination verdict counts (Gao 0 prove, 6 do not prove, 7
-  inconclusive; Yazar 0 prove, 6 do not prove, 10 inconclusive, 12
-  untestable) are from the tex disorder subsection and are hard-coded in
-  the script with that citation.
-- Panels: (A) Whole-profile drift forest, SD change per tenth of
-  lifespan, 11 rows (mouse and human overall; 4 mouse organs; 5 human
-  depth models). (B1) Naive CD4 residual dispersion, primary,
-  reweighted, debiased (Bayesian interval), unadjusted, rarefied.
-  (B2) Verdict-count stacked bars: residual dispersion heart 0 of 13
-  and blood 1 of 16; gene coordination heart 0 of 13 and blood 0 of 28.
-- Note: the Bayesian mouse drift (+0.0389, region-of-practical-
-  equivalence probability 0.449) is a caption note only, not plotted:
-  it is a different interval type.
-
-### Caption (exact text)
-
-Whole-profile drift and disorder do not rise in general. (A)
-Whole-profile drift, measured as Hellinger distance from a mature
-reference (18-month mice; human donors aged 30 to 39). Slopes are
-standard deviations per tenth of lifespan, with 95 percent intervals.
-Mouse (14 mice) is null with a wide interval, so absence is undecided;
-human (407 donors) is null with a narrow interval. Mouse organs
-disagree in sign: lung and kidney fall, limb muscle and spleen rise.
-Human drift also depends on the depth model: the inverse-square-root
-model is nominally positive while the linear, quadratic, and spline
-models are slightly negative. (B) Disorder. Left: residual dispersion,
-how much single genes vary between cells after removing the average
-trend, in Yazar blood naive CD4 T cells, the one passing type. The
-primary slope is +0.00071 per decade; after removing finite-cell-count
-bias it is +0.00031 per decade (Bayesian interval, direction probability
-0.9997). About 56 percent of the raw signal is bias. Right: verdict
-counts. Residual dispersion passes in 0 of 13 heart types and 1 of 16
-blood types; gene coordination proves in 0 of 13 heart types and 0 of
-28 blood types. No general rise in disorder or coordination loss is
-supported.
 
 ---
 
