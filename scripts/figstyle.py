@@ -21,7 +21,7 @@ Rules: same serif everywhere, despined axes, generous whitespace between
 panels and between text and plot elements, panel labels large and clearly
 separated, 95 percent intervals on every slope, units on every axis,
 no clutter, no decoration. Text is sized for legibility at the final
-print width (7.2 in; Figure 5 is 9.0 in).
+print width (7.2 in; Figure 3 is 9.0 in).
 """
 import matplotlib
 matplotlib.use("Agg")

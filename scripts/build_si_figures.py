@@ -125,8 +125,8 @@ def build_s1():
     save(fig, "s1-p1m-multi-unit-support")
 
 
-# ---------------------------------------------------------------- S2
-def build_s2():
+# ---------------------------------------------------------------- S6
+def build_s6():
     mouse = rows("results/followup-mature-composition-mouse.csv")
     human = rows("results/followup-mature-composition-human.csv")
     pooled = rows("results/mature-all-species-composition.csv")
@@ -237,7 +237,7 @@ def build_s2():
     n_other_human = len(human) - n_human_pass
     assert (n_other_mouse, n_other_human) == (112, 274)
 
-    print("S2 highlighted rows (pooled 577-test family, 13 mammalian passes):")
+    print("S6 highlighted rows (pooled 577-test family, 13 mammalian passes):")
     for label, cell, cohort, organ, _expected, _exp_q, _exp_rank, species in targets:
         val, sp, qv = found[label]
         print(f"  {sp:5s} rank={numbers[label]:3d} | {organ:11s} | {cohort:18s} | {cell} | "
@@ -413,7 +413,7 @@ def build_s2():
             assert not kboxes[i][1].overlaps(kboxes[j][1]), (
                 f"Overlapping key texts: {kboxes[i][0]} vs {kboxes[j][0]}"
             )
-    save(fig, "s2-fraction-scan")
+    save(fig, "s6-fraction-scan")
 
 
 # ---------------------------------------------------------------- S3 (DROP)
@@ -652,7 +652,8 @@ def build_s5():
 
 
 
-def build_s6():
+# ---------------------------------------------------------------- S2
+def build_s2():
     def get(path, gene_set, role):
         for r in rows(path):
             if (r["is_stratified_global"] == "True" and r["metric"] == "mean_ectopic_count"
@@ -698,7 +699,7 @@ def build_s6():
             "Young-silent ectopic count: genes silent in young cells of the same type, matched by depth.\n"
             "Gao 103 donors, Yazar 919 donors.",
             transform=ax.transAxes, fontsize=10, va="top", ha="left")
-    save(fig, "s6-ectopic-e2")
+    save(fig, "s2-ectopic-e2")
 
 
 if __name__ == "__main__":

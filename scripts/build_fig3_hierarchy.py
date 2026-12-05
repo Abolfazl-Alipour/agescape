@@ -1,4 +1,4 @@
-"""Figure 4: agreement across comparison levels (Levels 0-3).
+"""Figure 2: agreement across comparison levels (Levels 0-3).
 
 Sources (all read from the repo):
   results/followup-mature-hierarchy-level0.csv
@@ -390,7 +390,7 @@ def main():
         frameon=False, fontsize=10)
 
     OUT.mkdir(parents=True, exist_ok=True)
-    pdf, png = save_fig(fig, OUT, "fig4_hierarchy")
+    pdf, png = save_fig(fig, OUT, "fig2_hierarchy")
     print(f"wrote {pdf}  {pdf.stat().st_size} bytes")
     print(f"wrote {png}  {png.stat().st_size} bytes")
 

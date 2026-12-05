@@ -1,4 +1,4 @@
-"""Figure 5: interneuron replication, redrawn in the serif journal style.
+"""Figure 3: interneuron replication, redrawn in the serif journal style.
 
 REBUILT (Nov 29, 2026) from the same source as figures-v2/fig4-interneuron.pdf
 (scripts/build_optimization_figures.py::fig4_interneuron): the design, data,
@@ -117,7 +117,7 @@ def main():
     fig.tight_layout()
     fig.subplots_adjust(top=0.88, hspace=0.45, wspace=0.30)
     OUT.mkdir(parents=True, exist_ok=True)
-    pdf, png = save_fig(fig, OUT, "fig5-interneuron")
+    pdf, png = save_fig(fig, OUT, "fig3_interneuron")
     print(f"wrote {pdf}  {pdf.stat().st_size} bytes")
     print(f"wrote {png}  {png.stat().st_size} bytes")
     print("ring counts: VIP 4, PVALB 8, SST 41, GABA 0 (asserted)")

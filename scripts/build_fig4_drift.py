@@ -1,4 +1,4 @@
-"""Figure 4: whole-profile drift and disorder do not rise in general.
+"""Figure 5: whole-profile drift and disorder do not rise in general.
 
 Sources (all read from the repo):
   results/followup-mature-drift-mouse.csv
@@ -270,7 +270,7 @@ def main():
              ha="center", fontsize=10.5, fontweight="bold", color=INK)
 
     OUT.mkdir(parents=True, exist_ok=True)
-    pdf, png = save_fig(fig, OUT, "fig3_drift")
+    pdf, png = save_fig(fig, OUT, "fig5_drift")
     print(f"wrote {pdf}  {pdf.stat().st_size} bytes")
     print(f"wrote {png}  {png.stat().st_size} bytes")
 

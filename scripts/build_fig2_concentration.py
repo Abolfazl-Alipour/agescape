@@ -1,4 +1,4 @@
-"""Figure 2: per-cell expression concentrates on fewer genes with age
+"""Figure 1: per-cell expression concentrates on fewer genes with age
 in heart and blood, but not in brain; microglia go the other way.
 
 Sources (all read from the repo):
@@ -250,7 +250,7 @@ def main():
              ha="center", fontsize=10.5, fontweight="bold", color=INK)
 
     OUT.mkdir(parents=True, exist_ok=True)
-    pdf, png = save_fig(fig, OUT, "fig2_concentration")
+    pdf, png = save_fig(fig, OUT, "fig1_concentration")
     print(f"wrote {pdf}  {pdf.stat().st_size} bytes")
     print(f"wrote {png}  {png.stat().st_size} bytes")
 

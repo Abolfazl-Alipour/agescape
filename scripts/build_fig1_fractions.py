@@ -1,4 +1,4 @@
-"""Figure 1: cell-type fractions shift in specific types, mature to old.
+"""Figure 4: cell-type fractions shift in specific types, mature to old.
 
 Sources (all read from the repo):
   results/mature-all-species-composition.csv
@@ -268,7 +268,7 @@ def main():
              ha="center", fontsize=9.5, color=GREY)
 
     OUT.mkdir(parents=True, exist_ok=True)
-    pdf, png = save_fig(fig, OUT, "fig1_fractions")
+    pdf, png = save_fig(fig, OUT, "fig4_fractions")
     print(f"wrote {pdf}  {pdf.stat().st_size} bytes")
     print(f"wrote {png}  {png.stat().st_size} bytes")
     print("headline rows: 3 mammalian + 20 fly + 1 worm = 24")
