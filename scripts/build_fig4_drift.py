@@ -15,6 +15,17 @@ Sources (all read from the repo):
 
 The Bayesian mouse drift (+0.0389, region probability 0.449) is a caption
 note only, not plotted: it is a different interval type.
+
+Self-containment (Dec 5, 2026): every forest row prints its slope with
+its 95 percent interval and its p value as text. The human depth-model
+strip includes the plain linear row (linear_log_umi, slope -0.0071,
+p 0.61), which the data supports and which is the same model as the
+overall human row above it; the earlier art showed the combined linear
+plus inverse-square-root row instead and left the plain linear row out.
+Panel A names the mature references (18-month mice; human donors aged
+30 to 39) and the overall verdicts (mouse undecided, human
+non-detection). Panel B1 prints the naive CD4 slopes with intervals
+and the 56 percent bias share; panel B2 prints the verdict counts.
 """
 import sys
 from pathlib import Path
@@ -79,13 +90,28 @@ def load_drift():
     assert abs(out["human_overall"]["p"] - 0.611) < 0.01
     for adj, key in [("unadjusted", "h_unadj"),
                      ("inv_sqrt_umi", "h_inv_sqrt"),
+                     ("linear_log_umi", "h_lin"),
                      ("linear_plus_inv_sqrt", "h_lin_inv"),
                      ("quadratic_log_umi", "h_quad"),
                      ("spline_log_umi", "h_spline")]:
         out[key] = drift_row(hg[hg["adjustment"] == adj])
+    # The plain linear row is the same model as the overall human row:
+    # it must match it exactly, and it is plotted in the depth-model
+    # strip as well as in the overall group above it.
+    assert out["h_lin"] == out["human_overall"], out["h_lin"]
     assert abs(out["h_inv_sqrt"]["slope"] - 0.0302) < 0.001
     assert abs(out["h_inv_sqrt"]["p"] - 0.049) < 0.005
     return out
+
+
+def _fmt_p(p):
+    return f"p {p:.2g}" if p >= 0.001 else f"p {p:.1e}"
+
+
+def _slope_label(d):
+    """Slope with its 95 percent interval, printed as text on the row."""
+    return (f"slope {d['slope']:+.3f} "
+            f"[{d['lo']:+.3f}, {d['hi']:+.3f}]")
 
 
 def load_dispersion():
@@ -137,18 +163,21 @@ def main():
     # Group 1: overall (mouse + human). Group 2: mouse organs.
     # Group 3: human, by depth model.
     gsA = GridSpecFromSubplotSpec(3, 1, subplot_spec=gs[0, 0],
-                                  height_ratios=[2, 4, 5], hspace=0.6)
+                                  height_ratios=[2, 4, 6], hspace=0.6)
     axA1 = fig.add_subplot(gsA[0, 0])
     forest(axA1,
-           ["Mouse, all tissues (depth-adjusted)",
-            "Human, all tissues (depth-adjusted)"],
+           ["Mouse, all tissues (linear depth model)",
+            "Human, all tissues (linear depth model)"],
            [dr["mouse_overall"]["slope"], dr["human_overall"]["slope"]],
            [dr["mouse_overall"]["lo"], dr["human_overall"]["lo"]],
            [dr["mouse_overall"]["hi"], dr["human_overall"]["hi"]],
            [GREY, GREY],
-           qlabels=["p 0.82  (n = 14 mice)  inconclusive: wide interval",
-                    "p 0.61  (n = 407 donors)  non-detection with adequate "
-                    "precision"],
+           qlabels=[f"{_slope_label(dr['mouse_overall'])}\n"
+                    f"{_fmt_p(dr['mouse_overall']['p'])} (n = 14 mice), "
+                    "verdict: undecided",
+                    f"{_slope_label(dr['human_overall'])}\n"
+                    f"{_fmt_p(dr['human_overall']['p'])} (n = 407 donors), "
+                    "verdict: non-detection"],
            xlim=(-0.55, 1.05), xlabel="",
            opens=[True, True])
     axA1.set_title("A  Whole-profile drift: no significant slope in either species",
@@ -163,30 +192,36 @@ def main():
            [o[1]["lo"] for o in organs], [o[1]["hi"] for o in organs],
            [(VERMILION if o[1]["slope"] > 0 else BLUE) if o[1]["p"] < 0.05
             else GREY for o in organs],
-           qlabels=[f"p {o[1]['p']:.2g}  (n = {o[1]['n']})" for o in organs],
+           qlabels=[f"{_slope_label(o[1])}, {_fmt_p(o[1]['p'])} "
+                    f"(n = {o[1]['n']})" for o in organs],
            xlim=(-0.55, 1.05), xlabel="",
            opens=[o[1]["p"] >= 0.05 for o in organs])
     axA2.set_title("Mouse organs (disagree in sign)", loc="left", fontsize=12)
     style_ax(axA2)
     axA2.tick_params(labelbottom=False)
     axA3 = fig.add_subplot(gsA[2, 0])
-    models = [("Human, unadjusted", dr["h_unadj"]),
-              ("Human, inverse-square-root depth", dr["h_inv_sqrt"]),
-              ("Human, linear + inverse-square-root", dr["h_lin_inv"]),
-              ("Human, quadratic depth", dr["h_quad"]),
-              ("Human, spline depth", dr["h_spline"])]
+    models = [("Human, unadjusted", dr["h_unadj"], ""),
+              ("Human, inverse-square-root depth", dr["h_inv_sqrt"],
+               "  nominally positive"),
+              ("Human, linear depth (same as overall row above)",
+               dr["h_lin"], ""),
+              ("Human, linear + inverse-square-root", dr["h_lin_inv"], ""),
+              ("Human, quadratic depth", dr["h_quad"], ""),
+              ("Human, spline depth", dr["h_spline"], "")]
     forest(axA3, [m[0] for m in models],
            [m[1]["slope"] for m in models],
            [m[1]["lo"] for m in models], [m[1]["hi"] for m in models],
            [(VERMILION if m[1]["slope"] > 0 else BLUE) if m[1]["p"] < 0.05
             else GREY for m in models],
-           qlabels=["p 0.082", "p 0.049  nominally positive", "p 0.57",
-                    "p 0.64", "p 0.64"],
+           qlabels=[f"{_slope_label(m[1])}, {_fmt_p(m[1]['p'])}"
+                    f" (n = {m[1]['n']}){m[2]}" for m in models],
            xlim=(-0.55, 1.05),
-           xlabel="Whole-profile drift, SD change per tenth of lifespan "
-                  "(Hellinger distance from a mature reference)",
+           xlabel="Whole-profile drift, SD change per tenth of lifespan\n"
+                  "(Hellinger distance from a mature reference: 18-month mice; "
+                  "human donors aged 30 to 39)",
            opens=[m[1]["p"] >= 0.05 for m in models])
-    axA3.set_title("Human, by depth model", loc="left", fontsize=12)
+    axA3.set_title("Human, by depth model (all 407 donors)", loc="left",
+                   fontsize=12)
     style_ax(axA3)
 
     # --- Panel B: disorder ----------------------------------------------
@@ -199,13 +234,24 @@ def main():
     # interval (direction probability 0.9997); the "56 percent is bias"
     # note is in the caption.
     axB1 = fig.add_subplot(gsB[0, 0])
+    # Row labels carry the slope and interval on a second line: the
+    # panel is too narrow for slope text on the right, where it would
+    # run into the B2 row labels. The debiased interval is the 95%
+    # equal-tailed Bayesian interval (results file ci_type).
+    def _cd4_label(d):
+        return (f"+{d['slope']:.5f} "
+                f"[{d['lo']:+.5f}, {d['hi']:+.5f}]")
     b1 = [
-        ("Primary", cd4["primary"], "p 5.2e-08"),
-        ("Reweighted", cd4["reweighted"], "p 1.2e-06"),
-        ("Debiased (Bayes interval)", {**DEBIASED, "p": None, "n": 777},
-         "prob 0.9997"),
-        ("Unadjusted", cd4["unadjusted"], "p 0.81"),
-        ("Rarefied", cd4["rarefied"], "p 0.80"),
+        ("Primary\n" + _cd4_label(cd4["primary"]), cd4["primary"],
+         f"{_fmt_p(cd4['primary']['p'])}, q {cd4['primary']['q']:.2g}"),
+        ("Reweighted\n" + _cd4_label(cd4["reweighted"]),
+         cd4["reweighted"], _fmt_p(cd4["reweighted"]["p"])),
+        ("Debiased (Bayes interval)\n" + _cd4_label(DEBIASED),
+         {**DEBIASED, "p": None, "n": 777}, "prob 0.9997"),
+        ("Unadjusted\n" + _cd4_label(cd4["unadjusted"]),
+         cd4["unadjusted"], _fmt_p(cd4["unadjusted"]["p"])),
+        ("Rarefied\n" + _cd4_label(cd4["rarefied"]),
+         cd4["rarefied"], _fmt_p(cd4["rarefied"]["p"])),
     ]
     forest(axB1, [r[0] for r in b1],
            [r[1]["slope"] for r in b1],
@@ -213,8 +259,11 @@ def main():
            [VERMILION, VERMILION, VERMILION, GREY, GREY],
            qlabels=[r[2] for r in b1],
            xlim=(-0.0007, 0.0016),
-           xlabel="Residual dispersion slope\nper decade (raw units)",
-           opens=[False, False, False, True, True], qlabel_x=0.00115)
+           xlabel="Residual dispersion slope per decade (raw units)\n"
+                  "56% of the primary slope is finite-cell-count bias "
+                  "(66.4% full range)",
+           opens=[False, False, False, True, True], qlabel_x=0.00115,
+           labelsize=9.5, qsize=9.5)
     axB1.set_title("B1  Naive CD4 T cells, Yazar blood", loc="left",
                    fontsize=12)
     style_ax(axB1)
@@ -222,10 +271,10 @@ def main():
     # B2: verdict-count stacked bars.
     axB2 = fig.add_subplot(gsB[0, 1])
     bars = [
-        ("Dispersion, heart", disp["gao"]),
-        ("Dispersion, blood", disp["yazar"]),
-        ("Coordination, heart", COORD["gao"]),
-        ("Coordination, blood", COORD["yazar"]),
+        ("Dispersion, Gao heart", disp["gao"]),
+        ("Dispersion, Yazar blood", disp["yazar"]),
+        ("Coordination, Gao heart", COORD["gao"]),
+        ("Coordination, Yazar blood", COORD["yazar"]),
     ]
     segs = [("prove", "Supported", GREEN),
             ("not_prove", "Non-detection\n(adequate precision)", GREY),
@@ -265,7 +314,7 @@ def main():
                 loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=2,
                 frameon=False, fontsize=9.5)
     fig.text(0.5, 0.35,
-             "B  Disorder: one passing type (naive CD4 T cells);\n"
+             "B  Disorder: one passing type (naive CD4 T cells, n = 777 donors);\n"
              "gene coordination is inconclusive in both datasets.",
              ha="center", fontsize=10.5, fontweight="bold", color=INK)
 

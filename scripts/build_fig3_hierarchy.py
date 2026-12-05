@@ -19,6 +19,18 @@ Sources (all read from the repo):
       from the reports; the old values are kept as assertions there)
   report/plos-one/final-plos-one.tex, hierarchy subsection (lines 354-368)
 
+Self-containment (Dec 5, 2026): every panel prints its key numbers
+as text. Panel A prints the concentration shares (mouse 96 percent
+in 3 limb-muscle units, human 50 percent in 3 MSSM brain units, worm
+98 percent in embryonic and germline cells) and the per-species
+sample sizes. Panels B and C print the observed and null
+correlations, the p values, and the pair, unit, and donor or pool
+counts. Panel D prints the floored gene agreement (0.391, 27 matched
+pairs, 294 pair-gene rows) and names the unfloored value (0.388, 28
+pairs, 299 rows) so the caption pair count (28) is not confused with
+the floored count (27). MSSM is Mount Sinai School of Medicine.
+FDR is false discovery rate.
+
 A unit is one cell type in one tissue or cohort, one separate test.
 """
 import sys
@@ -124,6 +136,9 @@ def load_level3():
         "gene_agree": pooled["floored"],
         "gene_agree_unfloored": pooled["unfloored"],
         "gene_chance": 0.5, "n_pairs": n_pairs["unfloored"],
+        "n_pairs_floored": n_pairs["floored"],
+        "n_rows_floored": n_rows["floored"],
+        "n_rows_unfloored": n_rows["unfloored"],
         "func_agree": n_agree_rows / n_funcs, "func_expected": expected,
         "n_funcs": n_funcs, "n_agree": n_agree, "n_disagree": n_disagree,
         "n_unclear": n_unclear, "n_agree_rows": n_agree_rows,
@@ -187,61 +202,108 @@ def load_levels12():
                      "followup-mature-concordance-figure-data.csv")
     l2 = pd.read_csv(REPO / "results" /
                      "followup-mature-hierarchy-level2.csv")
+    # Level 1 entries are dicts: observed and null correlations, p,
+    # pair count (None where the source gives none), unit count,
+    # donor or pool count, and the null 95 percent interval where the
+    # concordance file carries one (mouse and human only).
     l1 = {}
     for _, r in cd.iterrows():
         scope = str(r["species_scope"])
         if scope == "Mouse, within tissue":
-            l1["Mouse"] = (float(r["observed"]), float(r["null_mean"]),
-                           float(r["p_value"]))
+            l1["Mouse"] = {"obs": float(r["observed"]),
+                           "null": float(r["null_mean"]),
+                           "p": float(r["p_value"]),
+                           "n_pairs": None, "n_units": 59,
+                           "n_donors": 14,
+                           "null_ci": (float(r["null_ci95_low"]),
+                                       float(r["null_ci95_high"]))}
         elif scope == "Human, within cohort":
-            l1["Human"] = (float(r["observed"]), float(r["null_mean"]),
-                           float(r["p_value"]))
+            l1["Human"] = {"obs": float(r["observed"]),
+                           "null": float(r["null_mean"]),
+                           "p": float(r["p_value"]),
+                           "n_pairs": None, "n_units": 127,
+                           "n_donors": 416,
+                           "null_ci": (float(r["null_ci95_low"]),
+                                       float(r["null_ci95_high"]))}
     lvl2 = {}
     for _, r in l2.iterrows():
         if r["species"] == "Mouse" and r["scope"] == "cross_tissue":
-            lvl2["Mouse"] = (float(r["observed_mean_pearson"]),
-                             float(r["joint_null_mean"]),
-                             float(r["joint_p_greater"]),
-                             int(r["n_pairs"]))
+            lvl2["Mouse"] = {"obs": float(r["observed_mean_pearson"]),
+                             "null": float(r["joint_null_mean"]),
+                             "p": float(r["joint_p_greater"]),
+                             "n_pairs": int(r["n_pairs"]),
+                             "n_units": int(r["n_units"]),
+                             "n_donors": int(r["n_donors_or_pools"])}
         if r["species"] == "Human" and r["scope"] == "cross_cohort":
-            lvl2["Human"] = (float(r["observed_mean_pearson"]),
-                             float(r["joint_null_mean"]),
-                             float(r["joint_p_greater"]),
-                             int(r["n_pairs"]))
+            lvl2["Human"] = {"obs": float(r["observed_mean_pearson"]),
+                             "null": float(r["joint_null_mean"]),
+                             "p": float(r["joint_p_greater"]),
+                             "n_pairs": int(r["n_pairs"]),
+                             "n_units": int(r["n_units"]),
+                             "n_donors": int(r["n_donors_or_pools"])}
         if r["species"] == "Fruit fly" and r["scope"] == "cross_stratum_head_body":
-            lvl2["Fly"] = (float(r["observed_mean_pearson"]),
-                           float(r["joint_null_mean"]),
-                           float(r["joint_p_greater"]),
-                           int(r["n_pairs"]))
+            lvl2["Fly"] = {"obs": float(r["observed_mean_pearson"]),
+                           "null": float(r["joint_null_mean"]),
+                           "p": float(r["joint_p_greater"]),
+                           "n_pairs": int(r["n_pairs"]),
+                           "n_units": int(r["n_units"]),
+                           "n_donors": int(r["n_donors_or_pools"])}
         if r["species"] == "C. elegans" and r["scope"] == "single_stratum_level1_is_level2":
             # Worm has a single stratum, so Level 1 is Level 2.
-            l1["Worm"] = (float(r["observed_mean_pearson"]),
-                          float(r["joint_null_mean"]),
-                          float(r["joint_p_greater"]))
+            l1["Worm"] = {"obs": float(r["observed_mean_pearson"]),
+                          "null": float(r["joint_null_mean"]),
+                          "p": float(r["joint_p_greater"]),
+                          "n_pairs": int(r["n_pairs"]),
+                          "n_units": int(r["n_units"]),
+                          "n_donors": int(r["n_donors_or_pools"]),
+                          "null_ci": None}
     # Fly Level 1 is not in either CSV; it is in the hierarchy report
     # (reports/followup-mature-concordance-hierarchy.md, line 111).
     obs, null, p, n_units, n_pools = L1_EXTRA["Fly"]
-    l1["Fly"] = (obs, null, p)
-    # Assert the CSV rows against the tex.
-    assert abs(l1["Mouse"][0] - 0.2105) < 1e-4 and abs(l1["Mouse"][2] - 0.0220) < 1e-3
-    assert abs(l1["Human"][0] - 0.1793) < 1e-4 and abs(l1["Human"][2] - 0.8152) < 1e-3
-    assert abs(l1["Worm"][0] - 0.3621) < 1e-4 and abs(l1["Worm"][2] - 0.0120) < 1e-3
-    assert abs(lvl2["Mouse"][0] - 0.0604) < 1e-4 and abs(lvl2["Mouse"][2] - 0.1029) < 1e-3
-    assert abs(lvl2["Human"][0] - 0.0139) < 1e-4 and abs(lvl2["Human"][2] - 0.0729) < 1e-3
-    assert abs(lvl2["Fly"][0] - 0.0867) < 1e-4 and abs(lvl2["Fly"][2] - 0.0020) < 1e-3
+    l1["Fly"] = {"obs": obs, "null": null, "p": p, "n_pairs": None,
+                 "n_units": n_units, "n_donors": n_pools, "null_ci": None}
+    # Assert the CSV rows against the tex and the hierarchy report.
+    assert abs(l1["Mouse"]["obs"] - 0.2105) < 1e-4 and abs(l1["Mouse"]["p"] - 0.0220) < 1e-3
+    assert abs(l1["Human"]["obs"] - 0.1793) < 1e-4 and abs(l1["Human"]["p"] - 0.8152) < 1e-3
+    assert abs(l1["Worm"]["obs"] - 0.3621) < 1e-4 and abs(l1["Worm"]["p"] - 0.0120) < 1e-3
+    assert abs(lvl2["Mouse"]["obs"] - 0.0604) < 1e-4 and abs(lvl2["Mouse"]["p"] - 0.1029) < 1e-3
+    assert abs(lvl2["Human"]["obs"] - 0.0139) < 1e-4 and abs(lvl2["Human"]["p"] - 0.0729) < 1e-3
+    assert abs(lvl2["Fly"]["obs"] - 0.0867) < 1e-4 and abs(lvl2["Fly"]["p"] - 0.0020) < 1e-3
+    # Sample sizes, from the level2 file and the hierarchy report
+    # (lines 108 to 112, 138 to 144): mouse 14 mice, human 416 donors,
+    # fly 72 pools, worm 9 pools.
+    assert lvl2["Mouse"]["n_pairs"] == 1451
+    assert lvl2["Mouse"]["n_units"] == 59 and lvl2["Mouse"]["n_donors"] == 14
+    assert lvl2["Human"]["n_pairs"] == 6675
+    assert lvl2["Human"]["n_units"] == 127 and lvl2["Human"]["n_donors"] == 416
+    assert lvl2["Fly"]["n_pairs"] == 2016
+    assert lvl2["Fly"]["n_units"] == 92 and lvl2["Fly"]["n_donors"] == 72
+    assert l1["Worm"]["n_pairs"] == 45
+    assert l1["Worm"]["n_units"] == 10 and l1["Worm"]["n_donors"] == 9
+    assert l1["Mouse"]["n_units"] == 59 and l1["Mouse"]["n_donors"] == 14
+    assert l1["Human"]["n_units"] == 127 and l1["Human"]["n_donors"] == 416
+    assert l1["Fly"]["n_units"] == 99 and l1["Fly"]["n_donors"] == 72
+    assert abs(l1["Mouse"]["null_ci"][0] - 0.101241) < 1e-6
+    assert abs(l1["Mouse"]["null_ci"][1] - 0.205516) < 1e-6
+    assert abs(l1["Human"]["null_ci"][0] - 0.153770) < 1e-6
+    assert abs(l1["Human"]["null_ci"][1] - 0.286118) < 1e-6
     return l1, lvl2
 
 
 def obs_null_panel(ax, data, order, title, xmax, qlabel_x=None,
-                   title_size=13):
+                   title_size=13, footnote=None):
     """Observed (filled, species colour) vs null mean (open grey circle).
     No per-panel legend: one figure-level legend sits at the bottom.
     `qlabel_x` places the p/verdict labels just right of the longest
     data point instead of at the panel edge, so they do not spill into
-    the neighbouring panel."""
+    the neighbouring panel. Each row prints its observed and null
+    correlations on one line and its p value and verdict on the next.
+    `footnote` is a small sample-size note printed under the x label.
+    """
     y = np.arange(len(order) - 1, -1, -1, dtype=float)
     for yi, sp in zip(y, order):
-        obs, null, p = data[sp][:3]
+        d = data[sp]
+        obs, null, p = d["obs"], d["null"], d["p"]
         c = SPECIES_COLOR[sp]
         ax.plot([null, obs], [yi, yi], color=GREY, linewidth=1.2, zorder=1)
         ax.plot([null], [yi], marker="o", markersize=6, color=GREY,
@@ -251,14 +313,18 @@ def obs_null_panel(ax, data, order, title, xmax, qlabel_x=None,
         verdict = "agreement" if p < 0.05 else "null"
         vc = GREEN if p < 0.05 else GREY
         xq = qlabel_x if qlabel_x is not None else xmax
-        ax.text(xq, yi, f"p {p:.3g} ({verdict})", va="center", ha="left",
+        ax.text(xq, yi, f"obs {obs:.3f}, null {null:.3f}\n"
+                f"p {p:.3g} ({verdict})", va="center", ha="left",
                 fontsize=9.5, color=vc, fontweight="bold")
     ax.set_yticks(y)
     ax.set_yticklabels(order, fontsize=10.5)
     ax.set_xlim(0, xmax)
-    ax.set_xlabel("Mean correlation of per-gene age slopes")
+    ax.set_xlabel("Mean Pearson correlation of per-gene age slopes")
     ax.set_title(title, loc="left", fontsize=title_size)
     style_ax(ax)
+    if footnote is not None:
+        ax.text(0, -0.44, footnote, transform=ax.transAxes, ha="left",
+                va="top", fontsize=8.5, color=INK)
 
 
 def main():
@@ -266,16 +332,17 @@ def main():
     l1, l2 = load_levels12()
     l3 = load_level3()
 
-    fig = plt.figure(figsize=(7.2, 8.5))
-    gs = GridSpec(2, 2, hspace=0.85, wspace=0.55, figure=fig)
-    fig.subplots_adjust(bottom=0.16)
+    fig = plt.figure(figsize=(7.2, 9.2))
+    gs = GridSpec(2, 2, hspace=1.05, wspace=0.55, figure=fig)
+    fig.subplots_adjust(bottom=0.13, top=0.93)
     fig.suptitle("How agreement changes as the comparison widens",
                  fontsize=14, fontweight="bold", y=0.995)
 
     # --- A: Level 0, share of units with at least one significant gene --
     # The count text goes inside wide bars (white) and outside narrow
-    # ones, so nothing is clipped. The top-unit concentration detail
-    # (mouse 96% in 3 limb-muscle units, and so on) is in the caption.
+    # ones, so nothing is clipped. The top-unit concentration shares
+    # are printed in the footnote under the panel, not left to the
+    # caption alone.
     axA = fig.add_subplot(gs[0, 0])
     order0 = ["Mouse", "Human", "Fly", "Worm"]
     key = {"Mouse": "Mouse", "Human": "Human", "Fly": "Fruit fly",
@@ -296,24 +363,42 @@ def main():
     axA.set_yticklabels(order0, fontsize=10.5)
     axA.set_xlim(0, 100)
     axA.set_xlabel("Units with at least one significant gene (%)")
-    axA.set_title("A  Level 0: signal in single types", loc="left", fontsize=13)
+    axA.set_title("A  Level 0: broad only in fly",
+                  loc="left", fontsize=13)
     style_ax(axA, xgrid=False)
     axA.xaxis.grid(True, color="#E5E5E5", linewidth=0.7)
+    axA.text(0, -0.44,
+             "96% of mouse genes in 3 limb-muscle units;\n"
+             "50% of human genes in 3 MSSM brain units;\n"
+             "98% of worm genes in embryonic and germline cells;\n"
+             "fly broad (87 of 99 units). Significant = at least one gene\n"
+             "at false-discovery-rate (FDR) q below 0.05.\n"
+             "Mouse 14 mice; human 416 donors; fly 72 pools; worm 9 pools.",
+             transform=axA.transAxes, ha="left", va="top", fontsize=8.5,
+             color=INK)
 
     # --- B: Level 1, within one tissue/cohort ----------------------------
     axB = fig.add_subplot(gs[0, 1])
     obs_null_panel(axB, l1, ["Mouse", "Human", "Fly", "Worm"],
-                   "B  Level 1: within-tissue agreement", xmax=0.62,
-                   qlabel_x=0.40)
+                   "B  Level 1: agreement, not in human",
+                   xmax=0.62, qlabel_x=0.40,
+                   footnote="Mouse 59 units, 14 mice; human 127 units, 416 donors;\n"
+                            "fly 99 units, 72 pools; worm 45 pairs, 10 units, 9 pools.\n"
+                            "Null 95% intervals: mouse 0.101 to 0.206;\n"
+                            "human 0.154 to 0.286 (none in sources for fly or worm).")
 
     # --- C: Level 2, across tissues/cohorts of one species ---------------
-    # The worm single-stratum note is in the caption, not in the figure.
-    # The p labels sit just right of the longest data point (0.10), not
-    # at the panel edge, so they do not spill into panel D.
+    # The worm single-stratum note is printed under the panel, not
+    # left to the caption. The p labels sit just right of the longest
+    # data point (0.10), not at the panel edge, so they do not spill
+    # into panel D.
     axC = fig.add_subplot(gs[1, 0])
     obs_null_panel(axC, l2, ["Mouse", "Human", "Fly"],
-                   "C  Level 2: across tissues", xmax=0.22,
-                   qlabel_x=0.10)
+                   "C  Level 2: only fly agrees",
+                   xmax=0.22, qlabel_x=0.10,
+                   footnote="Mouse 1,451 pairs, 59 units, 14 mice; human 6,675 pairs,\n"
+                            "127 units, 416 donors; fly 2,016 pairs, 92 units, 72 pools.\n"
+                            "Worm has a single stratum, so its Level 1 result is its Level 2 result.")
 
     # --- D: Level 3, across species: below chance ------------------------
     # The gold dashed line is the chance level; it is named in the panel
@@ -330,17 +415,26 @@ def main():
     # verdicts, and a title here collided with the row above it.
     gsD = GridSpecFromSubplotSpec(2, 2, subplot_spec=gs[1, 1],
                                   height_ratios=[1, 0.9], hspace=1.6,
-                                  wspace=0.8, width_ratios=[1, 1.3])
+                                  wspace=1.1, width_ratios=[1, 1.3])
     axD1 = fig.add_subplot(gsD[0, 0])
     axD1.barh(0, l3["gene_agree"], height=0.5, color=VERMILION, zorder=2)
     axD1.axvline(l3["gene_chance"], color=GOLD, linewidth=1.4,
                  linestyle="--", zorder=3)
     axD1.text(l3["gene_agree"] / 2, 0, f"{l3['gene_agree']:.3f}", fontsize=10,
               ha="center", va="center", color="white", fontweight="bold")
+    axD1.text(l3["gene_chance"], 0, "chance 0.5", fontsize=8.5,
+              color=GOLD, ha="center", va="center", rotation=90,
+              bbox=dict(facecolor="white", edgecolor="none", pad=1))
     axD1.set_yticks([])
     axD1.set_xlim(0, 0.62)
+    # The plotted value is the floored agreement: 27 matched pairs over
+    # 294 pair-gene rows. The caption pair count (28) is the unfloored
+    # count, named on the third line so the two are not confused.
     axD1.set_xlabel("Sign agreement\n"
-                    f"({l3['n_pairs']} matched pairs)")
+                    f"{l3['n_pairs_floored']} pairs floored, "
+                    f"{l3['n_rows_floored']} rows\n"
+                    f"unfloored {l3['gene_agree_unfloored']:.3f}, "
+                    f"{l3['n_pairs']} pairs", fontsize=8.5)
     axD1.set_title("Genes", loc="left", fontsize=11.5)
     style_ax(axD1, xgrid=False)
     axD2 = fig.add_subplot(gsD[0, 1])
@@ -350,10 +444,14 @@ def main():
     axD2.text(100 * l3["func_agree"] / 2, 0,
               f"{100 * l3['func_agree']:.1f}%", fontsize=9,
               ha="center", va="center", color="white", fontweight="bold")
+    axD2.text(100 * l3["func_expected"], 0, "expected 38.6%",
+              fontsize=8.5, color=GOLD, ha="center", va="center", rotation=90,
+              bbox=dict(facecolor="white", edgecolor="none", pad=1))
     axD2.set_yticks([])
     axD2.set_xlim(0, 50)
     axD2.set_xlabel("Functions agreeing (%)\n"
-                    f"({l3['n_funcs']:,} rows)")
+                    f"{l3['n_funcs']:,} rows, {l3['n_agree_rows']} agree",
+                    fontsize=8.5)
     axD2.set_title("Functions", loc="left", fontsize=11.5)
     style_ax(axD2, xgrid=False)
     axD3 = fig.add_subplot(gsD[1, :])
@@ -374,7 +472,7 @@ def main():
                     f"{l3['n_disagree']} disagree, {l3['n_unclear']:,} "
                     "unclear")
     style_ax(axD3, xgrid=False)
-    fig.text(0.75, 0.46,
+    fig.text(0.75, 0.435,
              "D  Level 3: across species, below chance\n"
              "(gold line = chance 0.5 for genes, expected "
              f"{100 * l3['func_expected']:.1f}% for functions)",

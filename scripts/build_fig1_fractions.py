@@ -17,6 +17,14 @@ The mouse limb muscle macrophage row is NOT shown: it was removed as a
 subtissue processing-batch artifact by a parallel job (Nov 29, 2026).
 It passes the scan (q 0.012) and propeller, so its absence is a removal,
 not a check failure; the Results note carries the reason.
+
+Self-containment (Dec 5, 2026): every forest row prints its slope with
+its 95 percent interval and its scan q as text. Panel A spells out
+CLR (centered log ratio) and notes the 577-test joint correction.
+Panel B spells out AFCA (Aging Fly Cell Atlas). The footer states the
+577-test family and the 39-pass count, names propeller as a different
+test rather than a strict confirmation, and states why the macrophage
+row is absent.
 """
 import sys
 from pathlib import Path
@@ -141,7 +149,8 @@ def forest_group(ax, rows, title, show_xlabel=False, title_pad=6,
     forest(ax, labels,
            [d["slope"] for d in rows],
            [d["lo"] for d in rows], [d["hi"] for d in rows],
-           colors, qlabels=[f"q {d['q']:.2g}" for d in rows],
+           colors, qlabels=[f"q {d['q']:.2g}, slope {d['slope']:+.3f}/day"
+                            for d in rows],
            labelsize=9.0, qsize=8.5,
            xlim=xlim if xlim is not None else B_XLIM,
            xlabel=xlabel if xlabel is not None else
@@ -154,6 +163,15 @@ def forest_group(ax, rows, title, show_xlabel=False, title_pad=6,
 
 def main():
     comp, prop_info = load()
+    # The absent macrophage row, cited in the footer: verify its q
+    # values from the data rather than trusting the hard-coded text.
+    macro = comp[(comp["species"] == "Mouse") &
+                 (comp["organ"] == "Limb_Muscle") &
+                 (comp["cell_type"] == "macrophage")]
+    assert len(macro) == 1, macro
+    macro = row_data(macro.iloc[0], prop_info)
+    assert abs(macro["q"] - 0.0124) < 0.001, macro
+    assert abs(macro["prop_q"] - 0.0486) < 0.002, macro
     # --- Panel A: the 3 mammalian (human brain) rows -------------------
     mam = comp[(comp["cohort"] == "MSSM_DLPFC") &
                (comp["cell_type"].isin(MAMMALIAN))].copy()
@@ -215,11 +233,16 @@ def main():
            [d["slope"] for d in mam_rows],
            [d["lo"] for d in mam_rows], [d["hi"] for d in mam_rows],
            [dir_c(d) for d in mam_rows],
-           qlabels=[f"q {d['q']:.2g}" for d in mam_rows],
+           qlabels=[f"slope {d['slope']:+.3f} "
+                    f"(95% CI {d['lo']:+.3f} to {d['hi']:+.3f}), "
+                    f"q {d['q']:.2g}" for d in mam_rows],
            labelsize=10.0, qsize=9.0,
            xlim=(-0.022, 0.038),
-           xlabel="CLR slope per year (log share of cells in the organ)")
-    axA.set_title("A  Human brain, Mount Sinai brain samples, 209 donors",
+           xlabel="Centered log-ratio (CLR) slope per year "
+                  "(log share of cells in the organ)\n"
+                  "q from one joint correction across 577 fractions")
+    axA.set_title("A  Human brain, Mount Sinai School of Medicine (MSSM), "
+                  "209 donors",
                   loc="left", fontsize=13)
     style_ax(axA)
 
@@ -227,8 +250,8 @@ def main():
     gsB = GridSpecFromSubplotSpec(3, 1, subplot_spec=gs[1, 0],
                                   height_ratios=[11, 9, 1], hspace=0.25)
     axBh = fig.add_subplot(gsB[0, 0])
-    forest_group(axBh, head, "B  Fruit fly head, Aging Fly Cell Atlas, "
-                 "36 pools (11 rows)")
+    forest_group(axBh, head, "B  Fruit fly head, Aging Fly Cell Atlas "
+                 "(AFCA), 36 pools (11 rows)")
     axBb = fig.add_subplot(gsB[1, 0])
     forest_group(axBb, body, "Fly body, 36 pools (9 rows)")
     axBw = fig.add_subplot(gsB[2, 0])
@@ -263,8 +286,11 @@ def main():
                  fontsize=9, color=INK)
     fig.text(0.5, 0.01,
              "577 fractions tested (114 mouse, 285 human, 162 fly, 16 worm); "
-             "39 pass correction. All 24 headline rows show directional "
-             "agreement under propeller, an alternative compositional model.",
+             "39 pass correction. All 24 headline rows show directional agreement under propeller,\n"
+             "an alternative compositional model. Propeller tests the own-share logit slope, a different test of the\n"
+             "same question rather than a strict confirmation of the scan.\n"
+             "Not shown: mouse limb-muscle macrophage row, removed as a processing-batch artifact (scan q 0.012,\n"
+             "propeller q 0.049; it passed the checks, so its absence is a removal, not a failure).",
              ha="center", fontsize=9.5, color=GREY)
 
     OUT.mkdir(parents=True, exist_ok=True)
