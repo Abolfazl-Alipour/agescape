@@ -72,7 +72,7 @@ PREVIOUS_L3 = {
     "gene_agree": 0.391, "gene_agree_unfloored": 0.388,
     "gene_chance": 0.5, "n_pairs": 28,
     "func_agree": 0.197, "func_expected": 0.386, "n_funcs": 1423,
-    "n_agree": 0, "n_disagree": 1, "n_unclear": 1422, "n_agree_rows": 280,
+    "n_agree": 0, "n_disagree": 0, "n_unclear": 1423, "n_agree_rows": 280,
 }
 
 
@@ -407,9 +407,9 @@ def main():
     # The Functions panel is wider than the Genes panel, and its value
     # label is one point smaller, so "19.7%" fits inside its bar: at
     # equal widths the label clipped at the left spine. The bottom row
-    # is a stacked bar of the formal pathway verdicts, so the 1,422
+    # is a stacked bar of the formal pathway verdicts, so the 1,423
     # unclear rows are the dominant visual segment instead of a small
-    # text line: 0 agree and 1 disagree are too small to see at this
+    # text line: 0 agree and 0 disagree are too small to see at this
     # scale, and the counts are carried in the axis label. The bottom
     # bar carries no title of its own: the axis label names the
     # verdicts, and a title here collided with the row above it.
