@@ -38,6 +38,13 @@ OUTPUT_REPORT = REPORTS / "followup-mature-matched-p1m-pathways.md"
 PAIR_KEYS = ["mouse_unit", "human_cohort", "human_unit"]
 MIN_GENES = 5
 SEED = 20261126
+# Coherence rule (approved by Reza, threshold 0.8): a testable row can be
+# AGREE or DISAGREE only if at least 80 percent of the genes that MOVE on
+# each side point the same way. Zeros are excluded from the denominator.
+# A row failing coherence on either side becomes UNCLEAR, not UNTESTABLE.
+# The rule gates AGREE/DISAGREE verdicts only; the direction-only
+# descriptive count (the `direction` column) is unchanged.
+COHERENCE_THRESHOLD = 0.8
 
 
 def utc_now() -> str:
@@ -184,15 +191,35 @@ def dense(matrix) -> np.ndarray:
     return np.asarray(matrix.todense()) if sp.issparse(matrix) else np.asarray(matrix)
 
 
+def coherence_shares(up: np.ndarray, down: np.ndarray) -> np.ndarray:
+    """Largest same-direction share among genes that move; zeros excluded.
+
+    Returns 0 where no gene moves, which fails the coherence threshold.
+    """
+    total = up + down
+    return np.divide(
+        np.maximum(up, down), total,
+        out=np.zeros(total.shape, dtype=float), where=total > 0,
+    )
+
+
 def agreement_counts(
     mouse_mean: np.ndarray,
     human_mean: np.ndarray,
     mouse_floor: float | np.ndarray,
     human_floor: float | np.ndarray,
+    mouse_up: np.ndarray | None = None,
+    mouse_down: np.ndarray | None = None,
+    human_up: np.ndarray | None = None,
+    human_down: np.ndarray | None = None,
 ) -> dict[str, float]:
     mouse_near = np.abs(mouse_mean) < mouse_floor
     human_near = np.abs(human_mean) < human_floor
     unclear = mouse_near | human_near
+    if mouse_up is not None:
+        assert mouse_down is not None and human_up is not None and human_down is not None
+        unclear = unclear | (coherence_shares(mouse_up, mouse_down) < COHERENCE_THRESHOLD)
+        unclear = unclear | (coherence_shares(human_up, human_down) < COHERENCE_THRESHOLD)
     same = np.sign(mouse_mean) == np.sign(human_mean)
     agree = int(np.sum(~unclear & same))
     disagree = int(np.sum(~unclear & ~same))
@@ -229,7 +256,9 @@ def permutation_analysis(
     mouse_mask = np.isfinite(mouse_values).astype(float)
     human_mask = np.isfinite(human_values).astype(float)
     features = np.column_stack([
-        mouse_mask, np.nan_to_num(mouse_values), human_mask, np.nan_to_num(human_values)
+        mouse_mask, np.nan_to_num(mouse_values), human_mask, np.nan_to_num(human_values),
+        (mouse_values > 0).astype(float), (mouse_values < 0).astype(float),
+        (human_values > 0).astype(float), (human_values < 0).astype(float),
     ])
     rng = np.random.default_rng(SEED)
     null_rows = []
@@ -239,7 +268,7 @@ def permutation_analysis(
     for iteration in range(permutations):
         order = rng.permutation(membership.shape[0])
         aggregate = dense(transpose @ features[order])
-        cm, sm, ch, sh = np.split(aggregate, 4, axis=1)
+        cm, sm, ch, sh, mu, md, hu, hd = np.split(aggregate, 8, axis=1)
         mouse_mean = np.divide(sm, cm, out=np.full_like(sm, np.nan), where=cm > 0)
         human_mean = np.divide(sh, ch, out=np.full_like(sh, np.nan), where=ch > 0)
         mouse_ok = cm >= MIN_GENES
@@ -256,6 +285,8 @@ def permutation_analysis(
             function_index.astype(np.int32), pair_index.astype(np.int32),
             cm[both].astype(np.int32), ch[both].astype(np.int32),
             mouse_mean[both], human_mean[both],
+            mu[both].astype(np.int32), md[both].astype(np.int32),
+            hu[both].astype(np.int32), hd[both].astype(np.int32),
         ))
         if (iteration + 1) % 100 == 0:
             print(f"GO-label permutations {iteration + 1}/{permutations}", flush=True)
@@ -266,17 +297,23 @@ def permutation_analysis(
         "all": {key: [] for key in ("agree_per_testable", "directional_agreement")},
         "repeatable": {key: [] for key in ("agree_per_testable", "directional_agreement")},
     }
-    for function_index, pair_index, cm_both, ch_both, mouse_mean, human_mean in null_rows:
+    for function_index, pair_index, cm_both, ch_both, mouse_mean, human_mean, \
+            mu_both, md_both, hu_both, hd_both in null_rows:
         mouse_thresholds = mouse_floor[cm_both]
         human_thresholds = human_floor[ch_both]
-        counts = agreement_counts(mouse_mean, human_mean, mouse_thresholds, human_thresholds)
+        counts = agreement_counts(
+            mouse_mean, human_mean, mouse_thresholds, human_thresholds,
+            mouse_up=mu_both, mouse_down=md_both, human_up=hu_both, human_down=hd_both,
+        )
         for key in null["all"]:
             null["all"][key].append(counts[key])
         n_pairs_per_function = np.bincount(function_index, minlength=membership.shape[1])
         repeatable = n_pairs_per_function >= 3
         keep = repeatable[function_index]
         repeat_counts = agreement_counts(
-            mouse_mean[keep], human_mean[keep], mouse_thresholds[keep], human_thresholds[keep]
+            mouse_mean[keep], human_mean[keep], mouse_thresholds[keep], human_thresholds[keep],
+            mouse_up=mu_both[keep], mouse_down=md_both[keep],
+            human_up=hu_both[keep], human_down=hd_both[keep],
         )
         for key in null["repeatable"]:
             null["repeatable"][key].append(repeat_counts[key])
@@ -368,6 +405,18 @@ def aggregate_observed(
     disagree = decisive & (np.sign(mouse_mean) != np.sign(human_mean))
     verdict[agree] = "AGREE"
     verdict[disagree] = "DISAGREE"
+    verdict_pre_coherence = verdict.copy()
+    # Coherence rule: a testable row can be AGREE or DISAGREE only if both
+    # sides are coherent (at least 80 percent of moving genes same way,
+    # zeros excluded). A row failing coherence becomes UNCLEAR.
+    mouse_coherent = testable & (
+        coherence_shares(mouse_up.ravel(), mouse_down.ravel()) >= COHERENCE_THRESHOLD
+    )
+    human_coherent = testable & (
+        coherence_shares(human_up.ravel(), human_down.ravel()) >= COHERENCE_THRESHOLD
+    )
+    coherent = mouse_coherent & human_coherent
+    verdict[testable & ~coherent] = "UNCLEAR"
     direction[agree & (mouse_mean > 0)] = "up/up"
     direction[agree & (mouse_mean < 0)] = "down/down"
     direction[disagree & (mouse_mean > 0)] = "up/down"
@@ -398,6 +447,9 @@ def aggregate_observed(
         "testable": testable,
         "mouse_noise_floor": mouse_thresholds,
         "human_noise_floor": human_thresholds,
+        "mouse_coherent": mouse_coherent,
+        "human_coherent": human_coherent,
+        "verdict_pre_coherence": verdict_pre_coherence,
         "verdict": verdict,
         "direction": direction,
     })
@@ -537,7 +589,23 @@ def independent_spot_check(
     np.testing.assert_allclose(mouse["source_log2FC"].mean(), row.mouse_mean_log2FC, rtol=0, atol=1e-12)
     np.testing.assert_allclose(human["human_slope"].mean(), row.human_mean_slope, rtol=0, atol=1e-12)
     assert int((mouse["source_log2FC"] > 0).sum()) == row.mouse_n_up
+    assert int((mouse["source_log2FC"] < 0).sum()) == row.mouse_n_down
+    assert int((mouse["source_log2FC"] == 0).sum()) == row.mouse_n_zero
     assert int((human["human_slope"] > 0).sum()) == row.human_n_positive
+    assert int((human["human_slope"] < 0).sum()) == row.human_n_negative
+    assert int((human["human_slope"] == 0).sum()) == row.human_n_zero
+    # Coherence flags recomputed from the source counts, zeros excluded;
+    # a side with no moving genes is incoherent, matching coherence_shares.
+    mouse_movers = row.mouse_n_up + row.mouse_n_down
+    human_movers = row.human_n_positive + row.human_n_negative
+    mouse_coherent = mouse_movers > 0 and (
+        max(row.mouse_n_up, row.mouse_n_down) / mouse_movers >= COHERENCE_THRESHOLD
+    )
+    human_coherent = human_movers > 0 and (
+        max(row.human_n_positive, row.human_n_negative) / human_movers >= COHERENCE_THRESHOLD
+    )
+    assert bool(mouse_coherent) == bool(row.mouse_coherent)
+    assert bool(human_coherent) == bool(row.human_coherent)
     return {
         "function_id": row.function_id,
         "function_name": row.function_name,
@@ -602,6 +670,80 @@ def metadata_value(metadata: pd.DataFrame, key: str) -> str:
     return str(selected.iloc[0]) if len(selected) else "NA"
 
 
+def coherence_section(output: pd.DataFrame, summary: pd.DataFrame, permutations: int) -> str:
+    """Coherence diagnostics paragraph, computed from the observed rows."""
+    testable = output[output["testable"]]
+    n_testable = len(testable)
+    n_mouse = int(testable["mouse_coherent"].sum())
+    n_human = int(testable["human_coherent"].sum())
+    both = testable["mouse_coherent"] & testable["human_coherent"]
+    n_both = int(both.sum())
+    same = (
+        (np.sign(testable["mouse_mean_log2FC"]) == np.sign(testable["human_mean_slope"]))
+        & (testable["mouse_mean_log2FC"] != 0)
+        & (testable["human_mean_slope"] != 0)
+    )
+    n_same_both = int((same & both).sum())
+    n_same_all = int(same.sum())
+    mouse_sens = (
+        np.maximum(testable["mouse_n_up"], testable["mouse_n_down"]) / testable["n_mouse_genes"]
+        >= COHERENCE_THRESHOLD
+    )
+    human_sens = (
+        np.maximum(testable["human_n_positive"], testable["human_n_negative"]) / testable["n_human_genes"]
+        >= COHERENCE_THRESHOLD
+    )
+    n_mouse_sens = int(mouse_sens.sum())
+    n_human_sens = int(human_sens.sum())
+    n_both_sens = int((mouse_sens & human_sens).sum())
+    decisive_pre = testable["verdict_pre_coherence"].isin(["AGREE", "DISAGREE"])
+    sens_kept = testable[decisive_pre & mouse_sens & human_sens]["verdict_pre_coherence"]
+    n_agree_sens = int((sens_kept == "AGREE").sum())
+    n_disagree_sens = int((sens_kept == "DISAGREE").sum())
+    n_unclear_sens = n_testable - n_agree_sens - n_disagree_sens
+    flipped = testable[testable["verdict"] != testable["verdict_pre_coherence"]]
+    if len(flipped) == 0:
+        flip_text = "The coherence gate changed no verdict."
+    else:
+        parts = []
+        for r in flipped.itertuples():
+            mouse_share = max(r.mouse_n_up, r.mouse_n_down) / (r.mouse_n_up + r.mouse_n_down)
+            human_movers = r.human_n_positive + r.human_n_negative
+            human_share = max(r.human_n_positive, r.human_n_negative) / human_movers if human_movers else 0.0
+            human_all = max(r.human_n_positive, r.human_n_negative) / r.n_human_genes
+            parts.append(
+                f"`{r.function_id}` ({r.function_name}): pre-coherence {r.verdict_pre_coherence} became {r.verdict}; "
+                f"mouse {r.mouse_n_up} up / {r.mouse_n_down} down / {r.mouse_n_zero} zero "
+                f"(coherence {mouse_share:.4f}); human {r.human_n_positive} positive / "
+                f"{r.human_n_negative} negative / {r.human_n_zero} zero "
+                f"(coherence {human_share:.4f} among movers, {human_all:.4f} of all genes)"
+            )
+        flip_text = (
+            f"The coherence gate changed {len(flipped)} verdict"
+            f"{'s' if len(flipped) != 1 else ''}. " + " ".join(parts) + "."
+        )
+    by_set = summary.set_index("set")
+    n_null_all = int(by_set.loc["all", "n_null_finite_directional_agreement"])
+    n_null_rep = int(by_set.loc["repeatable", "n_null_finite_directional_agreement"])
+    pct_both = f"{n_same_both / n_both:.1%}" if n_both else "NA"
+    pct_all = f"{n_same_all / n_testable:.1%}" if n_testable else "NA"
+    return (
+        f"The coherence rule gates decisive verdicts only. Among the {n_testable:,} testable rows, "
+        f"{n_mouse:,} are mouse-coherent, {n_human:,} are human-coherent, and {n_both:,} are coherent on both sides. "
+        f"{flip_text} "
+        f"Direction-only agreement (same-sign means, noise floors ignored) is {n_same_both} of {n_both} "
+        f"({pct_both}) among both-coherent rows, against {n_same_all} of {n_testable} "
+        f"({pct_all}) among all testable rows. "
+        f"Sensitivity: counting exact-zero genes in the coherence denominator instead of excluding them gives "
+        f"{n_mouse_sens:,} mouse-coherent, {n_human_sens:,} human-coherent, and {n_both_sens:,} both-coherent rows, "
+        f"and the verdicts are unchanged at {n_agree_sens} AGREE / {n_disagree_sens} DISAGREE / {n_unclear_sens} UNCLEAR. "
+        f"Directional agreement is AGREE/(AGREE+DISAGREE); with zero decisive rows the fraction is 0/0 and undefined, "
+        f"shown as NA, and its plus-one p value is likewise undefined rather than a spurious value. "
+        f"Only {n_null_all} of {permutations:,} null shuffles (all set) and {n_null_rep} of {permutations:,} "
+        f"(repeatable set) had any decisive row under the rule."
+    )
+
+
 def write_report(
     output: pd.DataFrame,
     summary: pd.DataFrame,
@@ -629,6 +771,8 @@ def write_report(
              for r in summary.itertuples()],
         ), "",
         f"Noise floors are gene-count matched: for a row with n genes on a side, its threshold is the 95th percentile of absolute permuted means among all side-testable rows with that n (nearest available n if absent). Across observed testable rows, mouse thresholds range {fmt(summary['mouse_noise_floor_min'].iloc[0])}–{fmt(summary['mouse_noise_floor_max'].iloc[0])} log2FC and human thresholds range {fmt(summary['human_noise_floor_min'].iloc[0])}–{fmt(summary['human_noise_floor_max'].iloc[0])} slope units. At n=5 the thresholds are {fmt(summary['mouse_noise_floor_n5'].iloc[0])} and {fmt(summary['human_noise_floor_n5'].iloc[0])}, respectively. Every row's exact thresholds are in the main CSV; estimates use {permutations:,} shuffles.", "",
+        "### Coherence", "",
+        coherence_section(output, summary, permutations), "",
         "### Repeatable functions with at least three AGREE pairs", "",
         "The repeatable analysis contains functions testable in at least three pairs. The table below further requires at least three AGREE pairs; directions are mouse/human.", "",
         markdown_table(
@@ -659,8 +803,8 @@ def write_report(
         f"The committed P1m derivation supplied {len(genes):,} genes and 36 eligible mouse units; only the 28 matched pairs in `results/followup-mature-matched-p1m.csv` were analyzed, without floored/unfloored arms. Mouse effects are per-unit 30-month versus 18-month log2FC values from the existing DE CSVs. The P1m list was not re-derived. The cached 299 pair-gene rows cover every one of the 22 pairs with tested human genes; the other six pairs have zero tested genes. All 299 rows were checked against freshly computed slopes from the owner-approved human cache.", "",
         f"GO grouping used direct database mapping through `org.Mm.eg.db` `GOALL`, filtered to `ONTOLOGYALL == BP`, with names from `GO.db`; this includes direct and inherited GO Biological Process annotations. clusterProfiler was not used. The mapping contains {annotation['mouse_gene_symbol'].nunique():,} annotated mouse genes, {annotation['function_id'].nunique():,} GO terms, and {len(annotation):,} gene-term memberships. A gene can belong to many terms. The CSV is the complete {annotation['function_id'].nunique():,} terms × 28 pairs grid; absent directions are NA, never zero-filled.", "",
         "Human orthologs and collision handling are exactly those of the matched test: use `human_ortholog` from the P1m gene CSV, sort within each mouse unit by human ortholog, unit FDR, and mouse symbol, and keep the first mouse gene per human ortholog. Human slopes are continuous-age OLS fits for donors aged 30+ on donor-cell-type log1p counts-per-10,000 pseudobulks, with sex included where variable and identifiable. Mouse n counts all annotated P1m DE genes in that unit; human n counts annotated, ortholog-mapped genes present with finite slopes in that human unit.", "",
-        f"A row is testable only with at least {MIN_GENES} genes on each side. Otherwise it is UNTESTABLE. For testable rows, either absolute mean below its noise floor makes the row UNCLEAR; otherwise equal mean signs give AGREE and opposite signs DISAGREE. Up/down and positive/negative counts and shares are recorded in the main CSV.", "",
-        f"The null uses {permutations:,} deterministic shuffles (seed {SEED}) of gene labels relative to the complete GO membership table. Each shuffle preserves every gene's number of GO memberships, every GO term's global size, and the linkage between each gene's mouse and human measurements; the same shuffle is applied across all 28 pairs. Counts, means, noise-floor classifications, and both agreement fractions are recomputed. The repeatable null reselects functions testable in at least three pairs within each shuffle. Noise floors are fixed at the gene-count-matched pooled null 95th percentiles for observed and null classifications.", "",
+        f"A row is testable only with at least {MIN_GENES} genes on each side. Otherwise it is UNTESTABLE. For testable rows, either absolute mean below its noise floor makes the row UNCLEAR; otherwise equal mean signs give AGREE and opposite signs DISAGREE in the pre-coherence verdict. The coherence rule then gates AGREE and DISAGREE: a testable row keeps a decisive verdict only if both sides are coherent, meaning at least {COHERENCE_THRESHOLD:.0%} of the genes that move on that side point the same way (mouse max(up, down)/(up+down) >= {COHERENCE_THRESHOLD}, human max(positive, negative)/(positive+negative) >= {COHERENCE_THRESHOLD}, zeros excluded from both denominators). A testable row failing coherence on either side is UNCLEAR. The pre-coherence verdict is kept in the main CSV as `verdict_pre_coherence`, with per-side flags `mouse_coherent` and `human_coherent`. Up/down and positive/negative counts and shares are recorded in the main CSV, and the direction-only descriptive column (`direction`) is unchanged.", "",
+        f"The null uses {permutations:,} deterministic shuffles (seed {SEED}) of gene labels relative to the complete GO membership table. Each shuffle preserves every gene's number of GO memberships, every GO term's global size, and the linkage between each gene's mouse and human measurements; the same shuffle is applied across all 28 pairs. Counts, means, noise-floor classifications, coherence classifications, and both agreement fractions are recomputed with the coherence rule applied, so the null p values are the p values of the coherence-gated verdicts. The repeatable null reselects functions testable in at least three pairs within each shuffle. Noise floors are fixed at the gene-count-matched pooled null 95th percentiles for observed and null classifications.", "",
         "## Verification", "",
         f"The match check found {len(pairs)} unique matched pairs. The independent spot-check selected `{spot['function_id']}` ({spot['function_name']}) in `{spot['mouse_unit']}` versus `{spot['human_cohort']}::{spot['human_unit']}`. Recomputing from the unit DE CSV, P1m gene list, GO mapping, and pair-gene slopes gave mouse n={spot['n_mouse']}, mean={spot['mouse_mean']:.12g}; human n={spot['n_human']}, mean={spot['human_mean']:.12g}; verdict={spot['verdict']}. Counts, means, and direction counts exactly match the serialized main CSV.", "",
         "After writing, the script re-read both result CSVs and recomputed the pooled and per-pair tables used in this report from those files. Assertions cover 28-pair completeness, unique function-pair keys, NA means at zero counts, cached pair counts, and exact observed/null summary consistency.", "",

@@ -6,10 +6,14 @@ The requested row-weighted fraction is AGREE divided by all testable function-pa
 
 | set | functions | testable rows | AGREE | DISAGREE | UNCLEAR | AGREE/testable | null mean | null 95% range | p | directional agreement | null mean | p |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| all | 987 | 1423 | 0 | 1 | 1422 | 0 | 0 | 0–0 | 1 | 0 | 0 | 1 |
+| all | 987 | 1423 | 0 | 0 | 1423 | 0 | 0 | 0–0 | 1 | NA | 0 | NA |
 | repeatable | 108 | 502 | 0 | 0 | 502 | 0 | 0 | 0–0 | 1 | NA | 0 | NA |
 
 Noise floors are gene-count matched: for a row with n genes on a side, its threshold is the 95th percentile of absolute permuted means among all side-testable rows with that n (nearest available n if absent). Across observed testable rows, mouse thresholds range 1.87658–2.73525 log2FC and human thresholds range 0.000282529–0.00478299 slope units. At n=5 the thresholds are 2.73525 and 0.00478299, respectively. Every row's exact thresholds are in the main CSV; estimates use 2,000 shuffles.
+
+### Coherence
+
+The coherence rule gates decisive verdicts only. Among the 1,423 testable rows, 1,104 are mouse-coherent, 195 are human-coherent, and 163 are coherent on both sides. The coherence gate changed 1 verdict. `GO:0045321` (leukocyte activation): pre-coherence DISAGREE became UNCLEAR; mouse 40 up / 1 down / 0 zero (coherence 0.9756); human 8 positive / 27 negative / 2 zero (coherence 0.7714 among movers, 0.7297 of all genes). Direction-only agreement (same-sign means, noise floors ignored) is 43 of 163 (26.4%) among both-coherent rows, against 280 of 1423 (19.7%) among all testable rows. Sensitivity: counting exact-zero genes in the coherence denominator instead of excluding them gives 1,104 mouse-coherent, 168 human-coherent, and 139 both-coherent rows, and the verdicts are unchanged at 0 AGREE / 0 DISAGREE / 1423 UNCLEAR. Directional agreement is AGREE/(AGREE+DISAGREE); with zero decisive rows the fraction is 0/0 and undefined, shown as NA, and its plus-one p value is likewise undefined rather than a spurious value. Only 120 of 2,000 null shuffles (all set) and 3 of 2,000 (repeatable set) had any decisive row under the rule.
 
 ### Repeatable functions with at least three AGREE pairs
 
@@ -19,9 +23,7 @@ None.
 
 ### Top disagreeing functions
 
-| GO id | name | tested pairs | AGREE | DISAGREE | UNCLEAR | directions |
-| --- | --- | --- | --- | --- | --- | --- |
-| GO:0045321 | leukocyte activation | 1 | 0 | 1 | 0 | up/down:1 |
+None.
 
 ### Per-pair summary
 
@@ -53,7 +55,7 @@ None.
 | Lung::non-classical monocyte | Lung_Integrated | non-classical monocyte | 5 | 2 | 0 | 0 | 2 | 0 | NA |
 | Lung::vein endothelial cell | Lung_CellRef | vein endothelial cell | 1 | 0 | 0 | 0 | 0 | NA | NA |
 | Lung::vein endothelial cell | Lung_Integrated | vein endothelial cell | 1 | 0 | 0 | 0 | 0 | NA | NA |
-| Marrow::hematopoietic precursor cell | Yazar_Blood | hematopoietic precursor cell | 187 | 987 | 0 | 1 | 986 | 0 | 0 |
+| Marrow::hematopoietic precursor cell | Yazar_Blood | hematopoietic precursor cell | 187 | 987 | 0 | 0 | 987 | 0 | NA |
 | Marrow::naive B cell | Yazar_Blood | naive B cell | 0 | 0 | 0 | 0 | 0 | NA | NA |
 
 ## Interpretation
@@ -68,13 +70,13 @@ GO grouping used direct database mapping through `org.Mm.eg.db` `GOALL`, filtere
 
 Human orthologs and collision handling are exactly those of the matched test: use `human_ortholog` from the P1m gene CSV, sort within each mouse unit by human ortholog, unit FDR, and mouse symbol, and keep the first mouse gene per human ortholog. Human slopes are continuous-age OLS fits for donors aged 30+ on donor-cell-type log1p counts-per-10,000 pseudobulks, with sex included where variable and identifiable. Mouse n counts all annotated P1m DE genes in that unit; human n counts annotated, ortholog-mapped genes present with finite slopes in that human unit.
 
-A row is testable only with at least 5 genes on each side. Otherwise it is UNTESTABLE. For testable rows, either absolute mean below its noise floor makes the row UNCLEAR; otherwise equal mean signs give AGREE and opposite signs DISAGREE. Up/down and positive/negative counts and shares are recorded in the main CSV.
+A row is testable only with at least 5 genes on each side. Otherwise it is UNTESTABLE. For testable rows, either absolute mean below its noise floor makes the row UNCLEAR; otherwise equal mean signs give AGREE and opposite signs DISAGREE in the pre-coherence verdict. The coherence rule then gates AGREE and DISAGREE: a testable row keeps a decisive verdict only if both sides are coherent, meaning at least 80% of the genes that move on that side point the same way (mouse max(up, down)/(up+down) >= 0.8, human max(positive, negative)/(positive+negative) >= 0.8, zeros excluded from both denominators). A testable row failing coherence on either side is UNCLEAR. The pre-coherence verdict is kept in the main CSV as `verdict_pre_coherence`, with per-side flags `mouse_coherent` and `human_coherent`. Up/down and positive/negative counts and shares are recorded in the main CSV, and the direction-only descriptive column (`direction`) is unchanged.
 
-The null uses 2,000 deterministic shuffles (seed 20261126) of gene labels relative to the complete GO membership table. Each shuffle preserves every gene's number of GO memberships, every GO term's global size, and the linkage between each gene's mouse and human measurements; the same shuffle is applied across all 28 pairs. Counts, means, noise-floor classifications, and both agreement fractions are recomputed. The repeatable null reselects functions testable in at least three pairs within each shuffle. Noise floors are fixed at the gene-count-matched pooled null 95th percentiles for observed and null classifications.
+The null uses 2,000 deterministic shuffles (seed 20261126) of gene labels relative to the complete GO membership table. Each shuffle preserves every gene's number of GO memberships, every GO term's global size, and the linkage between each gene's mouse and human measurements; the same shuffle is applied across all 28 pairs. Counts, means, noise-floor classifications, coherence classifications, and both agreement fractions are recomputed with the coherence rule applied, so the null p values are the p values of the coherence-gated verdicts. The repeatable null reselects functions testable in at least three pairs within each shuffle. Noise floors are fixed at the gene-count-matched pooled null 95th percentiles for observed and null classifications.
 
 ## Verification
 
-The match check found 28 unique matched pairs. The independent spot-check selected `GO:0045321` (leukocyte activation) in `Marrow::hematopoietic precursor cell` versus `Yazar_Blood::hematopoietic precursor cell`. Recomputing from the unit DE CSV, P1m gene list, GO mapping, and pair-gene slopes gave mouse n=41, mean=2.26977161879; human n=37, mean=-0.000519883457624; verdict=DISAGREE. Counts, means, and direction counts exactly match the serialized main CSV.
+The match check found 28 unique matched pairs. The independent spot-check selected `GO:0000018` (regulation of DNA recombination) in `Marrow::hematopoietic precursor cell` versus `Yazar_Blood::hematopoietic precursor cell`. Recomputing from the unit DE CSV, P1m gene list, GO mapping, and pair-gene slopes gave mouse n=5, mean=1.32476493571; human n=5, mean=-0.00110954276295; verdict=UNCLEAR. Counts, means, and direction counts exactly match the serialized main CSV.
 
 After writing, the script re-read both result CSVs and recomputed the pooled and per-pair tables used in this report from those files. Assertions cover 28-pair completeness, unique function-pair keys, NA means at zero counts, cached pair counts, and exact observed/null summary consistency.
 
@@ -138,6 +140,6 @@ Ran with Python 3.11.17, pandas 2.3.3, NumPy 2.4.6, SciPy 1.17.1; R version 4.3.
 | GO.db:GOEGSOURCEURL | ftp://ftp.ncbi.nlm.nih.gov/gene/DATA |
 | GO.db:DBSCHEMAVERSION | 2.1 |
 
-Script: `scripts/run_mature_matched_p1m_pathways.py`. Use `--refresh-human-cache` to rebuild the external cache and pair-gene rows. Started `2026-11-24T17:33:32.752971+00:00`; runtime 76.518 seconds. Main data: `results/followup-mature-matched-p1m-pathways.csv`; pooled data: `results/followup-mature-matched-p1m-pathways-summary.csv`. Human cache and GO mapping are under `/home/reza/projects/agescape-revision-data/matched-p1m`.
+Script: `scripts/run_mature_matched_p1m_pathways.py`. Use `--refresh-human-cache` to rebuild the external cache and pair-gene rows. Started `2026-12-06T03:42:29.797807+00:00`; runtime 151.441 seconds. Main data: `results/followup-mature-matched-p1m-pathways.csv`; pooled data: `results/followup-mature-matched-p1m-pathways-summary.csv`. Human cache and GO mapping are under `/home/reza/projects/agescape-revision-data/matched-p1m`.
 
 No manuscript or submission file was changed. Any TeX change is only a proposal for later owner review: if these descriptive results are cited, report both the observed and null fractions, the noise-floor rule, and the limits above rather than claiming pathway conservation from agreement alone.
