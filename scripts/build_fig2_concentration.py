@@ -184,10 +184,10 @@ def main():
     labels = [
         "Gao et al. heart, scatter",
         "Gao et al. heart, Shannon entropy",
-        "Gao et al. heart, young-silent ectopic count (E2)",
+        "Gao et al. heart, mature-silent ectopic count (E2)",
         "Yazar et al. blood, scatter",
         "Yazar et al. blood, Shannon entropy",
-        "Yazar et al. blood, young-silent ectopic count (E2)",
+        "Yazar et al. blood, mature-silent ectopic count (E2)",
     ]
     keys = [("gao", "scatter"), ("gao", "shannon"), ("gao", "E2"),
             ("yazar", "scatter"), ("yazar", "shannon"), ("yazar", "E2")]
@@ -220,7 +220,7 @@ def main():
     fig.text(0.5, 0.525,
              "n = donors in the fitted stratified-global model. Selected mature donors: "
              "109 Gao et al. heart, 932 Yazar et al. blood. 4 Gao et al. and 7 Yazar et al. donors drop out of that fit;\n"
-             "the young-silent ectopic count (E2) depth-band rows use 103 Gao et al. heart and 919 Yazar et al. blood donors.",
+             "the mature-silent ectopic count (E2) depth-band rows use 103 Gao et al. heart and 919 Yazar et al. blood donors.",
              ha="center", fontsize=9.5, color=INK)
 
     # --- Panel B: brain, three stacked mini-panels in raw units --------
@@ -292,9 +292,9 @@ def main():
                     f"{_slope_label(b['micro_E2_s3'])}, "
                     f"{_fmt_p(b['micro_E2_s3']['p'])} (n = 135)"],
            xlim=(-1.1, 2.6),
-           xlabel="young-silent ectopic count (E2, genes per cell per decade)",
+           xlabel="mature-silent ectopic count (E2, genes per cell per decade)",
            opens=[True, False, False, True])
-    ax3.set_title("B3  Young-silent ectopic count: microglia rise in two depth bands",
+    ax3.set_title("B3  Mature-silent ectopic count: microglia rise in two depth bands",
                   loc="left", fontsize=12)
     style_ax(ax3)
     fig.text(0.5, 0.48,

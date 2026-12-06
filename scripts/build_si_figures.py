@@ -746,10 +746,10 @@ def build_s2():
 
     pts = [
         ("Gao et al. heart cohort (103 donors)\n"
-         "young-silent ectopic count (E2)",
+         "mature-silent ectopic count (E2)",
          e2g, "slope -0.127, p 0.031", MOUSE),
         ("Yazar et al. blood cohort (919 donors)\n"
-         "young-silent ectopic count (E2)",
+         "mature-silent ectopic count (E2)",
          e2y, "slope -0.033, p 0.0031", HUMAN),
     ]
     fig, ax = plt.subplots(figsize=(9, 6.6))
@@ -773,9 +773,9 @@ def build_s2():
     ax.set_xlim(-0.28, 0.14)
     ax.set_ylim(-0.6, 1.6)
     ax.set_xlabel("Change per decade of age (standard deviations; left of zero means the count falls)")
-    ax.set_title("Young-silent ectopic count falls with age in both cohorts", fontsize=12)
+    ax.set_title("Mature-silent ectopic count falls with age in both cohorts", fontsize=12)
     ax.text(0.0, -0.36,
-            "Young-silent ectopic count (E2): genes silent in young cells of the same type, "
+            "Mature-silent ectopic count (E2): genes silent in mature cells of the same type, "
             "matched by depth, so the fall is not a depth artifact.\n"
             f"Gao et al. heart: slope -0.127, 95% interval -0.242 to -0.012, p 0.031, "
             f"103 donors in this stratum ({n_gao_mature} selected mature donors).\n"
