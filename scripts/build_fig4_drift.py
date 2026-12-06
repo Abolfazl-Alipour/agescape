@@ -260,8 +260,7 @@ def main():
            qlabels=[r[2] for r in b1],
            xlim=(-0.0007, 0.0016),
            xlabel="Residual dispersion slope per decade (raw units)\n"
-                  "56% of the primary slope is finite-cell-count bias "
-                  "(66.4% full range)",
+                  "56% of the primary slope is finite-cell-count bias",
            opens=[False, False, False, True, True], qlabel_x=0.00115,
            labelsize=9.5, qsize=9.5)
     axB1.set_title("B1  Naive CD4 T cells, Yazar et al. blood", loc="left",
