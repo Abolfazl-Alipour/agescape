@@ -46,10 +46,22 @@ def main():
     assert not re.search(r"\bS\d+\b", main_body), "SI label outside SI section"
 
     body, references = text.split(r"\section*{References}", 1)
-    cited = {int(n) for group in re.findall(r"\[([0-9, ]+)\]", body)
-             for n in group.replace(" ", "").split(",")}
-    listed = {int(n) for n in re.findall(r"^([0-9]+)\.", references, re.M)}
+    cited = {int(k[3:]) for group in re.findall(r"\\cite\{([^}]*)\}", body)
+             for k in group.split(",")}
+    # 2026-12-06: citations are \cite{refN} and the list is a thebibliography
+    # with \bibitem[N]{refN}; the printed label is pinned to the key, so the
+    # checker verifies label == key as well as cited == listed.
+    items = re.findall(r"\\bibitem\[(\d+)\]\{ref(\d+)\}", references)
+    assert items, "No \\bibitem entries found"
+    assert all(int(label) == int(key) for label, key in items), \
+        "bibitem label != key"
+    listed = {int(key) for _, key in items}
     assert cited == listed, f"Citation mismatch: uncited={listed-cited}, missing={cited-listed}"
+    # No literal [NN] citation groups may survive in the body (the [1] in the
+    # \@biblabel definition is macro syntax, not a citation).
+    assert not re.search(r"\[(\d+(?:\s*,\s*\d+)*)\]",
+                         body.replace("\\renewcommand{\\@biblabel}[1]{#1.}", "")), \
+        "Literal [NN] citation left in body"
 
     figures = re.findall(r"\\includegraphics\[[^]]*\]\{([^}]+)\}", main_body)
     assert len(figures) == 5, f"Expected five main figures, found {len(figures)}"
