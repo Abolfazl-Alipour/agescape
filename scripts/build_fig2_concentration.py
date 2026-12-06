@@ -26,10 +26,10 @@ file's same columns.
 Self-containment (Dec 5, 2026): every forest row prints its slope,
 95 percent interval, p value (and q where it exists) and donor count
 as text, so the numbers do not have to be read off the axis. The
-donor note under panel A explains why the fitted n (105 Gao, 925
-Yazar) is smaller than the selected mature donor counts (109, 932):
+donor note under panel A explains why the fitted n (105 Gao et al., 925
+Yazar et al.) is smaller than the selected mature donor counts (109, 932):
 reports/followup-mature-fulldepth.md lines 19 to 23 show the
-stratified-global fit drops 4 Gao and 7 Yazar donors.
+stratified-global fit drops 4 Gao et al. and 7 Yazar et al. donors.
 """
 import sys
 from pathlib import Path
@@ -182,12 +182,12 @@ def main():
     # --- Panel A: heart + blood forest, SD per decade ------------------
     axA = fig.add_subplot(gs[0, 0])
     labels = [
-        "William Gao heart, scatter",
-        "William Gao heart, Shannon entropy",
-        "William Gao heart, young-silent ectopic count (E2)",
-        "Yazar blood, scatter",
-        "Yazar blood, Shannon entropy",
-        "Yazar blood, young-silent ectopic count (E2)",
+        "Gao et al. heart, scatter",
+        "Gao et al. heart, Shannon entropy",
+        "Gao et al. heart, young-silent ectopic count (E2)",
+        "Yazar et al. blood, scatter",
+        "Yazar et al. blood, Shannon entropy",
+        "Yazar et al. blood, young-silent ectopic count (E2)",
     ]
     keys = [("gao", "scatter"), ("gao", "shannon"), ("gao", "E2"),
             ("yazar", "scatter"), ("yazar", "shannon"), ("yazar", "E2")]
@@ -219,8 +219,8 @@ def main():
     # (see the module docstring for the source).
     fig.text(0.5, 0.525,
              "n = donors in the fitted stratified-global model. Selected mature donors: "
-             "109 Gao heart, 932 Yazar blood. 4 Gao and 7 Yazar donors drop out of that fit;\n"
-             "the young-silent ectopic count (E2) depth-band rows use 103 Gao and 919 Yazar donors.",
+             "109 Gao et al. heart, 932 Yazar et al. blood. 4 Gao et al. and 7 Yazar et al. donors drop out of that fit;\n"
+             "the young-silent ectopic count (E2) depth-band rows use 103 Gao et al. heart and 919 Yazar et al. blood donors.",
              ha="center", fontsize=9.5, color=INK)
 
     # --- Panel B: brain, three stacked mini-panels in raw units --------

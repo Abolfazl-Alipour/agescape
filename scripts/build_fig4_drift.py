@@ -11,7 +11,7 @@ Sources (all read from the repo):
       unadjusted, rarefied) and the per-type verdict counts
   report/plos-one/final-plos-one.tex, disorder subsection
     - the debiased CD4 slope (Bayesian interval; tex line 394) and the
-      gene-coordination verdict counts (Gao 0/6/7; Yazar 0/6/10/12)
+      gene-coordination verdict counts (Gao et al. 0/6/7; Yazar et al. 0/6/10/12)
 
 The Bayesian mouse drift (+0.0389, region probability 0.449) is a caption
 note only, not plotted: it is a different interval type.
@@ -264,17 +264,17 @@ def main():
                   "(66.4% full range)",
            opens=[False, False, False, True, True], qlabel_x=0.00115,
            labelsize=9.5, qsize=9.5)
-    axB1.set_title("B1  Naive CD4 T cells, Yazar blood", loc="left",
+    axB1.set_title("B1  Naive CD4 T cells, Yazar et al. blood", loc="left",
                    fontsize=12)
     style_ax(axB1)
 
     # B2: verdict-count stacked bars.
     axB2 = fig.add_subplot(gsB[0, 1])
     bars = [
-        ("Dispersion, Gao heart", disp["gao"]),
-        ("Dispersion, Yazar blood", disp["yazar"]),
-        ("Coordination, Gao heart", COORD["gao"]),
-        ("Coordination, Yazar blood", COORD["yazar"]),
+        ("Dispersion, Gao et al. heart", disp["gao"]),
+        ("Dispersion, Yazar et al. blood", disp["yazar"]),
+        ("Coordination, Gao et al. heart", COORD["gao"]),
+        ("Coordination, Yazar et al. blood", COORD["yazar"]),
     ]
     segs = [("prove", "Supported", GREEN),
             ("not_prove", "Non-detection\n(adequate precision)", GREY),

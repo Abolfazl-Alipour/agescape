@@ -496,7 +496,7 @@ def build_s3():
     assert abs(float(a1["pvalue"]) - 3.55e-06) < 1e-7
     assert abs(float(a3["slope_sd_per_decade"]) - (-0.077554)) < 5e-7
     assert abs(float(a3["pvalue"]) - 1.97e-13) < 1e-14
-    # Gao heart cohort, same rows: no clear change on either estimand.
+    # Gao et al. heart cohort, same rows: no clear change on either estimand.
     gdata = rows("results/followup-mature-between-subject-gao-models.csv")
     gsel = {}
     for r in gdata:
@@ -539,9 +539,9 @@ def build_s3():
     ax.set_title("Donor-to-donor distances and within-donor spread shrink with age in blood",
                  fontsize=12)
     ax.text(0.0, -0.38,
-            "Yazar blood cohort, 925 donors, full-depth data. Slopes are change per decade. "
+            "Yazar et al. blood cohort, 925 donors, full-depth data. Slopes are change per decade. "
             "CI is the 95 percent confidence interval.\n"
-            "William Gao heart cohort: no clear change, both null. Distance between donors: "
+            "Gao et al. heart cohort: no clear change, both null. Distance between donors: "
             "slope -0.008, p 0.77, 104 donors. Spread within a donor: slope -0.062, p 0.085, 105 donors.",
             transform=ax.transAxes, fontsize=10, va="top", ha="left")
     save(fig, "s3-between-subject-shrinkage")
@@ -579,8 +579,8 @@ def build_s4():
     }
     for key, val in expected.items():
         assert counts.get(key, 0) == val, (key, counts.get(key, 0), val)
-    # Denominators: Harries tested 13 Gao heart groups; the other three
-    # signatures tested 14. Yazar blood: 17 groups for all four.
+    # Denominators: Harries tested 13 Gao et al. heart groups; the other three
+    # signatures tested 14. Yazar et al. blood: 17 groups for all four.
     assert len(units[("Harries2011_6gene", "Gao_Heart")]) == 13
     for sig in ("Peters2015_1497gene", "Sood2015_150probe", "deMagalhaes2009_73gene"):
         assert len(units[(sig, "Gao_Heart")]) == 14, sig
@@ -598,8 +598,8 @@ def build_s4():
     x = np.arange(len(sigs))
     w = 0.36
     for ax, cohort, title in (
-            (axes[0], "Gao_Heart", "William Gao heart"),
-            (axes[1], "Yazar_Blood", "Yazar blood")):
+            (axes[0], "Gao_Heart", "Gao et al. heart"),
+            (axes[1], "Yazar_Blood", "Yazar et al. blood")):
         style_ax(ax)
         before = [counts[(sig, cohort, "unadjusted")] for sig, _ in sigs]
         after = [counts[(sig, cohort, "batch_adjusted")] for sig, _ in sigs]
@@ -620,15 +620,15 @@ def build_s4():
         ax.set_axisbelow(True)
     axes[0].set_ylabel("Cell groups passing both tests", fontsize=11)
     axes[0].legend(loc="upper left", frameon=False)
-    fig.suptitle("Four published aging signatures, tested in William Gao heart and Yazar blood",
+    fig.suptitle("Four published aging signatures, tested in Gao et al. heart and Yazar et al. blood",
                  fontsize=12, y=0.98)
     fig.text(0.5, 0.02,
              "Passes both tests means the age signal beats both the composite test and the random-signature test.\n"
              "Batch adjustment corrects for processing batch. Before adjustment, then after adjustment:\n"
-             "Harries 2011: Yazar blood 7, then 5 of 17 groups. Peters 2015: Yazar blood 16, then 16 of 17 groups.\n"
-             "Sood 2015: 4 before (3 William Gao heart, 1 Yazar blood), 0 after (0 of 14 in Gao heart, 0 of 17 in Yazar blood).\n"
+             "Harries 2011: Yazar et al. blood 7, then 5 of 17 groups. Peters 2015: Yazar et al. blood 16, then 16 of 17 groups.\n"
+             "Sood 2015: 4 before (3 Gao et al. heart, 1 Yazar et al. blood), 0 after (0 of 14 in Gao et al. heart, 0 of 17 in Yazar et al. blood).\n"
              "de Magalhaes 2009: 0 groups pass both tests in either cohort, before or after adjustment.\n"
-             "Harries 2011 tested 13 Gao heart groups; the other three signatures tested 14. Yazar blood: 17 groups for all four signatures.\n"
+             "Harries 2011 tested 13 Gao et al. heart groups; the other three signatures tested 14. Yazar et al. blood: 17 groups for all four signatures.\n"
              "Two cohorts and four signatures cannot support a claim about all published signatures.",
              ha="center", va="bottom", fontsize=10)
     fig.tight_layout(rect=[0, 0.20, 1, 0.94])
@@ -745,10 +745,10 @@ def build_s2():
     assert e2g["n_donors"] == "103" and e2y["n_donors"] == "919"
 
     pts = [
-        ("William Gao heart cohort (103 donors)\n"
+        ("Gao et al. heart cohort (103 donors)\n"
          "young-silent ectopic count (E2)",
          e2g, "slope -0.127, p 0.031", MOUSE),
-        ("Yazar blood cohort (919 donors)\n"
+        ("Yazar et al. blood cohort (919 donors)\n"
          "young-silent ectopic count (E2)",
          e2y, "slope -0.033, p 0.0031", HUMAN),
     ]
@@ -777,9 +777,9 @@ def build_s2():
     ax.text(0.0, -0.36,
             "Young-silent ectopic count (E2): genes silent in young cells of the same type, "
             "matched by depth, so the fall is not a depth artifact.\n"
-            f"William Gao heart: slope -0.127, 95% interval -0.242 to -0.012, p 0.031, "
+            f"Gao et al. heart: slope -0.127, 95% interval -0.242 to -0.012, p 0.031, "
             f"103 donors in this stratum ({n_gao_mature} selected mature donors).\n"
-            f"Yazar blood: slope -0.033, 95% interval -0.054 to -0.011, p 0.0031, "
+            f"Yazar et al. blood: slope -0.033, 95% interval -0.054 to -0.011, p 0.0031, "
             f"919 donors in this stratum ({n_yazar_mature} selected mature donors; "
             f"{n_yazar_full} donors in the full age range).",
             transform=ax.transAxes, fontsize=10, va="top", ha="left")
