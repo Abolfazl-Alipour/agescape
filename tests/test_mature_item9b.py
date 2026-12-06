@@ -29,7 +29,7 @@ def test_mature_pbmc_donor_selection():
 
 def test_mature_contrasts_keep_old_mid_separate():
     assert CONTRASTS[0][0] == "OLD_vs_MATURE_30_39"
-    assert CONTRASTS[0][1:3] == ("YOUNG", "OLD")
+    assert CONTRASTS[0][1:3] == ("MATURE", "OLD")
     assert CONTRASTS[-1][0] == "OLD_vs_MID"
     assert CONTRASTS[-1][1:3] == ("MID", "OLD")
 

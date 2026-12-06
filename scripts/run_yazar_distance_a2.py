@@ -56,7 +56,7 @@ def main() -> int:
     dur = float(m.group(1)) if m else float("nan")
     start_a2 = datetime.fromtimestamp(log_path.stat().st_mtime, tz=timezone.utc).isoformat()
     details_a = (f"donors={donors['donor_id'].nunique()}; "
-                 f"baseline_donors={donors.loc[donors['bin'] == 'YOUNG', 'donor_id'].nunique()}; "
+                 f"baseline_donors={donors.loc[donors['bin'] == 'MATURE', 'donor_id'].nunique()}; "
                  f"expression_a2={len(variance)}; ineligible={len(ineligible)}")
     append_row("mature_between_subject_yazar", start_a2,
                dur, "direct parallel run, no model (6 workers)", "completed", details_a)

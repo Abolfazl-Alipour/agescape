@@ -66,8 +66,8 @@ N_BOOT = 2000
 BOOT_SEED = 7
 DEPTHS = {"1500": 1500, "500": 500, "3000": 3000}
 CONTRASTS = (
-    ("OLD_vs_MATURE_30_39", "YOUNG", "OLD", "30-39", "60-plus"),
-    ("MID_vs_MATURE_30_39", "YOUNG", "MID", "30-39", "40-59"),
+    ("OLD_vs_MATURE_30_39", "MATURE", "OLD", "30-39", "60-plus"),
+    ("MID_vs_MATURE_30_39", "MATURE", "MID", "30-39", "40-59"),
     ("OLD_vs_MID", "MID", "OLD", "40-59", "60-plus"),
 )
 
@@ -344,7 +344,7 @@ def prepare_donors(meta: dict[str, Any], rarefied: pd.DataFrame) -> pd.DataFrame
     ]
     original = original.drop(columns=[col for col in drop_old_young_ref_cols if col in original.columns])
     original["bin"] = np.select(
-        [original["age_years"] <= 39, original["age_years"] <= 59], ["YOUNG", "MID"], default="OLD"
+        [original["age_years"] <= 39, original["age_years"] <= 59], ["MATURE", "MID"], default="OLD"
     )
     original["mature_bin"] = np.select(
         [original["age_years"] <= 39, original["age_years"] <= 59],
@@ -440,11 +440,11 @@ def fit_models(dataset: str, donors: pd.DataFrame) -> pd.DataFrame:
                 )
                 if fitted is None:
                     continue
-                fitted["mature_30_39_mean"] = float(subset.loc[subset["bin"] == "YOUNG", outcome].mean()) if part == "A1" else np.nan
+                fitted["mature_30_39_mean"] = float(subset.loc[subset["bin"] == "MATURE", outcome].mean()) if part == "A1" else np.nan
                 fitted["mid_mean"] = float(subset.loc[subset["bin"] == "MID", outcome].mean()) if part == "A1" else np.nan
                 fitted["old_mean"] = float(subset.loc[subset["bin"] == "OLD", outcome].mean()) if part == "A1" else np.nan
                 if part == "A1":
-                    old_mature = fit_contrast_adj_diff(subset, outcome, "YOUNG", "OLD", nonbatch, batch, min_batch, min_df, reference_level)
+                    old_mature = fit_contrast_adj_diff(subset, outcome, "MATURE", "OLD", nonbatch, batch, min_batch, min_df, reference_level)
                     old_mid = fit_contrast_adj_diff(subset, outcome, "MID", "OLD", nonbatch, batch, min_batch, min_df, reference_level)
                 else:
                     old_mature = old_mid = {"diff": np.nan, "se": np.nan, "ci_low": np.nan, "ci_high": np.nan, "p": np.nan}
@@ -870,7 +870,7 @@ def run_dataset(dataset: str) -> None:
         distance = run_distance_a2(dataset, donors)
         distance.to_csv(RESULTS / f"followup-mature-between-subject-distance-variance-{dataset}.csv", index=False)
         details = (
-            f"donors={donors['donor_id'].nunique()}; baseline_donors={donors.loc[donors['bin'] == 'YOUNG', 'donor_id'].nunique()}; "
+            f"donors={donors['donor_id'].nunique()}; baseline_donors={donors.loc[donors['bin'] == 'MATURE', 'donor_id'].nunique()}; "
             f"models={len(models)}; expression_a2={len(variance)}; distance_a2={len(distance)}"
         )
         append_runtime(f"mature_between_subject_{dataset}", start_utc, started, "completed", details)

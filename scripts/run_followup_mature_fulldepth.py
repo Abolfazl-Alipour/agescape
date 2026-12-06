@@ -1914,7 +1914,7 @@ def build_e2_silent_lookup(
     ge20_only_ref: bool = True,
     exclude_mask: np.ndarray | None = None,
 ) -> dict[str, Any]:
-    """Build < 1% YOUNG-SILENT LOO gene sets (stratum-matched >=200 or global/1500 >=50)."""
+    """Build < 1% MATURE-SILENT LOO gene sets (stratum-matched >=200 or global/1500 >=50)."""
     y_donors = [d for d in range(n_donors) if bin_arr[d] == 1]
     e2_full: dict[int, np.ndarray] = {}
     e2_loo: dict[tuple[int, int], np.ndarray] = {}
