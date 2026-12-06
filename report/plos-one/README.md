@@ -4,13 +4,13 @@ Source of truth: `final-plos-one.tex`.
 
 Compiled review copy: `final-plos-one.pdf`, built with Tectonic 0.15.0.
 
-The current title is "Disjointed aging-associated transcriptomic changes and local cell-type fraction shifts across mammals and invertebrates". The abstract is 406 words, and the PDF is 47 pages with five main figures, six SI figures, and 78 cited references.
+The current title is "Disjointed aging-associated transcriptomic changes and local cell-type fraction shifts across mammals and invertebrates". The abstract is 406 words, and the PDF is 50 pages with five main figures, six SI figures, and 78 cited references.
 
 The manuscript reports the pooled mature 577-test fraction family as primary (39 pass correction), with three mammalian primary rows (Mount Sinai School of Medicine brain samples: L6b glutamatergic neurons, oligodendrocytes, oligodendrocyte precursor cells), 20 fly rows, and one worm row (age-related stressed cells, ARSC). The mouse limb muscle macrophage row was removed as a processing-batch artifact. The pooled 577-test family is the only correction family reported; the full-range comparator family was removed on 2026-12-03. The transport and mTOR trajectory tests now live in the companion paper; paper 1 reports the uniformity story (fractions, concentration, hierarchy, drift, interneuron).
 
 The manuscript retains the scoped conclusion that no uniform response was detected under its stringent operational construct, without settling upstream causes or excluding shared mechanisms with cell-type-specific consequences.
 
-Current package, head 0661b06: `agescape-0661b06.pdf` (47 pages, md5 3d9a8a1929a270f1956d5a2d967506c7), `agescape-overleaf-0661b06.zip` (23 files, md5 3818a219bd3da531b8a5fff3e4263887), `agescape-0661b06.docx` (md5 96f58edb9cbe2234faf6681f1b9bc464). Tex md5 9f2d8e85335f7ebe01fe2ef041b5f71a. Checker PASS: abstract 406 words, five figures, 78 cited references, 6 SI figures. Tests: not re-run (tex-only change; 230 passed, 1 skipped at d5e903e).
+Current package, head 62b31ca: `agescape-62b31ca.pdf` (50 pages, md5 fec542a1a5b2e509a9a61d281e035f83), `agescape-overleaf-62b31ca.zip` (23 files, md5 c57ffecf40c92395c660ec6d329020de), `agescape-62b31ca.docx` (md5 aed89cb0c665c24cd117084e7a59368b). Tex md5 f9c7c8a71164ba005ebeb18d6255b797. Checker PASS: abstract 406 words, five figures, 78 cited references, 6 SI figures. Tests: not re-run (tex-only change; 230 passed, 1 skipped at d5e903e).
 
 Affiliation is Kavox Labs. Funding, competing interests, and ethics statements are author-confirmed in the source. No journal submission has been made.
 
