@@ -184,10 +184,10 @@ def main():
     labels = [
         "Gao et al. heart, scatter",
         "Gao et al. heart, Shannon entropy",
-        "Gao et al. heart, mature-silent ectopic count (E2)",
+        "Gao et al. heart, mature-silent ectopic count",
         "Yazar et al. blood, scatter",
         "Yazar et al. blood, Shannon entropy",
-        "Yazar et al. blood, mature-silent ectopic count (E2)",
+        "Yazar et al. blood, mature-silent ectopic count",
     ]
     keys = [("gao", "scatter"), ("gao", "shannon"), ("gao", "E2"),
             ("yazar", "scatter"), ("yazar", "shannon"), ("yazar", "E2")]
@@ -220,14 +220,14 @@ def main():
     fig.text(0.5, 0.525,
              "n = donors in the fitted stratified-global model. Selected mature donors: "
              "109 Gao et al. heart, 932 Yazar et al. blood. 4 Gao et al. and 7 Yazar et al. donors drop out of that fit;\n"
-             "the mature-silent ectopic count (E2) depth-band rows use 103 Gao et al. heart and 919 Yazar et al. blood donors.",
+             "the mature-silent ectopic count depth-band rows use 103 Gao et al. heart and 919 Yazar et al. blood donors.",
              ha="center", fontsize=9.5, color=INK)
 
     # --- Panel B: brain, three stacked mini-panels in raw units --------
     # Stacked vertically (not side by side): the side-by-side layout was
     # too narrow, so the p labels spilled into the neighbouring panel.
-    # Each mini-panel is full width with its own scale; s1/s2/s3 are
-    # depth bands by molecules per cell (caption spells them out).
+    # Each mini-panel is full width with its own scale; the depth bands
+    # are by molecules per cell (footnote states the unit).
     from matplotlib.gridspec import GridSpecFromSubplotSpec
     gsB = GridSpecFromSubplotSpec(3, 1, subplot_spec=gs[1, 0],
                                   height_ratios=[2, 2, 4], hspace=0.9)
@@ -269,13 +269,13 @@ def main():
     ax2.set_title("B2  Shannon entropy: no change", loc="left", fontsize=12)
     style_ax(ax2)
     # B3: off-program E2 (genes per cell per decade). Depth bands are
-    # by molecules per cell, spelled out in the row labels.
+    # by molecules per cell, stated in the footnote below the panel.
     ax3 = fig.add_subplot(gsB[2, 0])
     forest(ax3,
-           ["Pooled brain, s1: 1,500 to 2,500 molecules/cell",
-            "Microglia, s1: 1,500 to 2,500 molecules/cell",
-            "Microglia, s2: 2,500 to 4,500 molecules/cell",
-            "Microglia, s3: 4,500 to 9,000 molecules/cell"],
+           ["Pooled brain, the 1,500-to-2,500 band",
+            "Microglia, the 1,500-to-2,500 band",
+            "Microglia, the 2,500-to-4,500 band",
+            "Microglia, the 4,500-to-9,000 band"],
            [b["pooled_E2_s1"]["slope"], b["micro_E2_s1"]["slope"],
             b["micro_E2_s2"]["slope"], b["micro_E2_s3"]["slope"]],
            [b["pooled_E2_s1"]["lo"], b["micro_E2_s1"]["lo"],
@@ -292,7 +292,7 @@ def main():
                     f"{_slope_label(b['micro_E2_s3'])}, "
                     f"{_fmt_p(b['micro_E2_s3']['p'])} (n = 135)"],
            xlim=(-1.1, 2.6),
-           xlabel="mature-silent ectopic count (E2, genes per cell per decade)",
+           xlabel="mature-silent ectopic count (genes per cell per decade)",
            opens=[True, False, False, True])
     ax3.set_title("B3  Mature-silent ectopic count: microglia rise in two depth bands",
                   loc="left", fontsize=12)
@@ -305,9 +305,11 @@ def main():
              "smooth muscle cells (7 donors each) not fitted.",
              ha="center", fontsize=10.5, fontweight="bold", color=INK)
     fig.text(0.5, 0.005,
-             "q = false-discovery-rate-adjusted p value (FDR). Vertical line at 0 = no change. "
-             "Other pooled depth bands also null: s2 p 0.36, s3 p 0.42, s4 p 0.48.\n"
-             "The cross-lineage marker leakage count (E1) is not plotted.",
+             "q = false-discovery-rate-adjusted p value (FDR). Vertical line at 0 = no change.\n"
+             "Other pooled depth bands also null: the 2,500-to-4,500 band p 0.36, "
+             "the 4,500-to-9,000 band p 0.42, the 9,000-to-18,000 band p 0.48.\n"
+             "Depth bands are by molecules per cell. "
+             "The cross-lineage marker leakage count is not plotted.",
              ha="center", fontsize=9.5, color=INK)
 
     OUT.mkdir(parents=True, exist_ok=True)

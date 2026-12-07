@@ -108,7 +108,7 @@ def build_s1():
         ax.text(x, y + 28, f"{y:,}", ha="center", va="bottom", fontsize=10)
     ax.set_title(
         "Most signature genes rest on a single group:\n"
-        "the cleaned mature-to-old signature (P1m, 1,914 genes),\n"
+        "the cleaned mature-to-old signature (1,914 genes),\n"
         "by number of supporting tissue-by-cell-type units",
         fontsize=12,
     )
@@ -129,7 +129,7 @@ def build_s1():
         "702 genes have support in 2 or more groups; 361 in 3 or more; "
         "132 in 5 or more. Maximum support is 11 groups (1 gene).\n"
         "57 genes have support in both directions (up in some groups, down in others).\n"
-        "P1m is the cleaned mature-to-old signature: genes that change with age "
+        "The cleaned mature-to-old signature: genes that change with age "
         "from maturity to old age in mouse, after cleaning.",
         transform=ax.transAxes,
         fontsize=10,
@@ -746,10 +746,10 @@ def build_s2():
 
     pts = [
         ("Gao et al. heart cohort (103 donors)\n"
-         "mature-silent ectopic count (E2)",
+         "mature-silent ectopic count",
          e2g, "slope -0.127, p 0.031", MOUSE),
         ("Yazar et al. blood cohort (919 donors)\n"
-         "mature-silent ectopic count (E2)",
+         "mature-silent ectopic count",
          e2y, "slope -0.033, p 0.0031", HUMAN),
     ]
     fig, ax = plt.subplots(figsize=(9, 6.6))
@@ -775,7 +775,7 @@ def build_s2():
     ax.set_xlabel("Change per decade of age (standard deviations; left of zero means the count falls)")
     ax.set_title("Mature-silent ectopic count falls with age in both cohorts", fontsize=12)
     ax.text(0.0, -0.36,
-            "Mature-silent ectopic count (E2): genes silent in mature cells of the same type, "
+            "Mature-silent ectopic count: genes silent in mature cells of the same type, "
             "matched by depth, so the fall is not a depth artifact.\n"
             f"Gao et al. heart: slope -0.127, 95% interval -0.242 to -0.012, p 0.031, "
             f"103 donors in this stratum ({n_gao_mature} selected mature donors).\n"

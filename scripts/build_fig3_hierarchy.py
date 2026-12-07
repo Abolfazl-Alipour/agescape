@@ -363,7 +363,7 @@ def main():
     axA.set_yticklabels(order0, fontsize=10.5)
     axA.set_xlim(0, 100)
     axA.set_xlabel("Units with at least one significant gene (%)")
-    axA.set_title("A  Level 0: broad only in fly",
+    axA.set_title("A  Per-cell-type: broad only in fly",
                   loc="left", fontsize=13)
     style_ax(axA, xgrid=False)
     axA.xaxis.grid(True, color="#E5E5E5", linewidth=0.7)
@@ -380,7 +380,7 @@ def main():
     # --- B: Level 1, within one tissue/cohort ----------------------------
     axB = fig.add_subplot(gs[0, 1])
     obs_null_panel(axB, l1, ["Mouse", "Human", "Fly", "Worm"],
-                   "B  Level 1: agreement, not in human",
+                   "B  Within-tissue: agreement, not in human",
                    xmax=0.62, qlabel_x=0.40,
                    footnote="Mouse 59 units, 14 mice; human 127 units, 416 donors;\n"
                             "fly 99 units, 72 pools; worm 45 pairs, 10 units, 9 pools.\n"
@@ -394,11 +394,11 @@ def main():
     # into panel D.
     axC = fig.add_subplot(gs[1, 0])
     obs_null_panel(axC, l2, ["Mouse", "Human", "Fly"],
-                   "C  Level 2: only fly agrees",
+                   "C  Whole-species: only fly agrees",
                    xmax=0.22, qlabel_x=0.10,
                    footnote="Mouse 1,451 pairs, 59 units, 14 mice; human 6,675 pairs,\n"
                             "127 units, 416 donors; fly 2,016 pairs, 92 units, 72 pools.\n"
-                            "Worm has a single stratum, so its Level 1 result is its Level 2 result.")
+                            "Worm has a single stratum, so its within-tissue result is its whole-species result.")
 
     # --- D: Level 3, across species: below chance ------------------------
     # The gold dashed line is the chance level; it is named in the panel
@@ -473,7 +473,7 @@ def main():
                     "unclear")
     style_ax(axD3, xgrid=False)
     fig.text(0.75, 0.435,
-             "D  Level 3: across species, below chance\n"
+             "D  Cross-species: below chance\n"
              "(gold line = chance 0.5 for genes, expected "
              f"{100 * l3['func_expected']:.1f}% for functions)",
              ha="center", fontsize=10.5, fontweight="bold", color=INK)
