@@ -276,7 +276,7 @@ def main():
         ("Coordination, Yazar et al. blood", COORD["yazar"]),
     ]
     segs = [("prove", "Supported", GREEN),
-            ("not_prove", "Does not prove\n(adequate precision)", GREY),
+            ("not_prove", "Non-detection\n(adequate precision)", GREY),
             ("inconclusive", "Inconclusive", LIGHT_GREY),
             ("untestable", "Untestable", "white")]
     y = np.arange(len(bars) - 1, -1, -1, dtype=float)
