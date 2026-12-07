@@ -136,7 +136,7 @@ def build_s1():
         va="top",
         ha="left",
     )
-    save(fig, "s1-p1m-multi-unit-support")
+    save(fig, "s1-multi-unit-support")
 
 
 # ---------------------------------------------------------------- S6
@@ -783,7 +783,7 @@ def build_s2():
             f"919 donors in this stratum ({n_yazar_mature} selected mature donors; "
             f"{n_yazar_full} donors in the full age range).",
             transform=ax.transAxes, fontsize=10, va="top", ha="left")
-    save(fig, "s2-ectopic-e2")
+    save(fig, "s2-ectopic-count")
 
 
 if __name__ == "__main__":

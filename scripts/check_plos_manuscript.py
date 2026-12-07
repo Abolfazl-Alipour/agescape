@@ -45,7 +45,7 @@ def main():
     # mature-to-old signature is named only by its descriptive phrase, and
     # the earlier 139-gene signature is named only the same way. The guard
     # is case-sensitive with word boundaries, so the lowercase filename
-    # "s1-p1m-multi-unit-support.pdf" does not trip it.
+    # "s1-multi-unit-support.pdf" does not trip it.
     # 2026-12-07 (Pass 1 tex sweep): the same rule covers every internal-code
     # label as a name. Guard the full token list, case-sensitive, standalone
     # tokens only: P1m/P0m/P1/P0, E1/E2, LODO, M9/M10, H2/H3, YOUNG, M2,
@@ -53,8 +53,8 @@ def main():
     # "Part 1/2/3" and "Part A/B", and s1-s4 as standalone depth-strata
     # labels. False positives avoided: the s1-s4 pattern requires the token
     # NOT to be preceded or followed by a word character or hyphen, so the
-    # lowercase filenames "s1-p1m-multi-unit-support.pdf" and
-    # "s2-ectopic-e2.pdf" do not trip it; "Level" matches only capital-L
+    # lowercase filenames "s1-multi-unit-support.pdf" and
+    # "s2-ectopic-count.pdf" do not trip it; "Level" matches only capital-L
     # "Level" followed by a digit 0-3, so plain "level" and "four-level"
     # pass; "11pt" in \documentclass[11pt]{article} is a font size, not a
     # label, and passes; "Blocked:" in Appendix B has no digit after
