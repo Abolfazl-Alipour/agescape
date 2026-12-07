@@ -2,12 +2,37 @@
 """Check structural requirements for the PLOS ONE manuscript source and PDF."""
 
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 SOURCE = REPO / "report" / "plos-one" / "final-plos-one.tex"
 PDF = SOURCE.with_suffix(".pdf")
+
+
+def extract_pdf_text(path):
+    """Extract the text of one figure PDF for the internal-label scan.
+
+    Primary: `pdftotext` (poppler), verified present on this VM.
+    Fallback: pypdf, if installed. If neither is available, exit
+    loudly with a clear message instead of silently skipping the scan.
+    """
+    pdftotext = shutil.which("pdftotext")
+    if pdftotext is not None:
+        result = subprocess.run([pdftotext, str(path), "-"],
+                                capture_output=True, text=True)
+        assert result.returncode == 0, \
+            f"pdftotext failed on {path}: {result.stderr.strip()}"
+        return result.stdout
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        sys.exit("ERROR: figure-art scan needs pdftotext or pypdf; "
+                 "neither is available, refusing to skip the scan")
+    return "\n".join(page.extract_text() or ""
+                     for page in PdfReader(str(path)).pages)
 
 
 def main():
@@ -118,6 +143,27 @@ def main():
     si_refs = [int(n) for n in re.findall(r"\bS(\d+) Fig\b", si_section)]
     assert si_refs == list(range(1, len(si_refs) + 1)), f"SI references not sequential from S1: {si_refs}"
     assert len(si_refs) == len(si_files), "SI reference count does not match listed SI files"
+    # 2026-12-07 (Track B): the same internal-label guard scans the
+    # figure art itself, all 15 figure PDFs (9 distinct main figures
+    # plus 6 SI figures). Only PDF CONTENT is scanned, never
+    # filenames, so clean SI filenames cannot trip it. The
+    # false-positive exclusions from the tex guard carry over
+    # unchanged: "Lgals3" cannot trip the s1-s4 pattern (the "s3"
+    # inside it is preceded by "l", a word character, which the
+    # lookbehind forbids), and a GEO accession such as "GSE229022"
+    # cannot trip E1/E2 (the "E2" is followed by a digit, so there is
+    # no word boundary after it).
+    figure_pdfs = sorted({SOURCE.parent / f for f in set(figures)} |
+                         {SOURCE.parent / "figures-si" / name for name in si_files})
+    assert len(figure_pdfs) == 15, \
+        f"Expected 15 figure PDFs to scan, found {len(figure_pdfs)}"
+    extractor = "pdftotext" if shutil.which("pdftotext") else "pypdf"
+    for pdf_path in figure_pdfs:
+        art = extract_pdf_text(pdf_path)
+        for pattern, name in forbidden_labels:
+            assert not re.search(pattern, art), \
+                f"Internal label left in figure art {pdf_path.name}: {name}"
+    print(f"PASS: figure art scanned ({len(figure_pdfs)} PDFs via {extractor}); no internal labels")
 
     sections = re.findall(r"\\section\*\{([^}]+)\}", text)
     expected = ["Abstract", "Introduction", "Materials and Methods", "Results", "Discussion",
