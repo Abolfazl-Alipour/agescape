@@ -41,6 +41,13 @@ def main():
     # plus the five results figures, now Figures 5 to 9), so Figure 10 is the
     # first number that must not appear as a stale reference (was Figure 6 at five).
     assert "Figure 10" not in text
+    # 2026-12-07: Reza ordered no "P1m" as a name in the paper; the cleaned
+    # mature-to-old signature is named only by its descriptive phrase, and
+    # the earlier 139-gene signature is named only the same way. The guard
+    # is case-sensitive with word boundaries, so the lowercase filename
+    # "s1-p1m-multi-unit-support.pdf" does not trip it.
+    assert not re.search(r"\bP1m\b|\bP0m\b|\bP1\b|\bP0\b", text), \
+        "Standalone P1m/P0m/P1/P0 label left in manuscript"
     main_body, si_section = text.split(r"\section*{Supporting Information}", 1)
     si_section = si_section.split(r"\section*{References}", 1)[0]
     assert not re.search(r"\bS\d+ Fig\b", main_body), "SI reference outside SI section"
