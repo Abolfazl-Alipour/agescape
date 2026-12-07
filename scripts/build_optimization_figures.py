@@ -17,13 +17,13 @@ Fig 1: mature-to-old cell-fraction age slopes (forest) plus donor
   scatterplots with fitted lines for the three headline fraction rows.
 Fig 2: donor scatterplots of partial residuals with fitted lines:
   (a) stratified scatter versus age in Gao heart, (b) stratified scatter
-  versus age in Yazar blood, (c) pooled center shift versus age in
+  versus age in Yazar blood, (c) pooled center distance versus age in
   Yazar blood, (d) Shannon entropy versus age in Gao heart,
   (e) Shannon entropy versus age in Yazar blood. Points are partial
   residuals (each plotted value after removing the fitted model
   covariates), so every plotted cloud matches its fitted line; the raw
   clouds run the other way in the Gao scatter and Yazar pooled
-  center-shift panels. Scatter and Shannon values are standardized
+  center-distance panels. Scatter and Shannon values are standardized
   within cell type (cell-type mean subtracted, divided by cell-type SD),
   matching the stratified model. The file is fig2-narrowing-panels.
 Fig 3: core 48-unit transport verdicts, cleaned-only
@@ -387,7 +387,7 @@ def _fit_stratified_partial_residuals(ds, metric, table_csv, donor_csv, out_col,
 
 
 def _fit_pooled_partial_residuals():
-    """Refit the Yazar pooled center-shift primary model exactly as
+    """Refit the Yazar pooled center-distance primary model exactly as
     fit_ols_model_row does (sex, depth, batch indicators with the largest
     batch as reference; batches with fewer than 2 donors dropped; outcome
     divided by its SD) and return partial residuals in SD units, so a
@@ -436,7 +436,7 @@ def _fit_pooled_partial_residuals():
     assert len(cov_cols) == len(str(prow["covariates_active"]).split(";")), cov_cols
     idx = [list(fit.model.exog_names).index(c) for c in cov_cols]
     y_plot = (y - fit.model.exog[:, idx] @ fit.params[cov_cols].to_numpy(dtype=float)) / outcome_sd
-    # Display-only centering: the raw center-shift mean is 0.58 against an
+    # Display-only centering: the raw pooled center distance mean is 0.58 against an
     # SD of 0.011, so the uncentered partial residual sits near +67 SD; the
     # level is arbitrary (intercept at age zero), so center the cloud at
     # zero. This vertical shift changes no slope and no number.
@@ -444,7 +444,7 @@ def _fit_pooled_partial_residuals():
     out = pd.DataFrame({"age_years": pool["age_years"].to_numpy(dtype=float), "y_plot": y_plot})
     check = sm.OLS(out["y_plot"], sm.add_constant(out["age_years"])).fit()
     assert abs(float(check.params["age_years"]) - cslope / 10.0) < 1e-9
-    print(f"  partial-residual check yazar pooled center shift: refit {slope_sd:+.6f} SD/decade, "
+    print(f"  partial-residual check yazar pooled center distance: refit {slope_sd:+.6f} SD/decade, "
           f"plotted OLS {float(check.params['age_years']):+.6f} SD/year (committed {cslope / 10.0:+.6f})")
     return out, cslope, cp
 
@@ -496,14 +496,14 @@ def fig2_mature_drift():
         "yazar", "shannon", RESULTS / "followup-mature-fulldepth-yazar-spread.csv",
         RESULTS / "followup-mature-fulldepth-yazar-donor-part2.csv", "full_shannon",
         n_cells_min=20)
-    # stratified Yazar center shift, not plotted as a panel: its value is
+    # stratified Yazar drift, not plotted as a panel: its value is
     # annotated in panel (c) to explain the pooled-vs-stratified difference
     _, strat_cs_slope, strat_cs_p = _fit_stratified_partial_residuals(
         "yazar", "drift", RESULTS / "followup-mature-fulldepth-yazar-cell-drift.csv",
         RESULTS / "followup-mature-fulldepth-yazar-donor-part1.csv", "drift")
     assert abs(strat_cs_slope - (-0.004388)) < 1e-6, strat_cs_slope
     assert abs(strat_cs_p - 0.265942) < 1e-6, strat_cs_p
-    # pooled Yazar center shift (committed +0.0400 SD/decade, p 2.99e-05)
+    # pooled Yazar center distance (committed +0.0400 SD/decade, p 2.99e-05)
     pool, pool_slope, pool_p = _fit_pooled_partial_residuals()
 
     fig = plt.figure(figsize=(10.5, 11.0))
@@ -523,7 +523,7 @@ def fig2_mature_drift():
     ax_ys.text(0.05, 0.95, f"slope {yaz_scat_slope:+.4f} SD per decade\np {yaz_scat_p:.3g}",
                transform=ax_ys.transAxes, fontsize=10, va="top", ha="left")
     _scatter_panel(ax_pool, pool, pool_slope, HUMAN,
-                   "(c) Pooled center shift, Yazar blood", "Center shift, pooled across cell types (SD)")
+                   "(c) Pooled center distance, Yazar blood", "Pooled center distance, across cell types (SD)")
     ax_pool.text(0.05, 0.95, f"slope {pool_slope:+.4f} SD per decade\np {pool_p:.3g}",
                  transform=ax_pool.transAxes, fontsize=10, va="top", ha="left")
     ax_pool.text(0.98, 0.05,
@@ -542,8 +542,8 @@ def fig2_mature_drift():
                  fontsize=12, y=0.985)
     fig.text(0.5, 0.01,
              "Points are partial residuals: each point shows the value after removing the fitted effects of sex, depth, cell type, and study batch\n"
-             "(pooled center-shift panel: sex, depth, and batch only), so each plotted cloud matches its fitted line.\n"
-             "The raw clouds run the other way in the Gao scatter and Yazar pooled center-shift panels.",
+             "(pooled center-distance panel: sex, depth, and batch only), so each plotted cloud matches its fitted line.\n"
+             "The raw clouds run the other way in the Gao scatter and Yazar pooled center-distance panels.",
              ha="center", va="bottom", fontsize=10)
     fig.tight_layout(rect=[0, 0.05, 1, 0.96])
     save(fig, "fig2-narrowing-panels")
