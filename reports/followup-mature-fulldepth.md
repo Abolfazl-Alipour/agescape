@@ -16,11 +16,11 @@ Original selected donors include 117 Gao and 981 Yazar donors. Original global m
 
 | Dataset | Selected donors original -> mature | Lost | Baseline donors 30-39 | Global donors original -> mature | Eligible cells original -> mature | Cells lost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Gao heart | 117 -> 109 | 8 | 12 | 113 -> 104 (center_shift) / 105 (scatter/Part 2) | 522,761 -> 482,902 | 39,859 |
+| Gao heart | 117 -> 109 | 8 | 12 | 113 -> 104 (drift) / 105 (scatter/Part 2) | 522,761 -> 482,902 | 39,859 |
 | Yazar blood | 981 -> 932 | 49 | 59 | 973 -> 925 | 617,760 -> 592,250 | 25,510 |
 
-- Gao heart: 482,902 total eligible cells at >= 1500 UMI across 109 mature donors; 482,863 cells in pooled primary model; 477,460 cells across 104 donors in stratified-global center_shift (480,355 cells across 105 donors in stratified-global scatter).
-- Yazar blood: 592,250 total eligible cells at >= 1500 UMI across 932 mature donors; 592,250 cells in pooled primary model; 503,423 cells across 925 donors in stratified-global center_shift (509,717 cells across 925 donors in stratified-global scatter).
+- Gao heart: 482,902 total eligible cells at >= 1500 UMI across 109 mature donors; 482,863 cells in pooled primary model; 477,460 cells across 104 donors in stratified-global drift (480,355 cells across 105 donors in stratified-global scatter).
+- Yazar blood: 592,250 total eligible cells at >= 1500 UMI across 932 mature donors; 592,250 cells in pooled primary model; 503,423 cells across 925 donors in stratified-global drift (509,717 cells across 925 donors in stratified-global scatter).
 
 ## Primary verdicts and exact effects
 
@@ -28,14 +28,14 @@ Effects below are stratified-global SD per decade. Original values are full-rang
 
 | Dataset | Endpoint | Original slope, p | Mature slope, p, SNR, MDE80 | Mature verdict | Reason |
 | --- | --- | --- | --- | --- | --- |
-| Gao heart | Part 1 center shift | 0.01977, p 2.778e-01 | -0.01298, p 5.945e-01, SNR 0.869, MDE80 0.0687 | DOES NOT PROVE | Global center_shift fails PROVES (slope=-0.0130, p=0.594, MDE80=0.069 [high_power<=0.25]) |
+| Gao heart | Part 1 drift | 0.01977, p 2.778e-01 | -0.01298, p 5.945e-01, SNR 0.869, MDE80 0.0687 | DOES NOT PROVE | Global drift fails PROVES (slope=-0.0130, p=0.594, MDE80=0.069 [high_power<=0.25]) |
 | Gao heart | Part 1 scatter | -0.0632, p 2.697e-02 | -0.07228, p 4.103e-02, SNR 4.85, MDE80 0.0988 | DOES NOT PROVE | Global scatter fails PROVES (slope=-0.0723, p=0.041, MDE80=0.099 [high_power<=0.25]) |
 | Gao heart | Part 2 Shannon | -0.09984, p 1.281e-02 | -0.1001, p 5.390e-02, SNR 7.05, MDE80 0.145 | DOES NOT PROVE | shannon fails PROVES (slope=-0.1001, p=0.0539, MDE80=0.145 [high_power<=0.25]) |
 | Gao heart | Part 2 KL methods | 0.09984, p 1.281e-02 | 0.1001, p 5.390e-02, SNR 7.05, MDE80 0.145 | DOES NOT PROVE | deman_kl_methods fails PROVES (slope=0.1001, p=0.0539, MDE80=0.145 [high_power<=0.25]) |
 | Gao heart | Part 2 KL sqrt | 0.03824, p 1.828e-02 | 0.04171, p 5.436e-02, SNR 2.77, MDE80 0.0606 | DOES NOT PROVE | deman_kl_sqrt fails PROVES (slope=0.0417, p=0.0544, MDE80=0.061 [high_power<=0.25]) |
 | Gao heart | Part 3 E1 count | 0.03071, p 5.643e-01 | -0.06331, p 4.683e-01, SNR 2.16, MDE80 0.246 | DOES NOT PROVE | E1 fails randomness PROVES (cnt p=0.468, SNR=2.16, MDE80=0.246<=0.5) |
 | Gao heart | Part 3 E2 stratum count | -0.0179, p 6.581e-01 | -0.1269, p 3.112e-02, SNR 36.3, MDE80 0.164 | DOES NOT PROVE | E2 fails randomness PROVES (cnt p=0.0311, SNR=36.33, MDE80=0.164<=0.5) |
-| Yazar blood | Part 1 center shift | -0.002807, p 3.839e-01 | -0.004388, p 2.659e-01, SNR 0.731, MDE80 0.0111 | DOES NOT PROVE | Global center_shift fails PROVES (slope=-0.0044, p=0.266, MDE80=0.011 [high_power<=0.25]) |
+| Yazar blood | Part 1 drift | -0.002807, p 3.839e-01 | -0.004388, p 2.659e-01, SNR 0.731, MDE80 0.0111 | DOES NOT PROVE | Global drift fails PROVES (slope=-0.0044, p=0.266, MDE80=0.011 [high_power<=0.25]) |
 | Yazar blood | Part 1 scatter | -0.01689, p 1.481e-04 | -0.01967, p 6.685e-05, SNR 3.31, MDE80 0.0138 | DOES NOT PROVE | Global scatter fails PROVES (slope=-0.0197, p=6.69e-05, MDE80=0.014 [high_power<=0.25]) |
 | Yazar blood | Part 2 Shannon | -0.02219, p 7.882e-03 | -0.02977, p 3.649e-03, SNR 5.04, MDE80 0.0287 | DOES NOT PROVE | shannon fails PROVES (slope=-0.0298, p=0.00365, MDE80=0.029 [high_power<=0.25]) |
 | Yazar blood | Part 2 KL methods | 0.02219, p 7.882e-03 | 0.02977, p 3.649e-03, SNR 5.04, MDE80 0.0287 | DOES NOT PROVE | deman_kl_methods fails PROVES (slope=0.0298, p=0.00365, MDE80=0.029 [high_power<=0.25]) |
@@ -47,7 +47,7 @@ Effects below are stratified-global SD per decade. Original values are full-rang
 
 ### Gao heart
 
-- Part 1 center shift: The original non-significant result remained non-significant; original slope 0.01977 (p 2.778e-01), mature slope -0.01298 (p 5.945e-01, MDE80 0.0687).
+- Part 1 drift: The original non-significant result remained non-significant; original slope 0.01977 (p 2.778e-01), mature slope -0.01298 (p 5.945e-01, MDE80 0.0687).
 - Part 1 scatter: The nominally significant direction survived; original slope -0.0632 (p 2.697e-02), mature slope -0.07228 (p 4.103e-02, MDE80 0.0988).
 - Part 2 Shannon: The original nominal significance died; original slope -0.09984 (p 1.281e-02), mature slope -0.1001 (p 5.390e-02, MDE80 0.145).
 - Part 2 KL methods: The original nominal significance died; original slope 0.09984 (p 1.281e-02), mature slope 0.1001 (p 5.390e-02, MDE80 0.145).
@@ -57,7 +57,7 @@ Effects below are stratified-global SD per decade. Original values are full-rang
 
 ### Yazar blood
 
-- Part 1 center shift: The original non-significant result remained non-significant; original slope -0.002807 (p 3.839e-01), mature slope -0.004388 (p 2.659e-01, MDE80 0.0111).
+- Part 1 drift: The original non-significant result remained non-significant; original slope -0.002807 (p 3.839e-01), mature slope -0.004388 (p 2.659e-01, MDE80 0.0111).
 - Part 1 scatter: The nominally significant direction survived; original slope -0.01689 (p 1.481e-04), mature slope -0.01967 (p 6.685e-05, MDE80 0.0138).
 - Part 2 Shannon: The nominally significant direction survived; original slope -0.02219 (p 7.882e-03), mature slope -0.02977 (p 3.649e-03, MDE80 0.0287).
 - Part 2 KL methods: The nominally significant direction survived; original slope 0.02219 (p 7.882e-03), mature slope 0.02977 (p 3.649e-03, MDE80 0.0287).
@@ -73,12 +73,12 @@ Pooled slopes are not within-cell-type evidence. A pooled positive with a discor
 
 | Dataset | Part and metric | Pooled raw slope | Pooled SD slope | p | Stratified SD slope | Stratified p |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Gao heart | Part 1 center_shift | -0.00205683 | -0.0416095 | 2.692e-01 | -0.012977 | 5.945e-01 |
+| Gao heart | Part 1 drift / pooled center distance | -0.00205683 | -0.0416095 | 2.692e-01 | -0.012977 | 5.945e-01 |
 | Gao heart | Part 1 scatter | -0.00504373 | -0.101133 | 3.466e-02 | -0.0722825 | 4.103e-02 |
 | Gao heart | Part 2 shannon | -0.0216372 | -0.102704 | 1.206e-01 | -0.100142 | 5.390e-02 |
 | Gao heart | Part 2 deman_kl_methods | 0.0216372 | 0.102704 | 1.206e-01 | 0.100142 | 5.390e-02 |
 | Gao heart | Part 2 deman_kl_sqrt | 0.00928506 | 0.054861 | 1.962e-02 | 0.0417144 | 5.436e-02 |
-| Yazar blood | Part 1 center_shift | 0.000455084 | 0.0400032 | 2.992e-05 | -0.00438789 | 2.659e-01 |
+| Yazar blood | Part 1 drift / pooled center distance | 0.000455084 | 0.0400032 | 2.992e-05 | -0.00438789 | 2.659e-01 |
 | Yazar blood | Part 1 scatter | 0.000171941 | 0.00940395 | 2.925e-01 | -0.0196652 | 6.685e-05 |
 | Yazar blood | Part 2 shannon | 0.00292141 | 0.0261701 | 6.436e-02 | -0.0297734 | 3.649e-03 |
 | Yazar blood | Part 2 deman_kl_methods | -0.00292141 | -0.0261701 | 6.436e-02 | 0.0297734 | 3.649e-03 |
@@ -92,10 +92,10 @@ Full-range context only (never mature evidence): SD slope 0.0465764, p 6.948e-07
 
 | Dataset | Sensitivity | SD slope | p |
 | --- | --- | ---: | ---: |
-| Gao heart | Center equal reference size | 0.0377232 | 7.656e-02 |
-| Gao heart | Center Pythagorean centroid | 0.0204142 | 6.315e-01 |
-| Gao heart | Center spline residual | -0.0190183 | 7.286e-01 |
-| Gao heart | Center rarefied 1500 | -0.0479176 | 2.553e-01 |
+| Gao heart | Drift equal reference size | 0.0377232 | 7.656e-02 |
+| Gao heart | Drift Pythagorean centroid | 0.0204142 | 6.315e-01 |
+| Gao heart | Drift spline residual | -0.0190183 | 7.286e-01 |
+| Gao heart | Drift rarefied 1500 | -0.0479176 | 2.553e-01 |
 | Gao heart | Scatter rarefied 1500 | -0.140079 | 1.572e-02 |
 | Gao heart | Shannon rarefied 1500 | -0.111861 | 6.479e-02 |
 | Gao heart | Shannon rarefied 3000 | -0.101854 | 7.270e-02 |
@@ -104,10 +104,10 @@ Full-range context only (never mature evidence): SD slope 0.0465764, p 6.948e-07
 | Gao heart | E1 stringent count | -0.063627 | 4.660e-01 |
 | Gao heart | E2 global count, depth vulnerable | -0.0883833 | 2.752e-02 |
 | Gao heart | E2 global count rarefied 1500 | -0.161039 | 6.152e-03 |
-| Yazar blood | Center equal reference size | 0.00395865 | 3.461e-01 |
-| Yazar blood | Center Pythagorean centroid | 0.013539 | 2.095e-01 |
-| Yazar blood | Center spline residual | -0.026085 | 2.204e-02 |
-| Yazar blood | Center rarefied 1500 | -0.0220972 | 2.078e-03 |
+| Yazar blood | Drift equal reference size | 0.00395865 | 3.461e-01 |
+| Yazar blood | Drift Pythagorean centroid | 0.013539 | 2.095e-01 |
+| Yazar blood | Drift spline residual | -0.026085 | 2.204e-02 |
+| Yazar blood | Drift rarefied 1500 | -0.0220972 | 2.078e-03 |
 | Yazar blood | Scatter rarefied 1500 | -0.0320917 | 1.361e-05 |
 | Yazar blood | Shannon rarefied 1500 | -0.0269001 | 7.975e-03 |
 | Yazar blood | Shannon rarefied 3000 | -0.026752 | 2.811e-01 |
@@ -147,14 +147,14 @@ Original E2 global cell-type counts and E2 stratum CT-stratum counts were not re
 
 | Dataset | Endpoint | MDE80 original -> mature | Fold change |
 | --- | --- | ---: | ---: |
-| Gao heart | Part 1 center shift | 0.05123 -> 0.06873 | 1.34x |
+| Gao heart | Part 1 drift | 0.05123 -> 0.06873 | 1.34x |
 | Gao heart | Part 1 scatter | 0.07969 -> 0.0988 | 1.24x |
 | Gao heart | Part 2 Shannon | 0.1115 -> 0.1453 | 1.3x |
 | Gao heart | Part 2 KL methods | 0.1115 -> 0.1453 | 1.3x |
 | Gao heart | Part 2 KL sqrt | 0.04513 -> 0.06063 | 1.34x |
 | Gao heart | Part 3 E1 count | 0.1501 -> 0.246 | 1.64x |
 | Gao heart | Part 3 E2 stratum count | 0.114 -> 0.1642 | 1.44x |
-| Yazar blood | Part 1 center shift | 0.009037 -> 0.01106 | 1.22x |
+| Yazar blood | Part 1 drift | 0.009037 -> 0.01106 | 1.22x |
 | Yazar blood | Part 1 scatter | 0.01244 -> 0.01377 | 1.11x |
 | Yazar blood | Part 2 Shannon | 0.02337 -> 0.02865 | 1.23x |
 | Yazar blood | Part 2 KL methods | 0.02337 -> 0.02865 | 1.23x |
