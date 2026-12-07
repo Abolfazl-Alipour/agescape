@@ -1371,17 +1371,17 @@ def _build_part2_table_and_fit(meta: dict[str, Any], part2_ckpt: dict[str, Any])
 
 
 def _part1_shard_worker(shard_id: int) -> dict[str, Any]:
-    """Process 1 contiguous donor shard from disk for Part 1 (center_shift + scatter + 5-SH + 1500 + EqualRef + 20cell)."""
+    """Process 1 contiguous donor shard from disk for Part 1 (drift + scatter + 5-SH + 1500 + EqualRef + 20cell)."""
     ds_name = _W_CTX["ds_name"]
     ds_code = 1 if ds_name == "gao" else 2
     n_genes = _W_CTX["n_genes"]
     n_cts = _W_CTX["n_cts"]
     n_donors = _W_CTX["n_donors"]
     bin_arr = _W_CTX["bin_arr"]
-    sqrt_ref_full = _W_CTX["sqrt_ref_full"]          # {ct_i: float64[n_genes]}
-    sqrt_ref_loo = _W_CTX["sqrt_ref_loo"]            # {(d, ct_i): float64[n_genes]}
-    sqrt_ref_15_full = _W_CTX["sqrt_ref_15_full"]
-    sqrt_ref_15_loo = _W_CTX["sqrt_ref_15_loo"]
+    sqrt_drift_ref_full = _W_CTX["sqrt_drift_ref_full"]          # {ct_i: float64[n_genes]}
+    sqrt_drift_ref_loo = _W_CTX["sqrt_drift_ref_loo"]            # {(d, ct_i): float64[n_genes]}
+    sqrt_drift_ref_15_full = _W_CTX["sqrt_drift_ref_15_full"]
+    sqrt_drift_ref_15_loo = _W_CTX["sqrt_drift_ref_15_loo"]
     q_loo_mats = _W_CTX["q_loo_mats"]                # {ct_i: (n_genes, n_Y_T), young_d_list}
 
     sdir = _shard_dir(ds_name)
@@ -1422,12 +1422,12 @@ def _part1_shard_worker(shard_id: int) -> dict[str, Any]:
         bc_sc = np.bincount(r_ids, weights=np.sqrt(p_val * p_loo), minlength=nc)
         sc_full = np.sqrt(np.maximum(0.0, 1.0 - np.clip(bc_sc, 0.0, 1.0)))
 
-        # Center shift to YOUNG LOO ref
-        cs_full = np.full(nc, np.nan, dtype=np.float64)
-        ref_sq = sqrt_ref_loo.get((di, ci)) if bin_arr[di] == 1 else sqrt_ref_full.get(ci)
+        # Drift to YOUNG LOO ref
+        drift_full = np.full(nc, np.nan, dtype=np.float64)
+        ref_sq = sqrt_drift_ref_loo.get((di, ci)) if bin_arr[di] == 1 else sqrt_drift_ref_full.get(ci)
         pyth_h2_cent, equal_ref_mean = np.nan, np.nan
         if ref_sq is not None:
-            cs_full = fast_hellinger_csr_vec(l1_m, ref_sq, already_l1=True)
+            drift_full = fast_hellinger_csr_vec(l1_m, ref_sq, already_l1=True)
             cent_mean = cent_sum / float(nc)
             pyth_h2_cent = float(max(0.0, 1.0 - float(np.sum(np.sqrt(cent_mean) * ref_sq))))
         if (not is_pool) and ci in q_loo_mats:
@@ -1445,7 +1445,7 @@ def _part1_shard_worker(shard_id: int) -> dict[str, Any]:
             ct_ztz[ci] += z_sp.T @ z_sp
             ct_zty[ci, 1] += z_sp.T @ sc_full
             if ref_sq is not None:
-                ct_zty[ci, 0] += z_sp.T @ cs_full
+                ct_zty[ci, 0] += z_sp.T @ drift_full
 
         # 1500-UMI rarefaction sensitivity (seed 0)
         rng_15 = np.random.default_rng(np.random.SeedSequence([MASTER_SEED, ds_code, 15001, di, ci if not is_pool else 999]))
@@ -1457,11 +1457,11 @@ def _part1_shard_worker(shard_id: int) -> dict[str, Any]:
         pl15 = np.maximum(cent15[l1_15.indices] - l1_15.data, 0.0) / float(nc - 1)
         bc15_sc = np.bincount(r15_ids, weights=np.sqrt(l1_15.data * pl15), minlength=nc)
         sc_15 = np.sqrt(np.maximum(0.0, 1.0 - np.clip(bc15_sc, 0.0, 1.0)))
-        ref15_sq = sqrt_ref_15_loo.get((di, ci)) if bin_arr[di] == 1 else sqrt_ref_15_full.get(ci)
-        cs_15_mean = float(fast_hellinger_csr_vec(l1_15, ref15_sq, already_l1=True).mean()) if ref15_sq is not None else np.nan
+        ref15_sq = sqrt_drift_ref_15_loo.get((di, ci)) if bin_arr[di] == 1 else sqrt_drift_ref_15_full.get(ci)
+        drift_15_mean = float(fast_hellinger_csr_vec(l1_15, ref15_sq, already_l1=True).mean()) if ref15_sq is not None else np.nan
 
-        # 5-seed Binomial Split-Half (against exact full YOUNG ref for center_shift, internal H1/H2 centroids for scatter!)
-        sh_cs_h1, sh_cs_h2, sh_sc_h1, sh_sc_h2 = [], [], [], []
+        # 5-seed Binomial Split-Half (against exact full YOUNG ref for drift, internal H1/H2 centroids for scatter!)
+        sh_drift_h1, sh_drift_h2, sh_sc_h1, sh_sc_h2 = [], [], [], []
         d_raw = np.rint(sub_m.data).astype(np.int64)
         r_m = np.repeat(np.arange(nc, dtype=np.int32), np.diff(sub_m.indptr))
         c_m = sub_m.indices
@@ -1476,14 +1476,14 @@ def _part1_shard_worker(shard_id: int) -> dict[str, Any]:
                 tot_h = np.maximum(np.bincount(rp, weights=vp, minlength=nc), 1.0)
                 pv = vp / tot_h[rp]
                 ch_m = sp.csr_matrix((pv, (rp, cp)), shape=(nc, n_genes))
-                cs_v = float(fast_hellinger_csr_vec(ch_m, ref_sq, already_l1=True).mean()) if ref_sq is not None else np.nan
+                drift_v = float(fast_hellinger_csr_vec(ch_m, ref_sq, already_l1=True).mean()) if ref_sq is not None else np.nan
                 csum_h = np.asarray(ch_m.sum(axis=0)).ravel()
                 pl_h = np.maximum(csum_h[cp] - pv, 0.0) / float(nc - 1)
                 bc_h = np.bincount(rp, weights=np.sqrt(pv * pl_h), minlength=nc)
                 sc_v = float(np.sqrt(np.maximum(0.0, 1.0 - np.clip(bc_h, 0.0, 1.0))).mean())
-                res_halves.append((cs_v, sc_v))
-            sh_cs_h1.append(res_halves[0][0])
-            sh_cs_h2.append(res_halves[1][0])
+                res_halves.append((drift_v, sc_v))
+            sh_drift_h1.append(res_halves[0][0])
+            sh_drift_h2.append(res_halves[1][0])
             sh_sc_h1.append(res_halves[0][1])
             sh_sc_h2.append(res_halves[1][1])
 
@@ -1508,9 +1508,11 @@ def _part1_shard_worker(shard_id: int) -> dict[str, Any]:
             "mean_log_umi": float(np.log(sub_u.astype(np.float64)).mean()),
             "mean_inv_umi": float(inv_u.mean()),
             "z_mean": z_sp.mean(axis=0),
-            "center_shift": float(cs_full.mean()) if np.all(np.isfinite(cs_full)) else np.nan,
-            "center_shift_1500": cs_15_mean,
-            "center_shift_eqref": equal_ref_mean,
+            "drift": float(drift_full.mean()) if (not is_pool and np.all(np.isfinite(drift_full))) else np.nan,
+            "drift_1500": drift_15_mean if not is_pool else np.nan,
+            "drift_eqref": equal_ref_mean,
+            "pooled_center_distance": float(drift_full.mean()) if (is_pool and np.all(np.isfinite(drift_full))) else np.nan,
+            "pooled_center_distance_1500": drift_15_mean if is_pool else np.nan,
             "pyth_h2_centroid": pyth_h2_cent,
             "scatter": float(sc_full.mean()),
             "pyth_h2_scatter": float((sc_full ** 2).mean()),
@@ -1518,8 +1520,10 @@ def _part1_shard_worker(shard_id: int) -> dict[str, Any]:
             "scatter_20cells": sc_20_mean,
         }
         for si_sh in range(len(SH_SEEDS)):
-            rec[f"h1_s{si_sh}_center_shift"] = sh_cs_h1[si_sh]
-            rec[f"h2_s{si_sh}_center_shift"] = sh_cs_h2[si_sh]
+            rec[f"h1_s{si_sh}_drift"] = sh_drift_h1[si_sh] if not is_pool else np.nan
+            rec[f"h2_s{si_sh}_drift"] = sh_drift_h2[si_sh] if not is_pool else np.nan
+            rec[f"h1_s{si_sh}_pooled_center_distance"] = sh_drift_h1[si_sh] if is_pool else np.nan
+            rec[f"h2_s{si_sh}_pooled_center_distance"] = sh_drift_h2[si_sh] if is_pool else np.nan
             rec[f"h1_s{si_sh}_scatter"] = sh_sc_h1[si_sh]
             rec[f"h2_s{si_sh}_scatter"] = sh_sc_h2[si_sh]
         return rec
@@ -1540,7 +1544,7 @@ def _part1_shard_worker(shard_id: int) -> dict[str, Any]:
 
 
 def run_pass2_part1_and_export(meta: dict[str, Any], ds_name: str, part2_mod_df: pd.DataFrame) -> dict[str, Any]:
-    """Pass 2 (ZERO HDF5 reads): Part 1 center_shift & scatter + EqualRef + Pythagorean + Part A cross-check -> CSVs."""
+    """Pass 2 (ZERO HDF5 reads): Part 1 drift & scatter + EqualRef + Pythagorean + Part A cross-check -> CSVs."""
     t0 = time.perf_counter()
     with open(CACHE_DIR / f"{ds_name}_pass1_part1_refs.pkl", "rb") as pf:
         p1r = pickle.load(pf)
@@ -1616,8 +1620,8 @@ def run_pass2_part1_and_export(meta: dict[str, Any], ds_name: str, part2_mod_df:
     global _W_CTX
     _W_CTX = {
         "ds_name": ds_name, "n_genes": n_genes, "n_cts": n_cts, "n_donors": n_donors,
-        "bin_arr": bin_arr, "sqrt_ref_full": sq_full, "sqrt_ref_loo": sq_loo,
-        "sqrt_ref_15_full": sq15_full, "sqrt_ref_15_loo": sq15_loo, "q_loo_mats": q_mats,
+        "bin_arr": bin_arr, "sqrt_drift_ref_full": sq_full, "sqrt_drift_ref_loo": sq_loo,
+        "sqrt_drift_ref_15_full": sq15_full, "sqrt_drift_ref_15_loo": sq15_loo, "q_loo_mats": q_mats,
     }
     all_rows: list[dict[str, Any]] = []
     ct_ztz = np.zeros((n_cts, 5, 5), dtype=np.float64)
@@ -1663,10 +1667,12 @@ def run_pass2_part1_and_export(meta: dict[str, Any], ds_name: str, part2_mod_df:
             "_depth2": float(r["mean_log_umi"]) ** 2,
             "_inv_umi": float(r["mean_inv_umi"]),
             "_log_n_cells": float(np.log(max(r["n_cells"], 1))),
-            "center_shift": r["center_shift"],
-            "center_shift_1500": r["center_shift_1500"],
-            "center_shift_eqref": r["center_shift_eqref"],
-            "spline_resid_center_shift": (r["center_shift"] - float(z_m @ beta_sp[ci, 0])) if (not is_pool and np.isfinite(r["center_shift"])) else np.nan,
+            "drift": r["drift"],
+            "drift_1500": r["drift_1500"],
+            "drift_eqref": r["drift_eqref"],
+            "spline_resid_drift": (r["drift"] - float(z_m @ beta_sp[ci, 0])) if (not is_pool and np.isfinite(r["drift"])) else np.nan,
+            "pooled_center_distance": r["pooled_center_distance"],
+            "pooled_center_distance_1500": r["pooled_center_distance_1500"],
             "pyth_h2_centroid": r["pyth_h2_centroid"],
             "scatter": r["scatter"],
             "scatter_1500": r["scatter_1500"],
@@ -1675,7 +1681,7 @@ def run_pass2_part1_and_export(meta: dict[str, Any], ds_name: str, part2_mod_df:
             "pyth_h2_scatter": r["pyth_h2_scatter"],
         }
         for si_sh in range(len(SH_SEEDS)):
-            for m_nm in ("center_shift", "scatter"):
+            for m_nm in ("drift", "scatter"):
                 rec[f"h1_s{si_sh}_{m_nm}"] = r[f"h1_s{si_sh}_{m_nm}"]
                 rec[f"h2_s{si_sh}_{m_nm}"] = r[f"h2_s{si_sh}_{m_nm}"]
         df1_rows.append(rec)
@@ -1695,40 +1701,44 @@ def run_pass2_part1_and_export(meta: dict[str, Any], ds_name: str, part2_mod_df:
     min_df = 5 if is_gao else 10
 
     arms_p1 = [
-        ("center_shift", "full_depth", "primary_full_depth", "center_shift", False),
-        ("center_shift", "equal_ref_size", "sensitivity_equal_ref", "center_shift_eqref", False),
-        ("center_shift", "spline_resid_full", "sensitivity_spline_resid", "spline_resid_center_shift", False),
-        ("center_shift", "pythagorean_centroid_h2", "sensitivity_pythagorean", "pyth_h2_centroid", False),
-        ("center_shift", "rarefied_1500", "sensitivity_rarefied_1500", "center_shift_1500", False),
-        ("scatter", "full_depth", "primary_full_depth", "scatter", True),
-        ("scatter", "subsampled_20cells", "sensitivity_20cells", "scatter_20cells", True),
-        ("scatter", "spline_resid_full", "sensitivity_spline_resid", "spline_resid_scatter", True),
-        ("scatter", "pythagorean_scatter_h2", "sensitivity_pythagorean", "pyth_h2_scatter", True),
-        ("scatter", "rarefied_1500", "sensitivity_rarefied_1500", "scatter_1500", True),
+        ("drift", "full_depth", "primary_full_depth", "drift", "pooled_center_distance", False),
+        ("drift", "equal_ref_size", "sensitivity_equal_ref", "drift_eqref", None, False),
+        ("drift", "spline_resid_full", "sensitivity_spline_resid", "spline_resid_drift", None, False),
+        ("drift", "pythagorean_centroid_h2", "sensitivity_pythagorean", "pyth_h2_centroid", "pyth_h2_centroid", False),
+        ("drift", "rarefied_1500", "sensitivity_rarefied_1500", "drift_1500", "pooled_center_distance_1500", False),
+        ("scatter", "full_depth", "primary_full_depth", "scatter", "scatter", True),
+        ("scatter", "subsampled_20cells", "sensitivity_20cells", "scatter_20cells", "scatter_20cells", True),
+        ("scatter", "spline_resid_full", "sensitivity_spline_resid", "spline_resid_scatter", "spline_resid_scatter", True),
+        ("scatter", "pythagorean_scatter_h2", "sensitivity_pythagorean", "pyth_h2_scatter", "pyth_h2_scatter", True),
+        ("scatter", "rarefied_1500", "sensitivity_rarefied_1500", "scatter_1500", "scatter_1500", True),
     ]
-    for m_nm, d_mode, a_role, out_c, add_log_nc in arms_p1:
+    for m_nm, d_mode, a_role, out_c, out_c_pool, add_log_nc in arms_p1:
         elig_cts = []
         scale_full: dict[str, float] = {}
         for grp in [*ct_names, pooled_name]:
-            sub = df1[(df1["group"] == grp) & df1[out_c].notna()].copy()
+            is_pool = grp == pooled_name
+            out_col = out_c_pool if is_pool else out_c
+            if out_col is None:
+                continue
+            m_out = "pooled_center_distance" if (is_pool and m_nm == "drift") else m_nm
+            sub = df1[(df1["group"] == grp) & df1[out_col].notna()].copy()
             if len(sub) < MIN_DONORS_SLOPE:
                 continue
-            is_pool = grp == pooled_name
             fb_status = "not_evaluable_within_pool_df" if (not is_gao and not bool(sub["yazar_pool_fe_all_evaluable"].iloc[0])) else "not_evaluable_within_pool_df_slice"
 
             sh_stats = {}
             if d_mode == "full_depth":
-                h1_cs = [f"h1_s{i}_{m_nm}" for i in range(len(SH_SEEDS))]
-                h2_cs = [f"h2_s{i}_{m_nm}" for i in range(len(SH_SEEDS))]
-                sh_stats = compute_sh_and_quenouille_stats(sub, out_c, h1_cs, h2_cs, ["sex_male", "_depth"], bcol, 2, min_df, ref_lv, False, True, (not is_gao))
+                h1_cols = [f"h1_s{i}_{m_out}" for i in range(len(SH_SEEDS))]
+                h2_cols = [f"h2_s{i}_{m_out}" for i in range(len(SH_SEEDS))]
+                sh_stats = compute_sh_and_quenouille_stats(sub, out_col, h1_cols, h2_cols, ["sex_male", "_depth"], bcol, 2, min_df, ref_lv, False, True, (not is_gao))
 
-            y_mean = float(sub.loc[sub["bin"] == "YOUNG", out_c].mean())
-            o_mean = float(sub.loc[sub["bin"] == "OLD", out_c].mean())
+            y_mean = float(sub.loc[sub["bin"] == "YOUNG", out_col].mean())
+            o_mean = float(sub.loc[sub["bin"] == "OLD", out_col].mean())
             for spec_name, sp_df, nbc, sp_bc, mbd, mdf, rlv in _model_specs_for_dataset(sub, ds_name, extra_log_ncells=add_log_nc):
                 row = fit_ols_model_row(
-                    sp_df, out_c, "age_per_decade", nbc, sp_bc, mbd, mdf, rlv,
+                    sp_df, out_col, "age_per_decade", nbc, sp_bc, mbd, mdf, rlv,
                     meta_fields={
-                        "dataset": ds_name, "part": "1", "metric": m_nm, "gene_set": "none",
+                        "dataset": ds_name, "part": "1", "metric": m_out, "gene_set": "none",
                         "depth_mode": d_mode, "analysis_role": a_role, "model_spec": spec_name,
                         "group": grp, "is_pooled": is_pool, "is_stratified_global": False,
                         "default_fallback_status": fb_status,
@@ -1737,14 +1747,14 @@ def run_pass2_part1_and_export(meta: dict[str, Any], ds_name: str, part2_mod_df:
                 )
                 if row is None:
                     continue
-                oy = fit_contrast_adj_diff(sp_df, out_c, "YOUNG", "OLD", nbc, sp_bc, mbd, mdf, rlv)
+                oy = fit_contrast_adj_diff(sp_df, out_col, "YOUNG", "OLD", nbc, sp_bc, mbd, mdf, rlv)
                 row.update({"young_loo_mean": y_mean, "old_mean": o_mean, "old_minus_young_diff_adj": oy["diff"], "old_minus_young_se_adj": oy["se"], "old_minus_young_p_adj": oy["p"]})
                 if d_mode == "full_depth" and spec_name == "primary":
                     row.update(sh_stats)
                 model_rows.append(row)
                 if spec_name == "primary" and not is_pool and row["yazar_pool_fe_status"] == "evaluated":
                     elig_cts.append(grp)
-                    scale_full[grp] = float(sub[out_c].std(ddof=1))
+                    scale_full[grp] = float(sub[out_col].std(ddof=1))
 
         if len(elig_cts) >= 2:
             st_sub = df1[(df1["group"].isin(elig_cts)) & df1[out_c].notna()].copy()
@@ -2561,7 +2571,7 @@ def run_part3_ectopic_and_qc(all_datasets: list[str] | None = None, model: str |
         # Load Part 1 & Part 2 CSVs for verdict evaluation + QC JSON
         p1_df = pd.read_csv(RESULTS_DIR / f"followup-mature-fulldepth-{ds_name}-cell-drift.csv")
         p2_df = pd.read_csv(RESULTS_DIR / f"followup-mature-fulldepth-{ds_name}-spread.csv")
-        pooled_primary = p1_df[(p1_df["metric"] == "center_shift") & (p1_df["depth_mode"] == "full_depth") & (p1_df["model_spec"] == "primary") & p1_df["is_pooled"]]
+        pooled_primary = p1_df[(p1_df["metric"] == "pooled_center_distance") & (p1_df["depth_mode"] == "full_depth") & (p1_df["model_spec"] == "primary") & p1_df["is_pooled"]]
         e2_stratum_sizes = [len(g) for si in range(4) for g in sets[f"E2_st_{si}"]["full"].values()]
         qc_summary["datasets"][ds_name] = {
             "mature_restriction": meta["mature_restriction"],
@@ -2599,8 +2609,8 @@ def evaluate_fulldepth_verdicts(p1_df: pd.DataFrame, p2_df: pd.DataFrame, p3_df:
         sub = df[m]
         return None if sub.empty else sub.iloc[0]
 
-    # Part 1: center_shift and scatter strictly separate
-    for metric in ("center_shift", "scatter"):
+    # Part 1: drift and scatter strictly separate
+    for metric in ("drift", "scatter"):
         rp = _g_row(p1_df, "1", metric, "full_depth")
         rs = _g_row(p1_df, "1", metric, "spline_resid_full")
         if rp is None:

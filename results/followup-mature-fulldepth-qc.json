@@ -99,9 +99,9 @@
   },
   "verdicts": {
     "gao": {
-      "Part1_center_shift": {
+      "Part1_drift": {
         "verdict": "DOES NOT PROVE",
-        "reason": "Global center_shift fails PROVES (slope=-0.0130, p=0.594, MDE80=0.069 [high_power<=0.25])"
+        "reason": "Global drift fails PROVES (slope=-0.0130, p=0.594, MDE80=0.069 [high_power<=0.25])"
       },
       "Part1_scatter": {
         "verdict": "DOES NOT PROVE",
@@ -133,9 +133,9 @@
       }
     },
     "yazar": {
-      "Part1_center_shift": {
+      "Part1_drift": {
         "verdict": "DOES NOT PROVE",
-        "reason": "Global center_shift fails PROVES (slope=-0.0044, p=0.266, MDE80=0.011 [high_power<=0.25])"
+        "reason": "Global drift fails PROVES (slope=-0.0044, p=0.266, MDE80=0.011 [high_power<=0.25])"
       },
       "Part1_scatter": {
         "verdict": "DOES NOT PROVE",

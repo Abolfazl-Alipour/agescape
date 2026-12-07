@@ -394,12 +394,12 @@ def _fit_pooled_partial_residuals():
     plain OLS of the plotted points on age reproduces the committed
     adjusted slope (+0.0400 SD per decade). Returns (frame, slope, p)."""
     cd = pd.read_csv(RESULTS / "followup-mature-fulldepth-yazar-cell-drift.csv")
-    prow = cd[(cd["is_pooled"] == True) & (cd["metric"] == "center_shift")
+    prow = cd[(cd["is_pooled"] == True) & (cd["metric"] == "pooled_center_distance")
               & (cd["depth_mode"] == "full_depth") & (cd["model_spec"] == "primary")].iloc[0]
     cslope = float(prow["slope_sd_per_decade"])
     cp = float(prow["pvalue"])
     d1y = pd.read_csv(RESULTS / "followup-mature-fulldepth-yazar-donor-part1.csv")
-    pool = d1y[(d1y["group"] == "All_Cells") & d1y["center_shift"].notna()].copy()
+    pool = d1y[(d1y["group"] == "All_Cells") & d1y["pooled_center_distance"].notna()].copy()
     vc = pool["study_or_pool"].value_counts()
     pool = pool[pool["study_or_pool"].isin(vc[vc >= 2].index.tolist())].copy()
     vc2 = pool["study_or_pool"].value_counts()
@@ -427,7 +427,7 @@ def _fit_pooled_partial_residuals():
             Xdf[bc] = vals
             cov_cols.append(bc)
     X = sm.add_constant(Xdf, has_constant="add")
-    y = pool["center_shift"].to_numpy(dtype=float)
+    y = pool["pooled_center_distance"].to_numpy(dtype=float)
     outcome_sd = float(np.std(y, ddof=1))
     fit = sm.OLS(y, X).fit()
     slope_sd = float(fit.params["age_per_decade"]) / outcome_sd
@@ -499,8 +499,8 @@ def fig2_mature_drift():
     # stratified Yazar center shift, not plotted as a panel: its value is
     # annotated in panel (c) to explain the pooled-vs-stratified difference
     _, strat_cs_slope, strat_cs_p = _fit_stratified_partial_residuals(
-        "yazar", "center_shift", RESULTS / "followup-mature-fulldepth-yazar-cell-drift.csv",
-        RESULTS / "followup-mature-fulldepth-yazar-donor-part1.csv", "center_shift")
+        "yazar", "drift", RESULTS / "followup-mature-fulldepth-yazar-cell-drift.csv",
+        RESULTS / "followup-mature-fulldepth-yazar-donor-part1.csv", "drift")
     assert abs(strat_cs_slope - (-0.004388)) < 1e-6, strat_cs_slope
     assert abs(strat_cs_p - 0.265942) < 1e-6, strat_cs_p
     # pooled Yazar center shift (committed +0.0400 SD/decade, p 2.99e-05)

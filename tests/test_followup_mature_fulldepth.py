@@ -224,7 +224,7 @@ def test_stratified_global_with_batch_and_verdict_gates() -> None:
             })
     df_st = pd.DataFrame(rows)
     srow, _ = fd.fit_stratified_global_with_batch(
-        df_st, ["CT_A", "CT_B"], "val", "n_cells", "_depth", "gao", "1", "center_shift", "full_depth", "primary",
+        df_st, ["CT_A", "CT_B"], "val", "n_cells", "_depth", "gao", "1", "drift", "full_depth", "primary",
     )
     assert srow is not None
     assert srow["is_stratified_global"] is True
@@ -243,8 +243,8 @@ def test_stratified_global_with_batch_and_verdict_gates() -> None:
         }
 
     p1 = pd.DataFrame([
-        _mk("1", "center_shift", "full_depth", "none", 0.02, 1e-4, 5.0, 0.04, 1e-3),
-        _mk("1", "center_shift", "spline_resid_full", "none", 0.02, 1e-4, 5.0),
+        _mk("1", "drift", "full_depth", "none", 0.02, 1e-4, 5.0, 0.04, 1e-3),
+        _mk("1", "drift", "spline_resid_full", "none", 0.02, 1e-4, 5.0),
         _mk("1", "scatter", "full_depth", "none", -0.01, 0.40, 0.5, -0.01, 0.4),
     ])
     p2 = pd.DataFrame([
@@ -268,7 +268,7 @@ def test_stratified_global_with_batch_and_verdict_gates() -> None:
         _mk("3", "excess_jaccard", "bounded_depth_strata", "E2_stratum", 0.03, 1e-4, np.nan),
     ])
     ver = fd.evaluate_fulldepth_verdicts(p1, p2, p3)
-    assert ver["Part1_center_shift"]["verdict"] == "PROVES"
+    assert ver["Part1_drift"]["verdict"] == "PROVES"
     assert ver["Part1_scatter"]["verdict"] == "DOES NOT PROVE"
     assert ver["Part2"]["shannon"]["verdict"] == "PROVES"
     assert ver["Part2"]["deman_kl_sqrt"]["verdict"] == "DOES NOT PROVE"
@@ -318,10 +318,10 @@ def test_shard_binary_roundtrip_and_part1_part3_workers(tmp_path: Path, monkeypa
     y_sq = np.sqrt(y_ref)
     p1_ctx = {
         "ds_name": "gao", "n_genes": n_genes, "n_cts": n_cts, "n_donors": n_donors, "bin_arr": bin_arr,
-        "sqrt_ref_full": {c: y_sq for c in range(n_cts)},
-        "sqrt_ref_loo": {(d, c): y_sq for d in range(3) for c in range(n_cts)},
-        "sqrt_ref_15_full": {c: y_sq for c in range(n_cts)},
-        "sqrt_ref_15_loo": {(d, c): y_sq for d in range(3) for c in range(n_cts)},
+        "sqrt_drift_ref_full": {c: y_sq for c in range(n_cts)} | {-1: y_sq},
+        "sqrt_drift_ref_loo": {(d, c): y_sq for d in range(3) for c in range(n_cts)} | {(d, -1): y_sq for d in range(3)},
+        "sqrt_drift_ref_15_full": {c: y_sq for c in range(n_cts)} | {-1: y_sq},
+        "sqrt_drift_ref_15_loo": {(d, c): y_sq for d in range(3) for c in range(n_cts)} | {(d, -1): y_sq for d in range(3)},
         "q_loo_mats": {},
     }
     fd._worker_init(ctx=p1_ctx)
@@ -330,8 +330,13 @@ def test_shard_binary_roundtrip_and_part1_part3_workers(tmp_path: Path, monkeypa
     assert out_w1["rows"], "Expected Part 1 donor-CT rows from shard worker"
     ct_rows = [r for r in out_w1["rows"] if not r["is_pooled"]]
     assert ct_rows, "Expected non-pooled CT rows"
-    assert np.isfinite(ct_rows[0]["center_shift"])
+    assert np.isfinite(ct_rows[0]["drift"])
+    assert np.isnan(ct_rows[0]["pooled_center_distance"])
     assert np.isfinite(ct_rows[0]["scatter"])
+    pool_rows = [r for r in out_w1["rows"] if r["is_pooled"]]
+    assert pool_rows, "Expected pooled rows"
+    assert np.isfinite(pool_rows[0]["pooled_center_distance"])
+    assert np.isnan(pool_rows[0]["drift"])
 
 
 def test_rarefied_explicit_zeros_cleaned_before_binary_counting() -> None:

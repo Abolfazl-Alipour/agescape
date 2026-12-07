@@ -276,7 +276,7 @@ positive mature signature signal in blood.
 - No positive drift in either blood dataset. PBMC Hellinger: Zhu
 shows significant negative displacement, Thomson null. Yazar drift
 at 30-plus is null in the mature refits, and the full-depth redo
-finds no positive center shift within cell types.
+finds no positive drift within cell types.
 - CD8 naive cells change with age in both datasets, but the
 quantity differs. PBMC Thomson: the CD8 naive share falls
 (CLR -1.319, q 0.00578). Yazar: naive CD8 within-cell scatter

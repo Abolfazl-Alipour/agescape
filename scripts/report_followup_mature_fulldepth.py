@@ -146,13 +146,13 @@ def main() -> int:
     donor_notes: list[str] = []
     for ds, label in (("gao", "Gao heart"), ("yazar", "Yazar blood")):
         scope = qc["datasets"][ds]["mature_restriction"]
-        cs_row = select_row_optional(data[ds]["cell-drift"][1], 1, "center_shift")
+        cs_row = select_row_optional(data[ds]["cell-drift"][1], 1, "drift")
         sc_row = select_row_optional(data[ds]["cell-drift"][1], 1, "scatter")
         sh_row = select_row_optional(data[ds]["spread"][1], 2, "shannon")
         n_glob_cs = int(cs_row["n_donors"]) if cs_row is not None else 0
         n_glob_sc = int(sc_row["n_donors"]) if sc_row is not None else 0
         n_glob_sh = int(sh_row["n_donors"]) if sh_row is not None else 0
-        glob_str = f"{n_glob_cs}" if n_glob_cs == n_glob_sc == n_glob_sh else f"{n_glob_cs} (center_shift) / {n_glob_sc} (scatter/Part 2)"
+        glob_str = f"{n_glob_cs}" if n_glob_cs == n_glob_sc == n_glob_sh else f"{n_glob_cs} (drift) / {n_glob_sc} (scatter/Part 2)"
         new_cells = int(qc["datasets"][ds]["n_cells_ge1500"])
         pooled_cells = qc["datasets"][ds].get("n_cells_ge1500_pooled_primary")
         lines.append(
@@ -160,7 +160,7 @@ def main() -> int:
         )
         if pooled_cells is not None and cs_row is not None:
             donor_notes.append(
-                f"- {label}: {new_cells:,} total eligible cells at >= 1500 UMI across {scope['n_donors_mature']} mature donors; {int(pooled_cells):,} cells in pooled primary model; {int(cs_row['n_cells']):,} cells across {n_glob_cs} donors in stratified-global center_shift ({int(sc_row['n_cells']):,} cells across {n_glob_sc} donors in stratified-global scatter)."
+                f"- {label}: {new_cells:,} total eligible cells at >= 1500 UMI across {scope['n_donors_mature']} mature donors; {int(pooled_cells):,} cells in pooled primary model; {int(cs_row['n_cells']):,} cells across {n_glob_cs} donors in stratified-global drift ({int(sc_row['n_cells']):,} cells across {n_glob_sc} donors in stratified-global scatter)."
             )
     if donor_notes:
         lines.extend(["", *donor_notes])
@@ -174,20 +174,23 @@ def main() -> int:
         "| Dataset | Endpoint | Original slope, p | Mature slope, p, SNR, MDE80 | Mature verdict | Reason |",
         "| --- | --- | --- | --- | --- | --- |",
     ])
+    # Each endpoint carries the old (full-range) metric name and the new
+    # (mature) metric name: the full-range CSVs keep center_shift, the
+    # mature CSVs renamed it to drift.
     endpoints = [
-        ("Part 1 center shift", "cell-drift", 1, "center_shift", "none", "full_depth", "Part1_center_shift"),
-        ("Part 1 scatter", "cell-drift", 1, "scatter", "none", "full_depth", "Part1_scatter"),
-        ("Part 2 Shannon", "spread", 2, "shannon", "none", "full_depth", "Part2/shannon"),
-        ("Part 2 KL methods", "spread", 2, "deman_kl_methods", "none", "full_depth", "Part2/deman_kl_methods"),
-        ("Part 2 KL sqrt", "spread", 2, "deman_kl_sqrt", "none", "full_depth", "Part2/deman_kl_sqrt"),
-        ("Part 3 E1 count", "ectopic", 3, "mean_ectopic_count", "E1", "full_depth", "Part3/E1"),
-        ("Part 3 E2 stratum count", "ectopic", 3, "mean_ectopic_count", "E2_stratum", "bounded_depth_strata", "Part3/E2"),
+        ("Part 1 drift", "cell-drift", 1, "center_shift", "drift", "none", "full_depth", "Part1_drift"),
+        ("Part 1 scatter", "cell-drift", 1, "scatter", "scatter", "none", "full_depth", "Part1_scatter"),
+        ("Part 2 Shannon", "spread", 2, "shannon", "shannon", "none", "full_depth", "Part2/shannon"),
+        ("Part 2 KL methods", "spread", 2, "deman_kl_methods", "deman_kl_methods", "none", "full_depth", "Part2/deman_kl_methods"),
+        ("Part 2 KL sqrt", "spread", 2, "deman_kl_sqrt", "deman_kl_sqrt", "none", "full_depth", "Part2/deman_kl_sqrt"),
+        ("Part 3 E1 count", "ectopic", 3, "mean_ectopic_count", "mean_ectopic_count", "E1", "full_depth", "Part3/E1"),
+        ("Part 3 E2 stratum count", "ectopic", 3, "mean_ectopic_count", "mean_ectopic_count", "E2_stratum", "bounded_depth_strata", "Part3/E2"),
     ]
     for ds, label in (("gao", "Gao heart"), ("yazar", "Yazar blood")):
-        for name, suffix, part, metric, gene_set, depth, verdict_key in endpoints:
+        for name, suffix, part, old_metric, new_metric, gene_set, depth, verdict_key in endpoints:
             old, new = data[ds][suffix]
-            ro = select_row(old, part, metric, gene_set, depth)
-            rn = select_row_optional(new, part, metric, gene_set, depth)
+            ro = select_row(old, part, old_metric, gene_set, depth)
+            rn = select_row_optional(new, part, new_metric, gene_set, depth)
             node: Any = qc["verdicts"][ds]
             for key in verdict_key.split("/"):
                 node = node[key]
@@ -198,10 +201,10 @@ def main() -> int:
     for ds, label in (("gao", "Gao heart"), ("yazar", "Yazar blood")):
         lines.append(f"### {label}")
         lines.append("")
-        for name, suffix, part, metric, gene_set, depth, verdict_key in endpoints:
+        for name, suffix, part, old_metric, new_metric, gene_set, depth, verdict_key in endpoints:
             old, new = data[ds][suffix]
-            ro = select_row(old, part, metric, gene_set, depth)
-            rn = select_row_optional(new, part, metric, gene_set, depth)
+            ro = select_row(old, part, old_metric, gene_set, depth)
+            rn = select_row_optional(new, part, new_metric, gene_set, depth)
             node: Any = qc["verdicts"][ds]
             for key in verdict_key.split("/"):
                 node = node[key]
@@ -231,14 +234,22 @@ def main() -> int:
     ])
     for ds, label in (("gao", "Gao heart"), ("yazar", "Yazar blood")):
         pool_name = "All_LV_Nuclei" if ds == "gao" else "All_Cells"
-        for part, suffix, metric in ((1, "cell-drift", "center_shift"), (1, "cell-drift", "scatter"), (2, "spread", "shannon"), (2, "spread", "deman_kl_methods"), (2, "spread", "deman_kl_sqrt")):
+        # (part, suffix, pooled metric, stratified metric, row label): the
+        # pooled rows carry pooled_center_distance, the stratified rows drift.
+        for part, suffix, pooled_metric, strat_metric, row_label in (
+            (1, "cell-drift", "pooled_center_distance", "drift", "Part 1 drift / pooled center distance"),
+            (1, "cell-drift", "scatter", "scatter", "Part 1 scatter"),
+            (2, "spread", "shannon", "shannon", "Part 2 shannon"),
+            (2, "spread", "deman_kl_methods", "deman_kl_methods", "Part 2 deman_kl_methods"),
+            (2, "spread", "deman_kl_sqrt", "deman_kl_sqrt", "Part 2 deman_kl_sqrt"),
+        ):
             new = data[ds][suffix][1]
-            rp = select_row_optional(new, part, metric, spec="primary", group=pool_name)
-            rs = select_row_optional(new, part, metric)
+            rp = select_row_optional(new, part, pooled_metric, spec="primary", group=pool_name)
+            rs = select_row_optional(new, part, strat_metric)
             if rp is None:
-                lines.append(f"| {label} | Part {part} {metric} | UNTESTABLE | UNTESTABLE | NA | {fmt(rs['slope_sd_per_decade'], 6) if rs is not None else 'UNTESTABLE'} | {p_fmt(rs['pvalue']) if rs is not None else 'NA'} |")
+                lines.append(f"| {label} | {row_label} | UNTESTABLE | UNTESTABLE | NA | {fmt(rs['slope_sd_per_decade'], 6) if rs is not None else 'UNTESTABLE'} | {p_fmt(rs['pvalue']) if rs is not None else 'NA'} |")
             else:
-                lines.append(f"| {label} | Part {part} {metric} | {fmt(rp['slope_raw_per_decade'], 6)} | {fmt(rp['slope_sd_per_decade'], 6)} | {p_fmt(rp['pvalue'])} | {fmt(rs['slope_sd_per_decade'], 6) if rs is not None else 'UNTESTABLE'} | {p_fmt(rs['pvalue']) if rs is not None else 'NA'} |")
+                lines.append(f"| {label} | {row_label} | {fmt(rp['slope_raw_per_decade'], 6)} | {fmt(rp['slope_sd_per_decade'], 6)} | {p_fmt(rp['pvalue'])} | {fmt(rs['slope_sd_per_decade'], 6) if rs is not None else 'UNTESTABLE'} | {p_fmt(rs['pvalue']) if rs is not None else 'NA'} |")
 
     naive = "naive thymus-derived CD8-positive, alpha-beta T cell"
     old_yazar, new_yazar = data["yazar"]["cell-drift"]
@@ -260,10 +271,10 @@ def main() -> int:
         "| --- | --- | ---: | ---: |",
     ])
     sensitivity_specs = [
-        ("cell-drift", 1, "center_shift", "none", "equal_ref_size", "Center equal reference size"),
-        ("cell-drift", 1, "center_shift", "none", "pythagorean_centroid_h2", "Center Pythagorean centroid"),
-        ("cell-drift", 1, "center_shift", "none", "spline_resid_full", "Center spline residual"),
-        ("cell-drift", 1, "center_shift", "none", "rarefied_1500", "Center rarefied 1500"),
+        ("cell-drift", 1, "drift", "none", "equal_ref_size", "Drift equal reference size"),
+        ("cell-drift", 1, "drift", "none", "pythagorean_centroid_h2", "Drift Pythagorean centroid"),
+        ("cell-drift", 1, "drift", "none", "spline_resid_full", "Drift spline residual"),
+        ("cell-drift", 1, "drift", "none", "rarefied_1500", "Drift rarefied 1500"),
         ("cell-drift", 1, "scatter", "none", "rarefied_1500", "Scatter rarefied 1500"),
         ("spread", 2, "shannon", "none", "rarefied_1500", "Shannon rarefied 1500"),
         ("spread", 2, "shannon", "none", "rarefied_3000", "Shannon rarefied 3000"),
@@ -326,10 +337,10 @@ def main() -> int:
         "| --- | --- | ---: | ---: |",
     ])
     for ds, label in (("gao", "Gao heart"), ("yazar", "Yazar blood")):
-        for name, suffix, part, metric, gene_set, depth, _ in endpoints:
+        for name, suffix, part, old_metric, new_metric, gene_set, depth, _ in endpoints:
             old, new = data[ds][suffix]
-            ro = select_row(old, part, metric, gene_set, depth)
-            rn = select_row_optional(new, part, metric, gene_set, depth)
+            ro = select_row(old, part, old_metric, gene_set, depth)
+            rn = select_row_optional(new, part, new_metric, gene_set, depth)
             if rn is None:
                 lines.append(f"| {label} | {name} | {fmt(ro['mde80_sd_per_decade'], 4)} -> UNTESTABLE | NA |")
                 continue
