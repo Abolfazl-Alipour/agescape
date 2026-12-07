@@ -46,8 +46,35 @@ def main():
     # the earlier 139-gene signature is named only the same way. The guard
     # is case-sensitive with word boundaries, so the lowercase filename
     # "s1-p1m-multi-unit-support.pdf" does not trip it.
-    assert not re.search(r"\bP1m\b|\bP0m\b|\bP1\b|\bP0\b", text), \
-        "Standalone P1m/P0m/P1/P0 label left in manuscript"
+    # 2026-12-07 (Pass 1 tex sweep): the same rule covers every internal-code
+    # label as a name. Guard the full token list, case-sensitive, standalone
+    # tokens only: P1m/P0m/P1/P0, E1/E2, LODO, M9/M10, H2/H3, YOUNG, M2,
+    # "Level 0" through "Level 3" tags, "Block" followed by a number,
+    # "Part 1/2/3" and "Part A/B", and s1-s4 as standalone depth-strata
+    # labels. False positives avoided: the s1-s4 pattern requires the token
+    # NOT to be preceded or followed by a word character or hyphen, so the
+    # lowercase filenames "s1-p1m-multi-unit-support.pdf" and
+    # "s2-ectopic-e2.pdf" do not trip it; "Level" matches only capital-L
+    # "Level" followed by a digit 0-3, so plain "level" and "four-level"
+    # pass; "11pt" in \documentclass[11pt]{article} is a font size, not a
+    # label, and passes; "Blocked:" in Appendix B has no digit after
+    # "Block" and passes.
+    forbidden_labels = [
+        (r"\bP1m\b|\bP0m\b|\bP1\b|\bP0\b", "P1m/P0m/P1/P0"),
+        (r"\bE1\b|\bE2\b", "E1/E2"),
+        (r"\bLODO\b", "LODO"),
+        (r"\bM9\b|\bM10\b", "M9/M10"),
+        (r"\bH2\b|\bH3\b", "H2/H3"),
+        (r"\bYOUNG\b", "YOUNG"),
+        (r"\bM2\b", "M2"),
+        (r"\bLevel [0-3]\b", "Level 0-3 tag"),
+        (r"\bBlock [0-9]", "Block + number"),
+        (r"\bPart [123AB]\b", "Part 1/2/3 or Part A/B"),
+        (r"(?<![A-Za-z0-9-])s[1-4](?![A-Za-z0-9-])", "s1-s4 strata label"),
+    ]
+    for pattern, name in forbidden_labels:
+        assert not re.search(pattern, text), \
+            f"Internal label left in manuscript: {name}"
     main_body, si_section = text.split(r"\section*{Supporting Information}", 1)
     si_section = si_section.split(r"\section*{References}", 1)[0]
     assert not re.search(r"\bS\d+ Fig\b", main_body), "SI reference outside SI section"
