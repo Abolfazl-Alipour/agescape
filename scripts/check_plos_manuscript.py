@@ -34,12 +34,13 @@ def main():
         content = (REPO / "scripts" / name).read_text()
         assert "—" not in content and "–" not in content, \
             f"Forbidden dash in figure script {name}"
-    # Five main figures (transport Figure D1 is listed as a file in Appendix D, 2026-11-28). Supporting figures (S1 Fig, S2 Fig, ...) are
+    # Nine main figures (transport Figure D1 is listed as a file in Appendix D, 2026-11-28). Supporting figures (S1 Fig, S2 Fig, ...) are
     # allowed only in the Supporting Information section, where they are
     # listed as files (figures-si/...) with captions, not as \includegraphics.
-    # 2026-11-29: five main figures now, so Figure 6 is the first number
-    # that must not appear as a stale reference (was Figure 5 at three).
-    assert "Figure 6" not in text
+    # 2026-12-07: nine main figures now (four pipeline flowcharts, Figures 1 to 4,
+    # plus the five results figures, now Figures 5 to 9), so Figure 10 is the
+    # first number that must not appear as a stale reference (was Figure 6 at five).
+    assert "Figure 10" not in text
     main_body, si_section = text.split(r"\section*{Supporting Information}", 1)
     si_section = si_section.split(r"\section*{References}", 1)[0]
     assert not re.search(r"\bS\d+ Fig\b", main_body), "SI reference outside SI section"
@@ -64,7 +65,12 @@ def main():
         "Literal [NN] citation left in body"
 
     figures = re.findall(r"\\includegraphics\[[^]]*\]\{([^}]+)\}", main_body)
-    assert len(figures) == 5, f"Expected five main figures, found {len(figures)}"
+    # 2026-12-07: 13 \includegraphics lines covering 9 distinct figure files:
+    # the five results figures (one page each) plus the four pipeline
+    # flowcharts, each split across two pages via \ContinuedFloat.
+    assert len(figures) == 13, f"Expected 13 \\includegraphics lines, found {len(figures)}"
+    assert len(set(figures)) == 9, \
+        f"Expected 9 distinct figure files, found {len(set(figures))}: {sorted(set(figures))}"
     for figure in figures:
         assert (SOURCE.parent / figure).is_file(), f"Missing figure {figure}"
     assert r"\includegraphics" not in si_section, "SI figures must be listed as files, not embedded"
@@ -103,7 +109,7 @@ def main():
         pages = len(PdfReader(str(PDF)).pages)
     except ImportError:
         pass
-    print(f"PASS: abstract {len(words)} words; five figures; {len(listed)} cited references")
+    print(f"PASS: abstract {len(words)} words; nine figures (13 \\includegraphics lines, 9 distinct files); {len(listed)} cited references")
     print(f"PASS: {len(si_files)} SI figures listed and present; section order, no forbidden dashes, no listed process residue")
     print(f"PDF pages: {pages if pages is not None else 'pypdf unavailable'}")
 
