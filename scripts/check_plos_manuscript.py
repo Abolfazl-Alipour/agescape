@@ -61,7 +61,10 @@ def main():
             f"Forbidden dash in figure script {name}"
     # Nine main figures (transport Figure D1 is listed as a file in Appendix D, 2026-11-28). Supporting figures (S1 Fig, S2 Fig, ...) are
     # allowed only in the Supporting Information section, where they are
-    # listed as files (figures-si/...) with captions, not as \includegraphics.
+    # listed as files (figures-si/...) with captions AND embedded with
+    # \includegraphics directly after their caption (2026-12-08: Reza
+    # ordered all 6 embedded in the PDF; the separate SI files stay in
+    # the zip for PLOS).
     # 2026-12-07: nine main figures now (four pipeline flowcharts, Figures 1 to 4,
     # plus the five results figures, now Figures 5 to 9), so Figure 10 is the
     # first number that must not appear as a stale reference (was Figure 6 at five).
@@ -133,10 +136,16 @@ def main():
         f"Expected 9 distinct figure files, found {len(set(figures))}: {sorted(set(figures))}"
     for figure in figures:
         assert (SOURCE.parent / figure).is_file(), f"Missing figure {figure}"
-    assert r"\includegraphics" not in si_section, "SI figures must be listed as files, not embedded"
     # Every SI figure file listed in the SI section must exist (PDF and PNG).
     si_files = re.findall(r"\(figures-si/([A-Za-z0-9_.\-]+\.pdf)\)", si_section)
     assert si_files, "No SI figure files listed in the Supporting Information section"
+    # 2026-12-08: the 6 SI figures are embedded in the SI section, one
+    # \includegraphics directly after its own caption, and must be
+    # exactly the 6 files listed in the captions, in S1 to S6 order.
+    si_embeds = re.findall(r"\\includegraphics\[[^]]*\]\{figures-si/([^}]+)\}", si_section)
+    assert len(si_embeds) == 6, f"Expected 6 embedded SI figures, found {len(si_embeds)}"
+    assert si_embeds == si_files, \
+        f"SI embeds do not match listed SI files in order: embeds={si_embeds}, listed={si_files}"
     for name in si_files:
         pdf = SOURCE.parent / "figures-si" / name
         assert pdf.is_file(), f"Missing SI figure {pdf}"
@@ -191,7 +200,7 @@ def main():
     except ImportError:
         pass
     print(f"PASS: abstract {len(words)} words; nine figures (9 \\includegraphics lines, 9 distinct files); {len(listed)} cited references")
-    print(f"PASS: {len(si_files)} SI figures listed and present; section order, no forbidden dashes, no listed process residue")
+    print(f"PASS: {len(si_files)} SI figures listed, present, and embedded in order; section order, no forbidden dashes, no listed process residue")
     print(f"PDF pages: {pages if pages is not None else 'pypdf unavailable'}")
 
 
