@@ -8,8 +8,7 @@ Agescape is a reproducible analysis of mouse, human, naked mole-rat, fruit fly, 
 
 The primary manuscript is Paper 1, the uniformity paper:
 [`report/plos-one/final-plos-one.tex`](report/plos-one/final-plos-one.tex).
-The tex is frozen; the Google Doc is the working copy. Do not edit the tex
-and do not build a PDF from it here. Paper 2 (mTOR/transport) lives in the
+The tex at tag biorxiv-v1-2026-12-08 is the manuscript submitted to bioRxiv on Dec 8, 2026 (package agescape-b3a20d2). Do not edit the tex on master without a new decision; the Google Doc is the working copy for future revisions. Paper 2 (mTOR/transport) lives in the
 separate public repo `agescape-mtor`. The project design and reviewer guide
 are in [`PROJECT_OVERVIEW.md`](PROJECT_OVERVIEW.md). Operational details are
 in [`HANDOFF.md`](HANDOFF.md). `PLAN.md` and `KICKOFF.md` are historical
@@ -28,15 +27,15 @@ Paper 1 (mature 30-plus window, pooled family of 577 fraction tests):
    pass, sign agreement 478 of 577.
 3. Concentration falls in heart and blood: scatter falls in Gao heart
    (-0.0723, p 0.041) and Yazar blood (-0.0197, p 6.69e-05); Shannon falls in
-   Yazar blood (-0.0298, p 0.0036); stricter off-program E2 falls in both
+   Yazar blood (-0.0298, p 0.0036); the stricter mature-silent ectopic count falls in both
    (Gao -0.127, p 0.031; Yazar -0.033, p 0.0031). MSSM brain pooled null;
    microglia rise on all three measures.
-4. P1m signature: 1,914 genes (1,119 up, 795 down), 1,724 human orthologs,
+4. Cleaned mature-to-old signature: 1,914 genes (1,119 up, 795 down), 1,724 human orthologs,
    36 of 151 units eligible.
-5. Hierarchy: Level 0, 311 units. Level 1: mouse passes (q 0.0440), human
-   null. Level 2: fly head-vs-body passes (p 0.0020). Level 3: matched-gene
+5. Hierarchy: per-cell-type level, 311 units. Within-tissue level: mouse passes (q 0.0440), human
+   null. Whole-species level: fly head-vs-body passes (p 0.0020). Cross-species level: matched-gene
    pooled sign agreement 0.391 floored / 0.388 unfloored; pathway 0 agree,
-   1 disagree, 1,422 unclear of 1,423.
+   0 disagree, 1,423 unclear of 1,423.
 6. Drift: whole profiles do not drift. Mouse Hellinger null (p 0.816),
    human null (p 0.611). The one surviving candidate is naive CD4 residual
    dispersion (+0.00071/decade, debiased +0.000313).

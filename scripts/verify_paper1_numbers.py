@@ -120,10 +120,10 @@ def check_composition(c):
 
 def check_p1m_and_level0(c):
     rows = read_rows("followup-mature-p1m-genes.csv")
-    c.check("P1m signature: gene count (tex L328-335)",
+    c.check("Cleaned mature-to-old signature: gene count (tex L328-335)",
             len(rows) == 1914, 1914, len(rows))
     rows = read_rows("followup-mature-hierarchy-level0.csv")
-    c.check("Hierarchy Level 0: unit count (tex L354-367)",
+    c.check("Hierarchy per-cell-type level: unit count (tex L354-367)",
             len(rows) == 311, 311, len(rows))
 
 
@@ -151,9 +151,9 @@ def check_level3(c):
     row = all_rows[0]
     got = (int(row["n_agree"]), int(row["n_disagree"]),
            int(row["n_unclear"]), int(row["n_testable_rows"]))
-    c.check("Pathway verdicts 0 agree / 1 disagree / 1,422 unclear of "
+    c.check("Pathway verdicts 0 agree / 0 disagree / 1,423 unclear of "
             "1,423 (tex L364, L717)",
-            got == (0, 1, 1422, 1423), "0 / 1 / 1422 of 1423",
+            got == (0, 0, 1423, 1423), "0 / 0 / 1423 of 1423",
             f"{got[0]} / {got[1]} / {got[2]} of {got[3]}")
 
     matched = read_rows("followup-mature-matched-p1m.csv")

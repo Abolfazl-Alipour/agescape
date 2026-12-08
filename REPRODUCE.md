@@ -1,8 +1,7 @@
 # Reproduce Paper 1 (Agescape uniformity paper) end to end
 
 This file is the single entry point for reproducing every number and verdict in
-the Paper 1 manuscript, `report/plos-one/final-plos-one.tex` (frozen; do not edit
-it, and do not build a PDF from it here). Paper 1 is the uniformity story: the
+the Paper 1 manuscript, `report/plos-one/final-plos-one.tex` (submitted to bioRxiv Dec 8, 2026 as tag biorxiv-v1-2026-12-08; do not edit the tex on master without a new decision). Paper 1 is the uniformity story: the
 pooled mature 577-test fraction family, the concentration results, the four-level
 hierarchy, the drift results, the interneuron replication, the fly/worm checks,
 the 577-wide propeller check, and Figures 1 to 5 plus Supporting Figures S1 to S6.
@@ -27,9 +26,11 @@ reproduces unless you ran the step and compared the output.
 3. `scripts/run_all.py` is superseded. Do not run it for Paper 1. The ordered
    run list below (steps 1 to 24) replaces it. `scripts/run_plos_workflow.py`
    is likewise superseded.
-4. `report/plos-one/workflow-manifest.tsv` is the machine-readable form of the
-   same 24-step list. If the two disagree, this file wins and the manifest
-   must be fixed.
+4. `report/plos-one/workflow-manifest.tsv` is the machine-readable form of
+   the same 24-step list. It has 28 rows for these 24 steps because it splits
+   the step 4 composition run into two rows and the steps 23 to 24 figure and
+   verification runs into four rows. Same scripts, same order. If the two
+   disagree on substance, this file wins and the manifest must be fixed.
 
 ## 0. What you need
 
@@ -59,7 +60,7 @@ conda env create -f environment.yml
 conda activate agescape
 ```
 
-The test suite (230 passed, 1 skipped at the last Beast run) runs in this
+The test suite (230 passed, 1 skipped, 3 warnings, exit 0, at the Dec 9, 2026 Beast run on the submit head b3a20d2) runs in this
 environment:
 
 ```bash
@@ -342,7 +343,7 @@ numbering and are superseded by the `figures-v3/` builders in step 23.
    the three MSSM headline rows (L6b +0.019765/yr, q 0.004211;
    oligodendrocyte +0.017269, q 0.004505; OPC -0.011896, q 0.004237);
    P1m 1,914 rows; Level 0 311 rows; propeller 577 rows, 68 passes, 478
-   sign agreements; pathway 0 agree / 1 disagree / 1,422 unclear of 1,423;
+   sign agreements; pathway 0 agree / 0 disagree / 1,423 unclear of 1,423;
    matched-gene sign agreement 0.391 floored / 0.388 unfloored; direction
    count 280/1,423 = 19.7 percent vs 38.6 percent expected. A failing check
    prints the expected and actual values; exit code is 1.
@@ -374,7 +375,7 @@ you did not verify by comparing outputs.
    `scripts/build_fig3_hierarchy.py` now read from the committed CSVs
    instead of hardcoded constants, and the values match the old constants
    exactly (floored 0.391156 vs 0.391, unfloored 0.387960 vs 0.388,
-   pathway 0/1/1,422 of 1,423, direction 280/1,423 = 19.68 percent vs
+   pathway 0/0/1,423 of 1,423, direction 280/1,423 = 19.68 percent vs
    38.58 percent expected). The old constants are kept as assertions in
    the script.
 3. Verified by the 19/19 headline check (step 4, item 1) on the committed
@@ -435,11 +436,18 @@ you did not verify by comparing outputs.
 3. R 4.3.3 with speckle 1.2.0 and limma 3.58.1 is required for the propeller
    step. No R runner exists in the repo; install R separately.
 4. Conda or mamba must be installed first; neither is on the Muse VM.
-5. The Beast old disk is 100 percent full (3.3 GB free). Never download
+5. The Beast old disk is 100 percent full (1.7 GB free as of Dec 9, 2026). Never download
    data there. The 1 TB disk at `/home/reza/zfs-1tb` holds Connectome data
    only, no Agescape data.
 6. The GO files for the Level 3 pathway step live under `/tmp/go_data/`
    and are not in the repo; the script takes them as arguments
    (`--obo`, `--gene2go-human`, `--symbol-map`, `--alias-map`).
-7. The HBCC mature interneuron input is recorded as untestable in the
-   repo; the mature interneuron replication uses MSSM only.
+7. The HBCC mature interneuron input is the public CELLxGENE Census HBCC
+   h5ad (`data/manifest/human_census_2025_11_08_h5ads.json`, 14,150,652,636
+   bytes). The mature refit was completed by
+   `scripts/run_followup_mature_interneuron_replication.py` (Item 7); see
+   `reports/followup-mature-hbcc-provenance.md`. An earlier block-9 run
+   reported the HBCC arm UNTESTABLE only because that block looked for a
+   scratch copy at `scratch/hbcc.h5ad` that was never filled; that verdict
+   was corrected Nov 24 and does not mean HBCC data is absent. The mature
+   interneuron replication uses MSSM plus HBCC.
