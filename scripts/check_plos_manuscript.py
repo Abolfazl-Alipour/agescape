@@ -124,10 +124,11 @@ def main():
         "Literal [NN] citation left in body"
 
     figures = re.findall(r"\\includegraphics\[[^]]*\]\{([^}]+)\}", main_body)
-    # 2026-12-07: 13 \includegraphics lines covering 9 distinct figure files:
-    # the five results figures (one page each) plus the four pipeline
-    # flowcharts, each split across two pages via \ContinuedFloat.
-    assert len(figures) == 13, f"Expected 13 \\includegraphics lines, found {len(figures)}"
+    # 2026-12-08: 9 \includegraphics lines covering 9 distinct figure files:
+    # the five results figures plus the four pipeline flowcharts, each a
+    # single page since the Dec 8 serif rebuild (the ContinuedFloat
+    # two-page split was removed with it).
+    assert len(figures) == 9, f"Expected 9 \\includegraphics lines, found {len(figures)}"
     assert len(set(figures)) == 9, \
         f"Expected 9 distinct figure files, found {len(set(figures))}: {sorted(set(figures))}"
     for figure in figures:
@@ -189,7 +190,7 @@ def main():
         pages = len(PdfReader(str(PDF)).pages)
     except ImportError:
         pass
-    print(f"PASS: abstract {len(words)} words; nine figures (13 \\includegraphics lines, 9 distinct files); {len(listed)} cited references")
+    print(f"PASS: abstract {len(words)} words; nine figures (9 \\includegraphics lines, 9 distinct files); {len(listed)} cited references")
     print(f"PASS: {len(si_files)} SI figures listed and present; section order, no forbidden dashes, no listed process residue")
     print(f"PDF pages: {pages if pages is not None else 'pypdf unavailable'}")
 
