@@ -8,7 +8,9 @@ scripts/run_reviewer_phase1_propeller.R: limma regression on
 logit-transformed proportions with a 0.5 pseudocount, design age plus log
 total cells plus sex when variable, empirical Bayes on the age coefficient,
 donor as the unit for mouse/human, pool as the unit for fly/worm):
-  - results/followup-mature-propeller.csv: 399 mammalian scan rows
+  - results/followup-mature-propeller.csv: 577 mammalian rows, of which
+    399 match scan rows (the other 178 are extra cohorts not in the scan
+    family and are not used by the join below)
     (mature inputs from scripts/prepare_mature_propeller.py plus the 9 HRCA
     retina suites from scripts/prepare_mature_propeller_hrca.py).
   - results/followup-mature-fly-worm-propeller.csv: 178 fly/worm scan rows

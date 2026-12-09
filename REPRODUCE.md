@@ -240,9 +240,8 @@ form, is `report/plos-one/workflow-manifest.tsv`.
    `Rscript scripts/run_reviewer_phase1_propeller.R`
    (R 4.3.3, speckle 1.2.0, limma 3.58.1) ->
    `python scripts/build_mature_propeller_full_577.py` (one BH over 577).
-   (BEAST + R). Note: the exact R invocation and scratch layout that
-   produced the committed propeller file are not recorded in the repo; see
-   step 5, item 2.
+   (BEAST + R). The exact R invocation and scratch layout are recorded in
+   `reports/run-log-propeller-20261209.md` (Dec 9, 2026).
 8. Fly/worm checks: `python scripts/run_mature_fly_worm_lodo.py` ->
    `python scripts/run_mature_fly_worm_analogs.py` ->
    `python scripts/build_mature_fly_worm_summary.py`. (BEAST)
@@ -282,18 +281,20 @@ form, is `report/plos-one/workflow-manifest.tsv`.
     `python scripts/run_rev2_concordance.py --mature_only` (mouse) +
     `python scripts/run_rev2_joint_concordance.py --mature_only --species Human|Fruit fly|C. elegans|Zebrafish` ->
     `python scripts/run_mature_concordance_hierarchy.py`
-    (Level 0 + Level 2; reads the concordance files). (BEAST). Note: no run
-    log in the repo records the exact `--mature_only` invocation that
-    produced the committed concordance files; see step 5, item 1.
+    (Level 0 + Level 2; reads the concordance files). (BEAST). The exact
+    `--mature_only` invocations are recorded in
+    `reports/run-log-concordance-20261209.md` (Dec 9, 2026).
 18. Level 3 (summary stays in Paper 1; full detail is Paper 2):
     `python scripts/run_mature_matched_p1m.py` ->
     `python scripts/run_mature_matched_p1m_pathways.py`
-    (needs external GO files under `/tmp/go_data/` plus R `org.Mm.eg.db`).
+    (builds its GO mapping in R from `org.Mm.eg.db` 3.18.0 and `GO.db`
+    3.18.0; it takes no external GO files).
     (BEAST)
 19. Interneuron: `python scripts/run_rev2_de_interneuron.py` (full-range
     Rev2 tables) -> `python scripts/run_followup_mature_interneuron_replication.py`
     (30-plus refit) -> `python scripts/run_mature_interneuron_go.py`
-    (GO; external files) ->
+    (GO; external files fetched by `python scripts/fetch_go_files.py`,
+    see `reports/run-log-go-files-20261209.md`) ->
     `python scripts/run_followup_sea_ad_interneurons.py` (SEA-AD check).
     (BEAST)
 20. Published benchmark:
@@ -398,23 +399,47 @@ you did not verify by comparing outputs.
    limma 3.58.1. The Python environment pins are in `environment.lock`.
    A different R or package version can move the propeller p-values; if
    you run with a different version, record it.
-7. Known gaps (uncertain links, not yet closed):
-   1. The concordance `--mature_only` invocation is not recorded in any
-      run log. The output-stem switch is confirmed in the scripts, and the
-      hierarchy script reads the committed files, but no log proves those
-      exact flags produced them.
-   2. The propeller R invocation and scratch layout are not recorded.
-      `prepare_mature_propeller.py` writes its inputs to a scratch layout,
-      not to `results/`, and the R script's exact invocation is not in the
-      repo.
-   3. The mature fly/worm vector numbers (tex lines 427 to 429) have no
-      mature-window script; only the full-range `extended-afca-*` and
-      `extended-worm-*` producers exist.
-   4. The MSSM concentration input h5ad path was not verified in this
-      pass; the producer is confirmed but its input path is uncertain.
+7. Known gaps, closed Dec 9, 2026 (see the run logs for the residual
+   caveats):
+   1. Concordance `--mature_only` invocation: CLOSED. Exact commands are
+      in `reports/run-log-concordance-20261209.md`. Residuals: the
+      `followup-mature-concordance-six-species.csv` file has no identified
+      producer script (its values check out); the hierarchy `assemble`
+      step needs the uncommitted `scratch/hierarchy/` directory; whether
+      `--mouse-only` was passed is unknowable because both forms write
+      identical files.
+   2. Propeller R invocation and scratch layout: CLOSED. Exact commands
+      and the scratch layout are in
+      `reports/run-log-propeller-20261209.md`. Residuals: the mammalian
+      and HRCA R commands are reconstructions by analogy to the fly/worm
+      command quoted in `reports/followup-mature-fly-worm-checks.md`;
+      the scratch input directories are not in the repo and must be
+      rebuilt by the prepare scripts.
+   3. Mature fly/worm vector numbers (tex lines 470 and 472): TRACED.
+      Every value matches a committed CSV, each written by a committed
+      producer script; see `reports/run-log-fly-worm-vectors-20261209.md`.
+      The worm numbers are genuinely full-range (no mature filter exists
+      in the worm vector producers); the fly numbers score ages 30, 50,
+      and 70 days only, so they are mature-window in effect. The heavy
+      producers were not re-run in this pass.
+   4. MSSM concentration input h5ad: CLOSED. The input is
+      `/home/reza/projects/agescape-revision-data/mssm.h5ad` on Beast,
+      36,092,670,231 bytes, matching the Census manifest entry exactly;
+      see `reports/run-log-mssm-concentration-input-20261209.md`. The
+      step runs on Beast, not from this clone: the input does not exist
+      at the script path on the Muse VM.
    5. The mature human Bayesian drift file exists but must not be used:
       the run did not converge and the tex reports no mature human Bayesian
       drift numbers.
+   6. GO files: CLOSED, with a correction. The four files under
+      `/tmp/go_data/` feed `scripts/run_mature_interneuron_go.py`, NOT
+      the Level 3 pathway step (the pathway script builds its GO mapping
+      in R from `org.Mm.eg.db` 3.18.0 and `GO.db` 3.18.0). The fetch
+      script `scripts/fetch_go_files.py` downloads the pinned versions
+      and verifies checksums; see `reports/run-log-go-files-20261209.md`.
+      Residual: the exact Nov 24, 2026 `gene2go.gz` cannot be re-fetched
+      (NCBI serves latest only), but the human extract reproduces
+      exactly from the current download.
 8. Clean-room blocker: a fresh clone to `~/workspace/paper1-cleanroom/agescape`
    stalled during the clone and the runtime raised a security notice
    forbidding any operation inside that directory (no git, no package
@@ -439,9 +464,14 @@ you did not verify by comparing outputs.
 5. The Beast old disk is 100 percent full (1.7 GB free as of Dec 9, 2026). Never download
    data there. The 1 TB disk at `/home/reza/zfs-1tb` holds Connectome data
    only, no Agescape data.
-6. The GO files for the Level 3 pathway step live under `/tmp/go_data/`
-   and are not in the repo; the script takes them as arguments
-   (`--obo`, `--gene2go-human`, `--symbol-map`, `--alias-map`).
+6. The GO files for the interneuron GO step live under `/tmp/go_data/`
+   on Beast and are not in the repo; `scripts/run_mature_interneuron_go.py`
+   takes them as arguments (`--obo`, `--gene2go-human`, `--symbol-map`,
+   `--alias-map`). Fetch them with `python scripts/fetch_go_files.py
+   --out-dir <dir>`; see `reports/run-log-go-files-20261209.md` for the
+   pinned versions and checksums. Correction Dec 9: these files do NOT
+   feed the Level 3 pathway step; that script builds its GO mapping in R
+   from `org.Mm.eg.db` 3.18.0 and `GO.db` 3.18.0.
 7. The HBCC mature interneuron input is the public CELLxGENE Census HBCC
    h5ad (`data/manifest/human_census_2025_11_08_h5ads.json`, 14,150,652,636
    bytes). The mature refit was completed by
